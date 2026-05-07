@@ -1,0 +1,1346 @@
+
+<!DOCTYPE html>
+
+<html data-content_root="../../../" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Calendars Fundamentals — lseg-analytics-pricing 3.0.0b1 documentation</title>
+<script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+<!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+<noscript>
+<style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+</noscript>
+<!-- Loaded before other Sphinx assets -->
+<link href="../../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet"/>
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet"/>
+<link href="../../../_static/pygments.css?v=8f2a1f02" rel="stylesheet" type="text/css"/>
+<link href="../../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" rel="stylesheet" type="text/css"/>
+<link href="../../../_static/sphinx-codeautolink.css?v=b2176991" rel="stylesheet" type="text/css"/>
+<link href="../../../_static/copybutton.css?v=76b2166b" rel="stylesheet" type="text/css"/>
+<link href="../../../_static/nbsphinx-code-cells.css?v=2aa19091" rel="stylesheet" type="text/css"/>
+<link href="../../../_static/custom.css?v=d43f83be" rel="stylesheet" type="text/css"/>
+<!-- So that users can add custom icons -->
+<script src="../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+<!-- Pre-loaded scripts that we'll load fully later -->
+<link as="script" href="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" rel="preload"/>
+<link as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" rel="preload"/>
+<script src="../../../_static/documentation_options.js?v=dc3f8073"></script>
+<script src="../../../_static/doctools.js?v=9bcbadda"></script>
+<script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+<script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../../../_static/copybutton.js?v=f281be69"></script>
+<script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+<script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+<script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+<script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/lfa/calendars/cal0_calendars-fundamentals';</script>
+<link href="../../../genindex.html" rel="index" title="Index"/>
+<link href="../../../search.html" rel="search" title="Search"/>
+<link href="../cap-floors/CapFloor_Fundamentals.html" rel="next" title="CapFloor Fundamentals"/>
+<link href="../bonds/Bonds_Fundamentals.html" rel="prev" title="Bond Fundamentals"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="en" name="docsearch:language"/>
+<meta content="" name="docsearch:version"/>
+</head>
+<body data-bs-root-margin="0px 0px -60%" data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-default-mode="" data-offset="180">
+<div class="skip-link d-print-none" id="pst-skip-link"><a href="#main-content">Skip to main content</a></div>
+<div id="pst-scroll-pixel-helper"></div>
+<button class="btn rounded-pill" id="pst-back-to-top" type="button">
+<i class="fa-solid fa-arrow-up"></i>Back to top</button>
+<dialog id="pst-search-dialog">
+<form action="../../../search.html" class="bd-search d-flex align-items-center" method="get">
+<i class="fa-solid fa-magnifying-glass"></i>
+<input aria-label="Search..." autocapitalize="off" autocomplete="off" autocorrect="off" class="form-control" name="q" placeholder="Search..." spellcheck="false" type="search"/>
+<span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+</dialog>
+<div class="pst-async-banner-revealer d-none">
+<aside aria-label="Version warning" class="d-none d-print-none" id="bd-header-version-warning"></aside>
+</div>
+<header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+</header>
+<div class="bd-container">
+<div class="bd-container__inner bd-page-width">
+<dialog id="pst-primary-sidebar-modal"></dialog>
+<div class="bd-sidebar-primary bd-sidebar" id="pst-primary-sidebar">
+<div class="sidebar-header-items sidebar-primary__section">
+</div>
+<div class="sidebar-primary-items__start sidebar-primary__section">
+<div class="sidebar-primary-item">
+<a class="navbar-brand logo" href="../../../index.html">
+<img alt="lseg-analytics-pricing 3.0.0b1 documentation - Home" class="logo__image only-light" src="../../../_static/lseg-logo.webp"/>
+<img alt="lseg-analytics-pricing 3.0.0b1 documentation - Home" class="logo__image only-dark pst-js-only" src="../../../_static/lseg-logo.webp"/>
+</a></div>
+<div class="sidebar-primary-item">
+<button aria-label="Search" class="btn search-button-field search-button__button pst-js-only" data-bs-placement="bottom" data-bs-toggle="tooltip" title="Search">
+<i class="fa-solid fa-magnifying-glass"></i>
+<span class="search-button__default-text">Search</span>
+<span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+<div class="sidebar-primary-item"><nav aria-label="Main" class="bd-links bd-docs-nav">
+<div class="bd-toc-item navbar-nav active">
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../config.html">Configuration</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../api.html">API Reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.async_handler.html">lseg_analytics.pricing.async_handler package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.common.html">lseg_analytics.pricing.common package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.delivery.html">lseg_analytics.pricing.delivery package</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.priceit.html">lseg_analytics.pricing.priceit package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.priceit.pit_constants.html">lseg_analytics.pricing.priceit.pit_constants module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.priceit.pit_enums.html">lseg_analytics.pricing.priceit.pit_enums module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.priceit.pit_formula.html">lseg_analytics.pricing.priceit.pit_formula module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.priceit.pit_formula_base.html">lseg_analytics.pricing.priceit.pit_formula_base module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.priceit.pit_keywords.html">lseg_analytics.pricing.priceit.pit_keywords module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.priceit.pit_payoff.html">lseg_analytics.pricing.priceit.pit_payoff module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.html">lseg_analytics.pricing.reference_data package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html">lseg_analytics.pricing.reference_data.calendars package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.floating_rate_indices.html">lseg_analytics.pricing.reference_data.floating_rate_indices package</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.market_data.html">lseg_analytics.pricing.market_data package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.market_data.commodities_curves.html">lseg_analytics.pricing.market_data.commodities_curves package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html">lseg_analytics.pricing.market_data.credit_curves package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.market_data.eq_volatility.html">lseg_analytics.pricing.market_data.eq_volatility package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html">lseg_analytics.pricing.market_data.fx_forward_curves package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_volatility.html">lseg_analytics.pricing.market_data.fx_volatility package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.market_data.inflation_curves.html">lseg_analytics.pricing.market_data.inflation_curves package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.market_data.interest_rate_curves.html">lseg_analytics.pricing.market_data.interest_rate_curves package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.market_data.ipa_interest_rate_curves.html">lseg_analytics.pricing.market_data.ipa_interest_rate_curves package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.market_data.ircaplet_volatility.html">lseg_analytics.pricing.market_data.ircaplet_volatility package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.market_data.irswaption_volatility.html">lseg_analytics.pricing.market_data.irswaption_volatility package</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.html">lseg_analytics.pricing.instruments package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.bond.html">lseg_analytics.pricing.instruments.bond package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.bond_future.html">lseg_analytics.pricing.instruments.bond_future package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.cap_floor.html">lseg_analytics.pricing.instruments.cap_floor package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.cds.html">lseg_analytics.pricing.instruments.cds package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.forward_rate_agreement.html">lseg_analytics.pricing.instruments.forward_rate_agreement package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.fx_forwards.html">lseg_analytics.pricing.instruments.fx_forwards package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.fx_spots.html">lseg_analytics.pricing.instruments.fx_spots package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.ir_swaps.html">lseg_analytics.pricing.instruments.ir_swaps package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.loans.html">lseg_analytics.pricing.instruments.loans package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.options.html">lseg_analytics.pricing.instruments.options package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.repo.html">lseg_analytics.pricing.instruments.repo package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.structured_notes.html">lseg_analytics.pricing.instruments.structured_notes package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.structured_products.html">lseg_analytics.pricing.instruments.structured_products package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.swaption.html">lseg_analytics.pricing.instruments.swaption package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.term_deposit.html">lseg_analytics.pricing.instruments.term_deposit package</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.job_manager.html">lseg_analytics.pricing.job_manager package</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.templates.html">lseg_analytics.pricing.templates package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.templates.instrument_templates.html">lseg_analytics.pricing.templates.instrument_templates package</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.yield_book_rest.html">lseg_analytics.pricing.yield_book_rest package</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../helpers.html">Helpers</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../../../examples.html">Examples and Demos</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../bond-futures/Bond_Future_Fundamentals.html">Bond Future Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../bonds/Bonds_Fundamentals.html">Bond Fundamentals</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Calendars Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cap-floors/CapFloor_Fundamentals.html">CapFloor Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cds/CDS_Fundamentals.html">Credit Default Swaps (CDS) Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../commodities-curves/Commodity_Curves_Fundamentals.html">Commodity Curves Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../credit-curves/Credit_Curves_Fundamentals.html">Credit Curves Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../eq-volatilities/Equity_Volatility_Fundamentals.html">Equity Volatility Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../floating-rate-indices/Floating_Rate_Indices_Fundamentals.html">Floating Rate Indices Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../forward-rate-agreements/FRA_Fundamentals.html">Forward Rate Agreements Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fx-forward-curves/fx1_fx-forward-fundamentals.html">FX Forward Curves Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fx-forwards/Fx_Forwards_Fundamentals.html">FX Forwards Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fx-volatilities/FX_Volatility_Fundamentals.html">FX Volatility Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../inflation-curves/Inflation_Curves_Fundamentals.html">Inflation Curves Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../instrument-templates/Instrument_Templates_Fundamentals.html">Instrument Templates Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../interest-rate-curves/IR_Curves_Fundamentals.html">Interest Rate Curves Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ir-swaps/IR_Swaps_Fundamentals.html">Interest Rate Swaps Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ircaplet-volatilities/Caplets_Volatility_Fundamentals.html">IR Caplets Volatility Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../irswaption-volatilities/Swaption_Volatility_Fundamentals.html">Swaption Volatility Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../loans/Loans_Fundamentals.html">Loans Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../options/Equity_Options_Fundamentals.html">Equity Options Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../options/FX_Options_Fundamentals.html">FX Options Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../repos/Bond_Repo_Fundamentals.html">Bond Repo Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structured-products/TARF_Fundamentals.html">Target Accrual Redemption Forward (TARF) Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structured-products/Tutorial_PriceIt_Fundamentals.html">Build Structured Product Definitions with PriceIt</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../swaptions/Swaption_Fundamentals.html">Swaption Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../term-deposits/Term_Deposits_Fundamentals.html">Term Deposits Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../yieldbook-rest/YieldBook-Rest-Fundamentals.html">Yield Book Fundamentals</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../bond_futures_workflows.html">Bond Futures Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../bond-futures/workflows/Bond_Future_Parametrization.html">Bond Future Parametrization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../bond_workflows.html">Bonds Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../bonds/workflows/Bonds_Cashflows.html">Bond Cashflows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bonds/workflows/Bonds_FRN.html">Bond FRN Analytics and Cashflows</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../calendars_workflows.html">Calendars Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="workflows/1_generating_public_holidays_using_an_LSEG-defined_calendar.html">Generate public holidays using an LSEG-defined calendar</a></li>
+<li class="toctree-l3"><a class="reference internal" href="workflows/2_adding_a_period_to_a_date_taking_holidays_into_account.html">Adding periods to a date, taking holidays into account</a></li>
+<li class="toctree-l3"><a class="reference internal" href="workflows/3_counting_days_and_periods_between_two_dates_taking_holidays_into_account.html">Counting days and periods between two dates, taking holidays into account</a></li>
+<li class="toctree-l3"><a class="reference internal" href="workflows/4_generating_a_date_schedule_taking_holidays_into_account.html">Generate a date schedule, taking holidays into account</a></li>
+<li class="toctree-l3"><a class="reference internal" href="workflows/5_manipulate_user-defined_calendars.html">Manipulate user-defined calendars</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../cap_floors_workflows.html">CapFloor Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../cap-floors/workflows/CapFloor_Cashflows.html">CapFloor Cashflows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../cap-floors/workflows/CapFloor_Sensitivities.html">CapFloor Sensitivities</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../cds_workflows.html">Credit Default Swaps Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../cds/workflows/CDS_Advanced_User_Defined_with_2_Legs.html">Credit Default Swaps (CDS) Advanced User Defined 2 Legs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../cds/workflows/CDS_Cashflows_And_Survival_Probabilities.html">Credit Default Swaps (CDS) Cashflows &amp; Survival Probabilities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../cds/workflows/CDS_with_Index_RIC.html">Credit Default Swaps (CDS) with Index RIC</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../credit_curves_workflows.html">Credit Curves Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../credit-curves/workflows/Credit_Curves_Calibration_Methods.html">Credit Curves Calibration Methods</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../credit-curves/workflows/Credit_Curves_Comparison_Between_Issuers.html">Credit Curves Comparison between Issuers</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../eq_volatilities_workflows.html">ETI Volatility Surfaces Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../eq-volatilities/workflows/Equity_Volatility_Layouts.html">Equity Volatility Layouts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../eq-volatilities/workflows/Equity_Volatility_Model_Comparison.html">Equity Volatility Model Comparison</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../eq-volatilities/workflows/Equity_Volatility_Parameterization.html">Equity Volatility Parameterization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../forward_rate_agreement_workflows.html">Forward Rate Agreements Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../forward-rate-agreements/workflows/FRA_cash_settlement.html">Forward Rate Agreements Cash Settlement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../forward-rate-agreements/workflows/FRA_pricing_broken_date.html">Forward Rate Agreements Pricing on Broken Date</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../fx_forward_curve_workflows.html">FX Forward Curve Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../fx-forward-curves/workflows/1_calculate_an_FX_forward_curve_defined_by_LSEG.html">Calculate an FX Forward curve defined by LSEG</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../fx-forward-curves/workflows/2_create_an_FX_forward_curve_from_FX_forward_constituents.html">Create an FX Forward curve using FX Forward constituents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../fx-forward-curves/workflows/3_create_an_FX_forward_curve_from_deposit_constituents.html">Create and save an FX Forward curve from deposit constituents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../fx-forward-curves/workflows/4_create_an_FX_forward_curve_from_sources.html">Create and save an FX Forward curve from sources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../fx-forward-curves/workflows/5_create_an_FX_forward_curve_from_cbs_and_IR_curves.html">Create and Save an FX Forward Curve from Currency Basis Swaps</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../fx_forward_workflows.html">FX Forwards Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../fx-forwards/workflows/1_price_an_FX_forward_on_broken_dates.html">Price an FX Forward on broken dates or non standard tenors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../fx-forwards/workflows/2_price_an_FX_forward_using_an_LSEG-defined_curve.html">Price an FX Forward using an LSEG-defined curve</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../fx-forwards/workflows/3_value_an_FX_forward_using_an_LSEG-defined_curve.html">Value an FX Forward using an LSEG-defined curve</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../fx_volatilities_workflows.html">FX Volatility Surfaces Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../fx-volatilities/workflows/Fx_Volatility_Layouts.html">FX Volatility Layouts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../fx-volatilities/workflows/Fx_Volatility_Model_Comparison.html">FX Volatility Model Comparison</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../fx-volatilities/workflows/Fx_Volatility_Parameterization.html">FX Volatility Parameterization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../inflation_curves_workflows.html">Inflation Curves Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../inflation-curves/workflows/Inflation_Curves_Override_CPIs_Parameterization.html">Inflation Curves Override CPIs &amp; Parameterization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../inflation-curves/workflows/Inflation_Curves_Seasonality.html">Inflation Curves Seasonality Adjustment</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../ir_swaps_workflows.html">IR Swaps Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../ir-swaps/workflows/10_capped_floored_swaps_valuation.html">Capped Floored Swaps Valuation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ir-swaps/workflows/1_interest_rate_swaps_templates.html">Interest Rate Swaps Templates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ir-swaps/workflows/2_interest_rate_indices.html">Interest Rate Indices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ir-swaps/workflows/3_interest_rate_swaps_valuation.html">Valuing Interest Rate Swaps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ir-swaps/workflows/4_cross_currency_basis_swap_valuation.html">Valuing Cross Currency Basis Swaps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ir-swaps/workflows/5_cross_currency_swap_valuation.html">Valuing Cross Currency Basis Swaps (fixed to float)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ir-swaps/workflows/6_non_deliverable_swap_valuation.html">Valuing NDCCS (Non deliverable cross currency swaps)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ir-swaps/workflows/7_IR_Vanilla_Swaps_OTC.html">Interest Rate Vanilla Swaps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ir-swaps/workflows/8_Cross_Currency_Swaps_OTC.html">Cross Currency Swaps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ir-swaps/workflows/9_inflation_swaps_valuation.html">Inflation Swaps Valuation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../ircaplet_volatilities_workflows.html">Interest Rate Caplets Volatility Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../ircaplet-volatilities/workflows/Caplets_Volatility_Layout.html">IR Caplets Volatility Layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ircaplet-volatilities/workflows/Caplets_Volatility_Parametrization.html">IR Caplets Volatility Parametrization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../irswaption_volatilities_workflows.html">Swaption Volatility Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../irswaption-volatilities/workflows/Swaption_Volatility_Parametrisation.html">Swaption Volatility Parametrisation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../options_workflows.html">Options Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../options/workflows/1_Vanilla_OTC_Option.html">Vanilla OTC Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../options/workflows/2_Asian_OTC_Option.html">Asian OTC Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../options/workflows/4_DoubleBarrier_OTC_Option.html">Double Barrier OTC Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../options/workflows/5_FX_Vanilla_OTC_Option.html">FX Vanilla OTC Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../options/workflows/6_FX_Asian_OTC_Option.html">FX Asian OTC Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../options/workflows/8_FX_BarrierDown_OTC_Option.html">FX Barrier Down OTC Options</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../repos_workflows.html">Bond Repo Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../repos/workflows/Bond_Repo_Cashflows.html">Bond Repo Cashflows</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../structured_notes_workflows.html">Structured Notes Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../structured-notes/workflows/Structured_Notes.html">Structured Notes</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../structured_products_workflows.html">Structured Products Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/CMS_Swap_Capped_Price-It_Payoff_Builder.html">CMS Swap Capped - Price-It Payoff Builder with Python</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/ELN_Autocallable_Athena_basket.html">Equity Linked Notes - Autocallable Athena (basket)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/ELN_Autocallable_Athena_single.html">Equity Linked Notes - Autocallable Athena (single)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/ELN_Autocallable_PhoenixMemory_basket.html">Equity Linked Notes - Autocallable Phoenix Memory (basket)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/ELN_Autocallable_PhoenixMemory_basket_Price-It_Payoff_Builder.html">Equity Linked Notes - Autocallable Phoenix Memory (basket) - Price-It Payoff Builder with Python</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/ELN_Autocallable_PhoenixMemory_single.html">Equity Linked Notes - Autocallable Phoenix Memory (single)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/ELN_Autocallable_Phoenix_basket.html">Equity Linked Notes - Autocallable Phoenix (basket)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/ELN_Autocallable_Phoenix_single.html">Equity Linked Notes - Autocallable Phoenix (single)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/ELN_ReverseConvertible_basket.html">Equity Linked Notes - Reverse Convertible (basket)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/ELN_ReverseConvertible_single.html">Equity Linked Notes - Reverse Convertible (single)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/ELN_ReverseConvertible_single_Price-It_Payoff_Builder.html">Equity Linked Notes - Reverse Convertible (single) - Price-It Payoff Builder with Python</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/Range_Accrual_Basics.html">Range Accrual Basics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/Range_Accrual_Basics_Price-It_Payoff_Builder.html">Range Accrual Basics - Price-It Payoff Builder with Python</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/Range_Accrual_Fixed_Funding_Leg_Callable.html">Callable Range Accrual with Fixed Funding Leg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/TARF_Barrier.html">Target Accrual Redemption Forward (TARF) Barrier</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/TARF_Dual_Strike.html">Target Accrual Redemption Forward (TARF) Dual Strike</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/TARF_Global_KO.html">Target Accrual Redemption Forward (TARF) Global KO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/TARF_Leveraged_KO.html">Target Accrual Redemption Forward (TARF) Leveraged KO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/TARF_Pivot.html">Target Accrual Redemption Forward (TARF) Pivot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/TARF_Target_KO.html">Target Accrual Redemption Forward (TARF) Target KO</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../swaption_workflows.html">Swaption Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../swaptions/workflows/Swaption_BERM.html">Swaption Bermudan swaption pricing and sensitivities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../swaptions/workflows/Swaption_EURO.html">Swaption European swaption pricing and sensitivities</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../term_deposits_workflows.html">Term Deposits Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../term-deposits/workflows/Term_Deposits_Cashflows.html">Term Deposits Cashflows</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../yieldbook_rest_workflows.html">Yield Book Rest Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../yieldbook-rest/workflows/Bulk_Functions.html">Bulk Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../yieldbook-rest/workflows/Complex_Cash_Flow.html">Complex Cash Flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../yieldbook-rest/workflows/Complex_Price_Yield.html">Complex Price Yield</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../yieldbook-rest/workflows/Complex_Scenario_Analysis.html">Complex Scenario Analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../yieldbook-rest/workflows/Multi_Scenario_Scenario_Analysis.html">Multi-Scenario Scenario Analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../yieldbook-rest/workflows/Multiple_Instruments_fetch.html">Multiple Instrument Reference Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../yieldbook-rest/workflows/Simple_Cash_Flow.html">Simple Cash Flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../yieldbook-rest/workflows/Simple_Price_Yield.html">Simple Price Yield</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../yieldbook-rest/workflows/Simple_Scenario_Analysis.html">Simple Scenario Analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../yieldbook-rest/workflows/Single_Instrument_fetch.html">Single Instrument Reference Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../yieldbook-rest/workflows/User_Defined_Instrument_Creation.html">User Defined Instrument Creation</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../changelog.html">Changelog</a></li>
+</ul>
+</div>
+</nav></div>
+</div>
+<div class="sidebar-primary-items__end sidebar-primary__section">
+<div class="sidebar-primary-item">
+<div class="flat" data-ea-manual="true" data-ea-publisher="readthedocs" data-ea-type="readthedocs-sidebar" id="ethical-ad-placement">
+</div></div>
+</div>
+</div>
+<main class="bd-main" id="main-content" role="main">
+<div class="sbt-scroll-pixel-helper"></div>
+<div class="bd-content">
+<div class="bd-article-container">
+<div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+<div class="header-article-items__start">
+<div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" data-bs-placement="bottom" data-bs-toggle="tooltip" title="Toggle primary sidebar">
+<span class="fa-solid fa-bars"></span>
+</button></div>
+</div>
+<div class="header-article-items__end">
+<div class="header-article-item">
+<div class="article-header-buttons">
+<div class="dropdown dropdown-download-buttons">
+<button aria-expanded="false" aria-label="Download this page" class="btn dropdown-toggle" data-bs-toggle="dropdown" type="button">
+<i class="fas fa-download"></i>
+</button>
+<ul class="dropdown-menu">
+<li><a class="btn btn-sm btn-download-source-button dropdown-item" data-bs-placement="left" data-bs-toggle="tooltip" href="../../../_sources/notebooks/lfa/calendars/cal0_calendars-fundamentals.ipynb" target="_blank" title="Download source file">
+<span class="btn__icon-container">
+<i class="fas fa-file"></i>
+</span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+<li>
+<button class="btn btn-sm btn-download-pdf-button dropdown-item" data-bs-placement="left" data-bs-toggle="tooltip" onclick="window.print()" title="Print to PDF">
+<span class="btn__icon-container">
+<i class="fas fa-file-pdf"></i>
+</span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+</ul>
+</div>
+<button class="btn btn-sm btn-fullscreen-button pst-navbar-icon" data-bs-placement="bottom" data-bs-toggle="tooltip" onclick="toggleFullScreen()" title="Fullscreen mode">
+<span class="btn__icon-container">
+<i class="fas fa-expand"></i>
+</span>
+</button>
+<button aria-label="Color mode" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" data-bs-placement="bottom" data-bs-title="Color mode" data-bs-toggle="tooltip">
+<i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+<i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+<i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+</button>
+<button aria-label="Search" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" data-bs-placement="bottom" data-bs-toggle="tooltip" title="Search">
+<i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" data-bs-placement="bottom" data-bs-toggle="tooltip" title="Toggle secondary sidebar">
+<span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+</div>
+</div>
+</div>
+<div class="onlyprint" id="jb-print-docs-body">
+<h1>Calendars Fundamentals</h1>
+<!-- Table of contents -->
+<div id="print-main-content">
+<div id="jb-print-toc">
+<div>
+<h2> Contents </h2>
+</div>
+<nav aria-label="Page">
+<ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Imports">Imports</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Constructors">Constructors</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Definition">Definition</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Description">Description</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Save">Save</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Location">Location</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Resource-ID">Resource ID</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Load">Load</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#By-name:">By name:</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#By-ID:">By ID:</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Search">Search</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Search-for-all-calendars">Search for all calendars</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Search-for-calendars-by-name">Search for calendars by name</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Search-for-calendars-by-space">Search for calendars by space</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Search-for-calendars-by-tag">Search for calendars by tag</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Data-access">Data access</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Calendar-functions">Calendar functions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Count-periods">Count periods</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Compute-dates">Compute dates</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Generate-date-schedule">Generate date schedule</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Generate-holidays">Generate holidays</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Calendar-module-functions">Calendar module functions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Count periods</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Compute dates</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Generate date schedule</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Generate holidays</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Delete">Delete</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">By ID:</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#By-name-and-space-unique-pair">By name and space unique pair</a></li>
+</ul>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div id="searchbox"></div>
+<article class="bd-article">
+<section id="Calendars-Fundamentals">
+<h1>Calendars Fundamentals<a class="headerlink" href="#Calendars-Fundamentals" title="Link to this heading">#</a></h1>
+<section id="Imports">
+<h2>Imports<a class="headerlink" href="#Imports" title="Link to this heading">#</a></h2>
+<p>You can use namespaces in your Python by importing the necessary modules.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Add modules from standard library into our namespace</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span>
+
+<span class="c1"># Add common models</span>
+<span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.common.html#module-lseg_analytics.pricing.common" title="lseg_analytics.pricing.common"><span class="nn">lseg_analytics.pricing.common</span></a><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.common.html#lseg_analytics.pricing.common.DateMovingConvention" title="lseg_analytics.pricing._basic_client.models._enums.DateMovingConvention"><span class="n">DateMovingConvention</span></a><span class="p">,</span>
+    <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.common.html#lseg_analytics.pricing.common.DayCountBasis" title="lseg_analytics.pricing._basic_client.models._enums.DayCountBasis"><span class="n">DayCountBasis</span></a><span class="p">,</span>
+    <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.common.html#lseg_analytics.pricing.common.Description" title="lseg_analytics.pricing._basic_client.models._models.Description"><span class="n">Description</span></a><span class="p">,</span>
+    <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.common.html#lseg_analytics.pricing.common.Frequency" title="lseg_analytics.pricing._basic_client.models._enums.Frequency"><span class="n">Frequency</span></a><span class="p">,</span>
+    <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.common.html#lseg_analytics.pricing.common.Month" title="lseg_analytics.pricing._basic_client.models._enums.Month"><span class="n">Month</span></a><span class="p">,</span>
+    <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.common.html#lseg_analytics.pricing.common.PeriodType" title="lseg_analytics.pricing._basic_client.models._enums.PeriodType"><span class="n">PeriodType</span></a><span class="p">,</span>
+    <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.common.html#lseg_analytics.pricing.common.ValidityPeriod" title="lseg_analytics.pricing._basic_client.models._models.ValidityPeriod"><span class="n">ValidityPeriod</span></a><span class="p">,</span>
+    <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.common.html#lseg_analytics.pricing.common.WeekDay" title="lseg_analytics.pricing._basic_client.models._enums.WeekDay"><span class="n">WeekDay</span></a><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1"># Add specific modules for calendars</span>
+<span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html#module-lseg_analytics.pricing.reference_data.calendars" title="lseg_analytics.pricing.reference_data.calendars"><span class="nn">lseg_analytics.pricing.reference_data.calendars</span></a><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html#lseg_analytics.pricing.reference_data.calendars.AbsolutePositionWhen" title="lseg_analytics.pricing._basic_client.models._models.AbsolutePositionWhen"><span class="n">AbsolutePositionWhen</span></a><span class="p">,</span>
+    <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html#lseg_analytics.pricing.reference_data.calendars.Calendar" title="lseg_analytics.pricing.reference_data.calendars._calendar.Calendar"><span class="n">Calendar</span></a><span class="p">,</span>
+    <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html#lseg_analytics.pricing.reference_data.calendars.CalendarDefinition" title="lseg_analytics.pricing._basic_client.models._models.CalendarDefinition"><span class="n">CalendarDefinition</span></a><span class="p">,</span>
+    <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html#lseg_analytics.pricing.reference_data.calendars.FullDayDuration" title="lseg_analytics.pricing._basic_client.models._models.FullDayDuration"><span class="n">FullDayDuration</span></a><span class="p">,</span>
+    <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html#lseg_analytics.pricing.reference_data.calendars.HolidayRule" title="lseg_analytics.pricing._basic_client.models._models.HolidayRule"><span class="n">HolidayRule</span></a><span class="p">,</span>
+    <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html#lseg_analytics.pricing.reference_data.calendars.RestDays" title="lseg_analytics.pricing._basic_client.models._models.RestDays"><span class="n">RestDays</span></a><span class="p">,</span>
+    <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html#lseg_analytics.pricing.reference_data.calendars.compute_dates" title="lseg_analytics.pricing.reference_data.calendars.compute_dates"><span class="n">compute_dates</span></a><span class="p">,</span>
+    <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html#lseg_analytics.pricing.reference_data.calendars.count_periods" title="lseg_analytics.pricing.reference_data.calendars.count_periods"><span class="n">count_periods</span></a><span class="p">,</span>
+    <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html#lseg_analytics.pricing.reference_data.calendars.delete" title="lseg_analytics.pricing.reference_data.calendars.delete"><span class="n">delete</span></a><span class="p">,</span>
+    <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html#lseg_analytics.pricing.reference_data.calendars.generate_date_schedule" title="lseg_analytics.pricing.reference_data.calendars.generate_date_schedule"><span class="n">generate_date_schedule</span></a><span class="p">,</span>
+    <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html#lseg_analytics.pricing.reference_data.calendars.generate_holidays" title="lseg_analytics.pricing.reference_data.calendars.generate_holidays"><span class="n">generate_holidays</span></a><span class="p">,</span>
+    <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html#lseg_analytics.pricing.reference_data.calendars.load" title="lseg_analytics.pricing.reference_data.calendars.load"><span class="n">load</span></a><span class="p">,</span>
+    <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html#lseg_analytics.pricing.reference_data.calendars.search" title="lseg_analytics.pricing.reference_data.calendars.search"><span class="n">search</span></a><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>You can import api modules using their original names:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.html#module-lseg_analytics.pricing.reference_data" title="lseg_analytics.pricing.reference_data"><span class="nn">lseg_analytics.pricing.reference_data</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html#module-lseg_analytics.pricing.reference_data.calendars" title="lseg_analytics.pricing.reference_data.calendars"><span class="n">calendars</span></a>
+
+<a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html#lseg_analytics.pricing.reference_data.calendars.Calendar" title="lseg_analytics.pricing.reference_data.calendars._calendar.Calendar"><span class="n">calendars</span><span class="o">.</span><span class="n">Calendar</span></a>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+lseg_analytics.pricing.reference_data.calendars._calendar.Calendar
+</pre></div></div>
+</div>
+<p>Or you can import them using an alias to prevent name conflicts:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.html#module-lseg_analytics.pricing.reference_data" title="lseg_analytics.pricing.reference_data"><span class="nn">lseg_analytics.pricing.reference_data</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html#module-lseg_analytics.pricing.reference_data.calendars" title="lseg_analytics.pricing.reference_data.calendars"><span class="n">calendars</span></a> <span class="k">as</span> <span class="n">cals</span>
+
+<a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html#lseg_analytics.pricing.reference_data.calendars.Calendar" title="lseg_analytics.pricing.reference_data.calendars._calendar.Calendar"><span class="n">cals</span><span class="o">.</span><span class="n">Calendar</span></a><span class="p">,</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html#lseg_analytics.pricing.reference_data.calendars.load" title="lseg_analytics.pricing.reference_data.calendars.load"><span class="n">cals</span><span class="o">.</span><span class="n">load</span></a>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+(lseg_analytics.pricing.reference_data.calendars._calendar.Calendar,
+ &lt;function lseg_analytics.pricing.reference_data.calendars._functions.load(*, resource_id: Optional[str] = None, name: Optional[str] = None, space: Optional[str] = None)&gt;)
+</pre></div></div>
+</div>
+</section>
+<section id="Constructors">
+<h2>Constructors<a class="headerlink" href="#Constructors" title="Link to this heading">#</a></h2>
+<p>Each object might have the following parameters:</p>
+<ul class="simple">
+<li><p>A definition containing information that <em>defines</em> a resource, used to build the resource object itself.</p></li>
+<li><p>A description containing information that <em>describes</em> a resource, for example a summary and/or tags.</p></li>
+</ul>
+<p>The definition is mandatory while description is optionals.</p>
+<section id="Definition">
+<h3>Definition<a class="headerlink" href="#Definition" title="Link to this heading">#</a></h3>
+<p>You can construct objects in more than one way. Define a calendar by giving the mandatory ‘definition’:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Create a calendar instance with parameter.</span>
+<a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html#lseg_analytics.pricing.reference_data.calendars.CalendarDefinition" title="lseg_analytics.pricing._basic_client.models._models.CalendarDefinition"><span class="n">my_cal_definition</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html#lseg_analytics.pricing.reference_data.calendars.CalendarDefinition" title="lseg_analytics.pricing._basic_client.models._models.CalendarDefinition"><span class="n">CalendarDefinition</span></a><span class="p">(</span><span class="n">rest_days</span> <span class="o">=</span> <span class="p">[</span>
+                    <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html#lseg_analytics.pricing.reference_data.calendars.RestDays" title="lseg_analytics.pricing._basic_client.models._models.RestDays"><span class="n">RestDays</span></a><span class="p">(</span>
+                        <span class="n">rest_days</span><span class="o">=</span><span class="p">[</span><span class="n">WeekDay</span><span class="o">.</span><span class="n">SATURDAY</span><span class="p">,</span> <span class="n">WeekDay</span><span class="o">.</span><span class="n">SUNDAY</span><span class="p">],</span>
+                        <span class="n">validity_period</span><span class="o">=</span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.common.html#lseg_analytics.pricing.common.ValidityPeriod" title="lseg_analytics.pricing._basic_client.models._models.ValidityPeriod"><span class="n">ValidityPeriod</span></a><span class="p">(</span>
+                            <span class="n">start_date</span><span class="o">=</span><span class="s2">"2024-01-01"</span><span class="p">,</span>
+                            <span class="n">end_date</span><span class="o">=</span><span class="s2">"2024-12-31"</span><span class="p">,</span>
+                        <span class="p">),</span>
+                    <span class="p">)</span>
+                <span class="p">],</span>
+                    <span class="n">first_day_of_week</span> <span class="o">=</span> <span class="n">WeekDay</span><span class="o">.</span><span class="n">FRIDAY</span><span class="p">,</span>
+                    <span class="n">holiday_rules</span> <span class="o">=</span> <span class="p">[</span>
+                    <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html#lseg_analytics.pricing.reference_data.calendars.HolidayRule" title="lseg_analytics.pricing._basic_client.models._models.HolidayRule"><span class="n">HolidayRule</span></a><span class="p">(</span>
+                        <span class="n">name</span><span class="o">=</span><span class="s2">"New Year's Day"</span><span class="p">,</span>
+                        <span class="n">duration</span><span class="o">=</span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html#lseg_analytics.pricing.reference_data.calendars.FullDayDuration" title="lseg_analytics.pricing._basic_client.models._models.FullDayDuration"><span class="n">FullDayDuration</span></a><span class="p">(</span><span class="n">full_day</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>
+                        <span class="n">validity_period</span><span class="o">=</span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.common.html#lseg_analytics.pricing.common.ValidityPeriod" title="lseg_analytics.pricing._basic_client.models._models.ValidityPeriod"><span class="n">ValidityPeriod</span></a><span class="p">(</span>
+                            <span class="n">start_date</span><span class="o">=</span><span class="s2">"2024-01-01"</span><span class="p">,</span>
+                            <span class="n">end_date</span><span class="o">=</span><span class="s2">"2024-12-31"</span><span class="p">,</span>
+                        <span class="p">),</span>
+                        <span class="n">when</span><span class="o">=</span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html#lseg_analytics.pricing.reference_data.calendars.AbsolutePositionWhen" title="lseg_analytics.pricing._basic_client.models._models.AbsolutePositionWhen"><span class="n">AbsolutePositionWhen</span></a><span class="p">(</span><span class="n">day_of_month</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">month</span><span class="o">=</span><span class="n">Month</span><span class="o">.</span><span class="n">JANUARY</span><span class="p">),</span>
+                    <span class="p">),</span>
+                <span class="p">]</span>
+                <span class="p">)</span>
+<a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html#lseg_analytics.pricing.reference_data.calendars.Calendar" title="lseg_analytics.pricing.reference_data.calendars._calendar.Calendar"><span class="n">my_cal</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html#lseg_analytics.pricing.reference_data.calendars.Calendar" title="lseg_analytics.pricing.reference_data.calendars._calendar.Calendar"><span class="n">Calendar</span></a><span class="p">(</span><span class="n">definition</span><span class="o">=</span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html#lseg_analytics.pricing.reference_data.calendars.CalendarDefinition" title="lseg_analytics.pricing._basic_client.models._models.CalendarDefinition"><span class="n">my_cal_definition</span></a><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Description">
+<h3>Description<a class="headerlink" href="#Description" title="Link to this heading">#</a></h3>
+<p>You can also add a description later:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">my_cal</span><span class="o">.</span><span class="n">description</span><span class="o">.</span><span class="n">summary</span> <span class="o">=</span> <span class="s2">"My calendar"</span>
+
+<span class="n">my_cal</span><span class="o">.</span><span class="n">description</span><span class="o">.</span><span class="n">summary</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+'My calendar'
+</pre></div></div>
+</div>
+</section>
+</section>
+<section id="Save">
+<h2>Save<a class="headerlink" href="#Save" title="Link to this heading">#</a></h2>
+<p>The example below creates a UK calendar that contains New Year’s Day:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html#lseg_analytics.pricing.reference_data.calendars.Calendar" title="lseg_analytics.pricing.reference_data.calendars._calendar.Calendar"><span class="n">uk_cal</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html#lseg_analytics.pricing.reference_data.calendars.Calendar" title="lseg_analytics.pricing.reference_data.calendars._calendar.Calendar"><span class="n">Calendar</span></a><span class="p">(</span>
+    <span class="n">definition</span><span class="o">=</span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html#lseg_analytics.pricing.reference_data.calendars.CalendarDefinition" title="lseg_analytics.pricing._basic_client.models._models.CalendarDefinition"><span class="n">CalendarDefinition</span></a><span class="p">(</span>
+        <span class="n">rest_days</span><span class="o">=</span><span class="p">[</span>
+            <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html#lseg_analytics.pricing.reference_data.calendars.RestDays" title="lseg_analytics.pricing._basic_client.models._models.RestDays"><span class="n">RestDays</span></a><span class="p">(</span>
+                <span class="n">rest_days</span><span class="o">=</span><span class="p">[</span><span class="n">WeekDay</span><span class="o">.</span><span class="n">SATURDAY</span><span class="p">,</span> <span class="n">WeekDay</span><span class="o">.</span><span class="n">SUNDAY</span><span class="p">],</span>
+                <span class="n">validity_period</span><span class="o">=</span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.common.html#lseg_analytics.pricing.common.ValidityPeriod" title="lseg_analytics.pricing._basic_client.models._models.ValidityPeriod"><span class="n">ValidityPeriod</span></a><span class="p">(</span>
+                    <span class="n">start_date</span><span class="o">=</span><span class="n">datetime</span><span class="o">.</span><span class="n">date</span><span class="p">(</span><span class="mi">2024</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+                    <span class="n">end_date</span><span class="o">=</span><span class="n">datetime</span><span class="o">.</span><span class="n">date</span><span class="p">(</span><span class="mi">2023</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">31</span><span class="p">),</span>
+                <span class="p">),</span>
+            <span class="p">)</span>
+        <span class="p">],</span>
+        <span class="n">first_day_of_week</span><span class="o">=</span><span class="n">WeekDay</span><span class="o">.</span><span class="n">MONDAY</span><span class="p">,</span>
+        <span class="n">holiday_rules</span><span class="o">=</span><span class="p">[</span>
+            <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html#lseg_analytics.pricing.reference_data.calendars.HolidayRule" title="lseg_analytics.pricing._basic_client.models._models.HolidayRule"><span class="n">HolidayRule</span></a><span class="p">(</span>
+                <span class="n">name</span><span class="o">=</span><span class="s2">"New Year's Day"</span><span class="p">,</span>
+                <span class="n">duration</span><span class="o">=</span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html#lseg_analytics.pricing.reference_data.calendars.FullDayDuration" title="lseg_analytics.pricing._basic_client.models._models.FullDayDuration"><span class="n">FullDayDuration</span></a><span class="p">(</span><span class="n">full_day</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>
+                <span class="n">validity_period</span><span class="o">=</span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.common.html#lseg_analytics.pricing.common.ValidityPeriod" title="lseg_analytics.pricing._basic_client.models._models.ValidityPeriod"><span class="n">ValidityPeriod</span></a><span class="p">(</span>
+                    <span class="n">start_date</span><span class="o">=</span><span class="n">datetime</span><span class="o">.</span><span class="n">date</span><span class="p">(</span><span class="mi">2024</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+                    <span class="n">end_date</span><span class="o">=</span><span class="n">datetime</span><span class="o">.</span><span class="n">date</span><span class="p">(</span><span class="mi">2024</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">31</span><span class="p">),</span>
+                <span class="p">),</span>
+                <span class="n">when</span><span class="o">=</span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html#lseg_analytics.pricing.reference_data.calendars.AbsolutePositionWhen" title="lseg_analytics.pricing._basic_client.models._models.AbsolutePositionWhen"><span class="n">AbsolutePositionWhen</span></a><span class="p">(</span><span class="n">day_of_month</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">month</span><span class="o">=</span><span class="n">Month</span><span class="o">.</span><span class="n">JANUARY</span><span class="p">),</span>
+            <span class="p">),</span>
+        <span class="p">],</span>
+    <span class="p">),</span>
+    <span class="n">description</span><span class="o">=</span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.common.html#lseg_analytics.pricing.common.Description" title="lseg_analytics.pricing._basic_client.models._models.Description"><span class="n">Description</span></a><span class="p">(</span><span class="n">summary</span><span class="o">=</span><span class="s2">"United Kingdom calendar"</span><span class="p">,</span> <span class="n">tags</span><span class="o">=</span><span class="p">[</span><span class="s2">"UK"</span><span class="p">]),</span>
+<span class="p">)</span>
+
+<a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html#lseg_analytics.pricing.reference_data.calendars.Calendar" title="lseg_analytics.pricing.reference_data.calendars._calendar.Calendar"><span class="n">uk_cal</span></a>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&lt;Calendar space=None name='' unsaved&gt;
+</pre></div></div>
+</div>
+<p>To save the calendar to a space, write:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">uk_cal</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"UK_Calendar"</span><span class="p">,</span> <span class="n">space</span><span class="o">=</span><span class="s2">"HOME"</span><span class="p">)</span>
+<span class="n">my_cal</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"My_Calendar"</span><span class="p">,</span> <span class="n">space</span><span class="o">=</span><span class="s2">"HOME"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+True
+</pre></div></div>
+</div>
+</section>
+<section id="Location">
+<h2>Location<a class="headerlink" href="#Location" title="Link to this heading">#</a></h2>
+<p>Name and space are location attributes, which are automatically set when a resource object is saved for the first time.</p>
+<p>Unsaved resources have their name and space set to None.</p>
+<p>Location attributes are read-only.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Calendar name: </span><span class="si">{</span><span class="n">uk_cal</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Calendar space: </span><span class="si">{</span><span class="n">uk_cal</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">space</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Calendar name: UK_Calendar
+Calendar space: HOME
+</pre></div></div>
+</div>
+</section>
+<section id="Resource-ID">
+<h2>Resource ID<a class="headerlink" href="#Resource-ID" title="Link to this heading">#</a></h2>
+<p>A resource ID is the unique resource identifier for an object on the platform.</p>
+<p>The resource ID is created on saving.</p>
+<p>IDs are read-only</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">uk_cal_id</span> <span class="o">=</span> <span class="n">uk_cal</span><span class="o">.</span><span class="n">id</span>
+
+<span class="n">uk_cal_id</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+'b0b89fc8-e03a-41ae-8196-21aa3c8cf89c'
+</pre></div></div>
+</div>
+</section>
+<section id="Load">
+<h2>Load<a class="headerlink" href="#Load" title="Link to this heading">#</a></h2>
+<p>Previously saved resources can be loaded in either by name or by ID.</p>
+<section id="By-name:">
+<h3>By name:<a class="headerlink" href="#By-name:" title="Link to this heading">#</a></h3>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">loaded_by_name_uk_cal</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html#lseg_analytics.pricing.reference_data.calendars.load" title="lseg_analytics.pricing.reference_data.calendars.load"><span class="n">load</span></a><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"UK_Calendar"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="By-ID:">
+<h3>By ID:<a class="headerlink" href="#By-ID:" title="Link to this heading">#</a></h3>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">uk_cal_loaded_by_id</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html#lseg_analytics.pricing.reference_data.calendars.load" title="lseg_analytics.pricing.reference_data.calendars.load"><span class="n">load</span></a><span class="p">(</span><span class="n">resource_id</span><span class="o">=</span><span class="n">uk_cal_id</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>Space is optional, but crucial if you need to have resources with the same name in different spaces:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">uk_cal_loaded_by_name_and_space</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html#lseg_analytics.pricing.reference_data.calendars.load" title="lseg_analytics.pricing.reference_data.calendars.load"><span class="n">load</span></a><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"UK_Calendar"</span><span class="p">,</span> <span class="n">space</span><span class="o">=</span><span class="s2">"HOME"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+<section id="Search">
+<h2>Search<a class="headerlink" href="#Search" title="Link to this heading">#</a></h2>
+<p>You can search for previously saved calendars using the following techniques.</p>
+<section id="Search-for-all-calendars">
+<h3>Search for all calendars<a class="headerlink" href="#Search-for-all-calendars" title="Link to this heading">#</a></h3>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cals</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html#lseg_analytics.pricing.reference_data.calendars.search" title="lseg_analytics.pricing.reference_data.calendars.search"><span class="n">search</span></a><span class="p">()</span>
+
+<span class="n">cals</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+[{'type': 'Calendar', 'id': '06caa247-f176-4afd-9674-54f0689ac262', 'location': {'space': 'HOME', 'name': 'My_Calendar'}, 'description': {'summary': 'My calendar', 'tags': []}},
+ {'type': 'Calendar', 'id': 'b0b89fc8-e03a-41ae-8196-21aa3c8cf89c', 'location': {'space': 'HOME', 'name': 'UK_Calendar'}, 'description': {'summary': 'United Kingdom calendar', 'tags': ['UK']}},
+ {'type': 'Calendar', 'id': '6d253027-d629-42f4-9871-754ce8b02ff9', 'location': {'space': 'LSEG', 'name': 'ABW'}, 'description': {'summary': 'LSEG Aruba', 'tags': []}},
+ {'type': 'Calendar', 'id': '8c5e56c2-ac93-4db1-bc89-9d0f4eb4bfa2', 'location': {'space': 'LSEG', 'name': 'ABW_FI'}, 'description': {'summary': 'LSEG Aruba', 'tags': []}},
+ {'type': 'Calendar', 'id': 'dcc8c53c-d334-4f09-a340-e71df47c5186', 'location': {'space': 'LSEG', 'name': 'ADE_FI'}, 'description': {'summary': 'LSEG Adelaide', 'tags': []}},
+ {'type': 'Calendar', 'id': '75332de7-bde7-46b1-b161-9c87815cb765', 'location': {'space': 'LSEG', 'name': 'AFG'}, 'description': {'summary': 'LSEG Afghanistan', 'tags': []}},
+ {'type': 'Calendar', 'id': '7a41a86b-b8c4-49ff-99dd-fe8cac30ce9f', 'location': {'space': 'LSEG', 'name': 'AFG_FI'}, 'description': {'summary': 'LSEG Afghanistan', 'tags': []}},
+ {'type': 'Calendar', 'id': 'ee5a307b-3e77-4fbd-a456-21ef81d526a3', 'location': {'space': 'LSEG', 'name': 'AIA_FI'}, 'description': {'summary': 'LSEG AIAF Fixed Income Market Calendar', 'tags': []}},
+ {'type': 'Calendar', 'id': '6fd562ab-b01c-40ce-adb0-659781ab34e0', 'location': {'space': 'LSEG', 'name': 'ALB'}, 'description': {'summary': 'LSEG Albania', 'tags': []}},
+ {'type': 'Calendar', 'id': 'ec09773d-3dd0-41b6-a09a-3e93019b208c', 'location': {'space': 'LSEG', 'name': 'ALB_FI'}, 'description': {'summary': 'LSEG Albania', 'tags': []}},
+ {'type': 'Calendar', 'id': 'e0217e2c-fa91-4173-9c97-f8918de2c8d9', 'location': {'space': 'LSEG', 'name': 'ALG'}, 'description': {'summary': 'LSEG Algeria', 'tags': []}},
+ {'type': 'Calendar', 'id': '555bfe9b-f9bd-4e23-9311-25ba8ff30ccb', 'location': {'space': 'LSEG', 'name': 'ALG_FI'}, 'description': {'summary': 'LSEG Algeria', 'tags': []}},
+ {'type': 'Calendar', 'id': 'c48d60b2-1b6c-4d13-beb3-2763fc6d92c7', 'location': {'space': 'LSEG', 'name': 'AMS_FI'}, 'description': {'summary': 'LSEG Amsterdam', 'tags': []}},
+ {'type': 'Calendar', 'id': 'd0b3bf76-832a-4086-8a92-49efb8c21c35', 'location': {'space': 'LSEG', 'name': 'ANG'}, 'description': {'summary': 'LSEG Angola', 'tags': []}},
+ {'type': 'Calendar', 'id': '9cf68337-513c-4a86-a2eb-fc737a406af9', 'location': {'space': 'LSEG', 'name': 'ANG_FI'}, 'description': {'summary': 'LSEG Angola', 'tags': []}},
+ {'type': 'Calendar', 'id': '8afa470b-c71b-459d-8a6a-8e676b3a34a3', 'location': {'space': 'LSEG', 'name': 'ARG'}, 'description': {'summary': 'LSEG Argentina', 'tags': []}},
+ {'type': 'Calendar', 'id': 'f700bb2c-b6ef-4735-bf57-c9db5bceaef4', 'location': {'space': 'LSEG', 'name': 'ARG_FI'}, 'description': {'summary': 'LSEG Argentina', 'tags': []}},
+ {'type': 'Calendar', 'id': 'a17ebb3a-1cdd-488f-8acb-ad1a77747834', 'location': {'space': 'LSEG', 'name': 'ARM'}, 'description': {'summary': 'LSEG Armenia', 'tags': []}},
+ {'type': 'Calendar', 'id': '8ea84928-7c47-4735-9e80-cea1d943743c', 'location': {'space': 'LSEG', 'name': 'ARM_FI'}, 'description': {'summary': 'LSEG Armenia', 'tags': []}},
+ {'type': 'Calendar', 'id': '3bafb17e-9584-4179-95f0-ca27659ede9c', 'location': {'space': 'LSEG', 'name': 'ATL_FI'}, 'description': {'summary': 'LSEG Atlanta', 'tags': []}},
+ {'type': 'Calendar', 'id': '3c0ad531-7f77-44c5-b7dd-1cfe10f4012b', 'location': {'space': 'LSEG', 'name': 'AUM'}, 'description': {'summary': 'LSEG Australia (Melbourne)', 'tags': []}},
+ {'type': 'Calendar', 'id': 'e751696b-defd-46e9-a4c3-66f8ec806839', 'location': {'space': 'LSEG', 'name': 'AUM_FI'}, 'description': {'summary': 'LSEG Australia (Melbourne)', 'tags': []}},
+ {'type': 'Calendar', 'id': '2cef00f4-3dc5-4deb-aa8e-288412823126', 'location': {'space': 'LSEG', 'name': 'AUP'}, 'description': {'summary': 'LSEG Australia (Perth/WA)', 'tags': []}},
+ {'type': 'Calendar', 'id': '30cd2c5d-a543-4da0-988f-f6c1f0d1d9d5', 'location': {'space': 'LSEG', 'name': 'AUP_FI'}, 'description': {'summary': 'LSEG Australia (Perth/WA)', 'tags': []}},
+ {'type': 'Calendar', 'id': '7371cc16-0213-49fa-8241-db3f09b4cf2a', 'location': {'space': 'LSEG', 'name': 'AUS'}, 'description': {'summary': 'LSEG Australia (Sydney / NSW)', 'tags': []}},
+ {'type': 'Calendar', 'id': 'ef015941-48f9-44f1-bc73-738de3956e1d', 'location': {'space': 'LSEG', 'name': 'AUS_FI'}, 'description': {'summary': 'LSEG Australia', 'tags': []}},
+ {'type': 'Calendar', 'id': '187fb084-2139-491e-95a5-e5294a6aaf96', 'location': {'space': 'LSEG', 'name': 'AUT'}, 'description': {'summary': 'LSEG Austria (ï¿½sterreich)', 'tags': []}},
+ {'type': 'Calendar', 'id': '927609f4-9616-41a2-ba75-db6e641ca109', 'location': {'space': 'LSEG', 'name': 'AUT_FI'}, 'description': {'summary': 'LSEG Austria', 'tags': []}},
+ {'type': 'Calendar', 'id': 'd783e28f-59e9-43c5-abfa-ec9c7b551e07', 'location': {'space': 'LSEG', 'name': 'AZE'}, 'description': {'summary': 'LSEG Azerbaijan', 'tags': []}},
+ {'type': 'Calendar', 'id': '1164461b-80bd-4820-8705-82357b4efa15', 'location': {'space': 'LSEG', 'name': 'AZE_FI'}, 'description': {'summary': 'LSEG Azerbaijan', 'tags': []}},
+ {'type': 'Calendar', 'id': '6e9e98c9-dce0-4740-b032-a56e4e6d3c11', 'location': {'space': 'LSEG', 'name': 'BAH'}, 'description': {'summary': 'LSEG Bahamas', 'tags': []}},
+ {'type': 'Calendar', 'id': '73bea0e5-9adb-45cc-b177-95a52081c5f8', 'location': {'space': 'LSEG', 'name': 'BAH_FI'}, 'description': {'summary': 'LSEG Bahamas', 'tags': []}},
+ {'type': 'Calendar', 'id': 'a95a98e0-8080-46b6-a295-a72d6ba47580', 'location': {'space': 'LSEG', 'name': 'BAN'}, 'description': {'summary': 'LSEG Bahrain', 'tags': []}},
+ {'type': 'Calendar', 'id': '719e4bbe-4b7d-4215-9850-ae666898f66b', 'location': {'space': 'LSEG', 'name': 'BAN_FI'}, 'description': {'summary': 'LSEG Bahrain', 'tags': []}},
+ {'type': 'Calendar', 'id': '2961a384-54a8-4999-91cf-292a3d9acb4e', 'location': {'space': 'LSEG', 'name': 'BAR'}, 'description': {'summary': 'LSEG Belarus', 'tags': []}},
+ {'type': 'Calendar', 'id': '5c95d835-a03e-4f64-bc6c-5928b5296717', 'location': {'space': 'LSEG', 'name': 'BAR_FI'}, 'description': {'summary': 'LSEG Belarus', 'tags': []}},
+ {'type': 'Calendar', 'id': 'd84bc2d0-45a5-4dab-81fc-a4935f7509e2', 'location': {'space': 'LSEG', 'name': 'BAS'}, 'description': {'summary': 'LSEG Bangladesh', 'tags': []}},
+ {'type': 'Calendar', 'id': '493d9df9-d2f4-4525-afd5-57606586d27a', 'location': {'space': 'LSEG', 'name': 'BAS_FI'}, 'description': {'summary': 'LSEG Bangladesh', 'tags': []}},
+ {'type': 'Calendar', 'id': 'af4b941e-ddd9-43ce-a0ff-8308ca718cf8', 'location': {'space': 'LSEG', 'name': 'BBD'}, 'description': {'summary': 'LSEG Barbados', 'tags': []}},
+ {'type': 'Calendar', 'id': 'ffe7d242-c60d-43ee-baa8-199284807aa1', 'location': {'space': 'LSEG', 'name': 'BBD_FI'}, 'description': {'summary': 'LSEG Barbados', 'tags': []}},
+ {'type': 'Calendar', 'id': 'c3eced24-1505-4ca0-b3b7-2843bdaec218', 'location': {'space': 'LSEG', 'name': 'BDI'}, 'description': {'summary': 'LSEG Burundi', 'tags': []}},
+ {'type': 'Calendar', 'id': '8ba6b6ce-5d3c-4f78-b68c-8bad55a19488', 'location': {'space': 'LSEG', 'name': 'BDI_FI'}, 'description': {'summary': 'LSEG Burundi', 'tags': []}},
+ {'type': 'Calendar', 'id': 'dc83b9c6-284a-4fda-a815-cb51f0649e18', 'location': {'space': 'LSEG', 'name': 'BEL'}, 'description': {'summary': 'LSEG Belgium (Belgique - Belgiï¿½)', 'tags': []}},
+ {'type': 'Calendar', 'id': 'b81b215b-6006-431f-b54c-a66bd40a4156', 'location': {'space': 'LSEG', 'name': 'BEL_FI'}, 'description': {'summary': 'LSEG Belgium', 'tags': []}},
+ {'type': 'Calendar', 'id': 'd328bc59-cd3a-4f84-97cc-52c19aba84e3', 'location': {'space': 'LSEG', 'name': 'BEN'}, 'description': {'summary': 'LSEG Benin', 'tags': []}},
+ {'type': 'Calendar', 'id': '9790238e-3f64-424e-b74d-d3957944e9cf', 'location': {'space': 'LSEG', 'name': 'BEN_FI'}, 'description': {'summary': 'LSEG Benin', 'tags': []}},
+ {'type': 'Calendar', 'id': '40094281-84a3-4851-a18b-8f1c155f8711', 'location': {'space': 'LSEG', 'name': 'BER'}, 'description': {'summary': 'LSEG Bermuda', 'tags': []}},
+ {'type': 'Calendar', 'id': '50f3a0e2-c601-4a50-8219-806cfa68b4b7', 'location': {'space': 'LSEG', 'name': 'BER_FI'}, 'description': {'summary': 'LSEG Bermuda', 'tags': []}},
+ {'type': 'Calendar', 'id': '2e81f0fe-c631-40dc-85c2-22c502ef6bd9', 'location': {'space': 'LSEG', 'name': 'BFA'}, 'description': {'summary': 'LSEG Burkina Faso', 'tags': []}},
+ {'type': 'Calendar', 'id': 'd49ad914-3bab-42c7-93a7-954e115abb82', 'location': {'space': 'LSEG', 'name': 'BFA_FI'}, 'description': {'summary': 'LSEG Burkina Faso', 'tags': []}}]
+</pre></div></div>
+</div>
+</section>
+<section id="Search-for-calendars-by-name">
+<h3>Search for calendars by name<a class="headerlink" href="#Search-for-calendars-by-name" title="Link to this heading">#</a></h3>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cals_by_names</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html#lseg_analytics.pricing.reference_data.calendars.search" title="lseg_analytics.pricing.reference_data.calendars.search"><span class="n">search</span></a><span class="p">(</span><span class="n">names</span><span class="o">=</span><span class="p">[</span><span class="s2">"EMU"</span><span class="p">])</span>
+
+<span class="n">cals_by_names</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+[{'type': 'Calendar', 'id': '0cee3640-8063-49b4-a1a1-50ab1ee0030f', 'location': {'space': 'LSEG', 'name': 'EMU'}, 'description': {'summary': 'LSEG Euroland Calendar', 'tags': []}}]
+</pre></div></div>
+</div>
+</section>
+<section id="Search-for-calendars-by-space">
+<h3>Search for calendars by space<a class="headerlink" href="#Search-for-calendars-by-space" title="Link to this heading">#</a></h3>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cals_by_spaces</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html#lseg_analytics.pricing.reference_data.calendars.search" title="lseg_analytics.pricing.reference_data.calendars.search"><span class="n">search</span></a><span class="p">(</span><span class="n">spaces</span><span class="o">=</span><span class="p">[</span><span class="s2">"HOME"</span><span class="p">])</span>
+
+<span class="n">cals_by_spaces</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+[{'type': 'Calendar', 'id': '06caa247-f176-4afd-9674-54f0689ac262', 'location': {'space': 'HOME', 'name': 'My_Calendar'}, 'description': {'summary': 'My calendar', 'tags': []}},
+ {'type': 'Calendar', 'id': 'b0b89fc8-e03a-41ae-8196-21aa3c8cf89c', 'location': {'space': 'HOME', 'name': 'UK_Calendar'}, 'description': {'summary': 'United Kingdom calendar', 'tags': ['UK']}}]
+</pre></div></div>
+</div>
+</section>
+<section id="Search-for-calendars-by-tag">
+<h3>Search for calendars by tag<a class="headerlink" href="#Search-for-calendars-by-tag" title="Link to this heading">#</a></h3>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cals_by_tags</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html#lseg_analytics.pricing.reference_data.calendars.search" title="lseg_analytics.pricing.reference_data.calendars.search"><span class="n">search</span></a><span class="p">(</span><span class="n">tags</span><span class="o">=</span><span class="p">[</span><span class="s2">"UK"</span><span class="p">])</span>
+
+<span class="n">cals_by_tags</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+[{'type': 'Calendar', 'id': 'b0b89fc8-e03a-41ae-8196-21aa3c8cf89c', 'location': {'space': 'HOME', 'name': 'UK_Calendar'}, 'description': {'summary': 'United Kingdom calendar', 'tags': ['UK']}}]
+</pre></div></div>
+</div>
+</section>
+</section>
+<section id="Data-access">
+<h2>Data access<a class="headerlink" href="#Data-access" title="Link to this heading">#</a></h2>
+<p>You can access resource data through the root attributes of the resource object:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[17]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"First day of week: </span><span class="si">{</span><span class="n">uk_cal</span><span class="o">.</span><span class="n">definition</span><span class="o">.</span><span class="n">first_day_of_week</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span>
+    <span class="sa">f</span><span class="s2">"Calendar holidays: </span><span class="si">{</span><span class="p">[</span><span class="n">holiday</span><span class="o">.</span><span class="n">name</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">holiday</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">uk_cal</span><span class="o">.</span><span class="n">definition</span><span class="o">.</span><span class="n">holiday_rules</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+First day of week: WeekDay.MONDAY
+Calendar holidays: ["New Year's Day"]
+</pre></div></div>
+</div>
+</section>
+<section id="Calendar-functions">
+<h2>Calendar functions<a class="headerlink" href="#Calendar-functions" title="Link to this heading">#</a></h2>
+<p>Calendar functions work with calendar instances.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[18]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ukg_cal</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html#lseg_analytics.pricing.reference_data.calendars.load" title="lseg_analytics.pricing.reference_data.calendars.load"><span class="n">load</span></a><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"UKG"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<section id="Count-periods">
+<h3>Count periods<a class="headerlink" href="#Count-periods" title="Link to this heading">#</a></h3>
+<p>Counts the time periods that satisfy specified conditions.</p>
+<p>Note the use of date strings for convenience.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[19]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">periods</span> <span class="o">=</span> <span class="n">ukg_cal</span><span class="o">.</span><span class="n">count_periods</span><span class="p">(</span>
+    <span class="n">start_date</span><span class="o">=</span><span class="s2">"2024-01-01"</span><span class="p">,</span>
+    <span class="n">end_date</span><span class="o">=</span><span class="s2">"2024-12-31"</span><span class="p">,</span>
+    <span class="n">day_count_basis</span><span class="o">=</span><span class="n">DayCountBasis</span><span class="o">.</span><span class="n">DCB_30_360_US</span><span class="p">,</span>
+    <span class="n">period_type</span><span class="o">=</span><span class="n">PeriodType</span><span class="o">.</span><span class="n">WORKING_DAY</span>
+<span class="p">)</span>
+
+<span class="n">periods</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[19]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+{'count': 253.0, 'periodType': 'WorkingDay'}
+</pre></div></div>
+</div>
+</section>
+<section id="Compute-dates">
+<h3>Compute dates<a class="headerlink" href="#Compute-dates" title="Link to this heading">#</a></h3>
+<p>Computes dates for the calendar according to specified conditions.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[20]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">dates</span> <span class="o">=</span> <span class="n">ukg_cal</span><span class="o">.</span><span class="n">compute_dates</span><span class="p">(</span>
+    <span class="n">tenors</span><span class="o">=</span><span class="p">[</span><span class="s2">"1M"</span><span class="p">,</span> <span class="s2">"2M"</span><span class="p">],</span>
+    <span class="n">start_date</span><span class="o">=</span><span class="n">datetime</span><span class="o">.</span><span class="n">date</span><span class="p">(</span><span class="mi">2024</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+    <span class="n">date_moving_convention</span><span class="o">=</span><span class="n">DateMovingConvention</span><span class="o">.</span><span class="n">NEXT_BUSINESS_DAY</span>
+<span class="p">)</span>
+
+<span class="n">dates</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[20]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+[{'tenor': '1M', 'endDate': '2024-02-01'},
+ {'tenor': '2M', 'endDate': '2024-03-01'}]
+</pre></div></div>
+</div>
+</section>
+<section id="Generate-date-schedule">
+<h3>Generate date schedule<a class="headerlink" href="#Generate-date-schedule" title="Link to this heading">#</a></h3>
+<p>Generates a date schedule for the calendar according to specified conditions.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[21]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">schedule</span> <span class="o">=</span> <span class="n">ukg_cal</span><span class="o">.</span><span class="n">generate_date_schedule</span><span class="p">(</span>
+    <span class="n">frequency</span><span class="o">=</span><span class="n">Frequency</span><span class="o">.</span><span class="n">WEEKLY</span><span class="p">,</span>
+    <span class="n">start_date</span><span class="o">=</span><span class="n">datetime</span><span class="o">.</span><span class="n">date</span><span class="p">(</span><span class="mi">2024</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+    <span class="n">count</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+    <span class="n">day_of_week</span><span class="o">=</span><span class="n">WeekDay</span><span class="o">.</span><span class="n">THURSDAY</span>
+<span class="p">)</span>
+
+<span class="n">schedule</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[21]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+[datetime.date(2024, 1, 11),
+ datetime.date(2024, 1, 18),
+ datetime.date(2024, 1, 25),
+ datetime.date(2024, 2, 1),
+ datetime.date(2024, 2, 8)]
+</pre></div></div>
+</div>
+</section>
+<section id="Generate-holidays">
+<h3>Generate holidays<a class="headerlink" href="#Generate-holidays" title="Link to this heading">#</a></h3>
+<p>Gets the calendar’s holidays.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[22]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">holidays</span> <span class="o">=</span> <span class="n">ukg_cal</span><span class="o">.</span><span class="n">generate_holidays</span><span class="p">(</span>
+    <span class="n">start_date</span><span class="o">=</span><span class="n">datetime</span><span class="o">.</span><span class="n">date</span><span class="p">(</span><span class="mi">2024</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+    <span class="n">end_date</span><span class="o">=</span><span class="n">datetime</span><span class="o">.</span><span class="n">date</span><span class="p">(</span><span class="mi">2024</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">31</span><span class="p">),</span>
+<span class="p">)</span>
+
+<span class="n">holidays</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[22]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+[{'date': '2024-01-01', 'names': [{'name': "New Year's Day", 'calendars': ['LSEG/UKG'], 'countries': ['GBR']}]},
+ {'date': '2024-03-29', 'names': [{'name': 'Good Friday', 'calendars': ['LSEG/UKG'], 'countries': ['GBR']}]},
+ {'date': '2024-03-31', 'names': [{'name': 'Easter Sunday', 'calendars': ['LSEG/UKG'], 'countries': ['GBR']}]},
+ {'date': '2024-04-01', 'names': [{'name': 'Easter Monday', 'calendars': ['LSEG/UKG'], 'countries': ['GBR']}]},
+ {'date': '2024-05-06', 'names': [{'name': 'Early May Bank Holiday', 'calendars': ['LSEG/UKG'], 'countries': ['GBR']}]},
+ {'date': '2024-05-27', 'names': [{'name': 'Spring Bank Holiday', 'calendars': ['LSEG/UKG'], 'countries': ['GBR']}]},
+ {'date': '2024-08-26', 'names': [{'name': 'Summer Bank Holiday', 'calendars': ['LSEG/UKG'], 'countries': ['GBR']}]},
+ {'date': '2024-12-25', 'names': [{'name': 'Christmas Day', 'calendars': ['LSEG/UKG'], 'countries': ['GBR']}]},
+ {'date': '2024-12-26', 'names': [{'name': 'Boxing Day', 'calendars': ['LSEG/UKG'], 'countries': ['GBR']}]}]
+</pre></div></div>
+</div>
+</section>
+</section>
+<section id="Calendar-module-functions">
+<h2>Calendar module functions<a class="headerlink" href="#Calendar-module-functions" title="Link to this heading">#</a></h2>
+<p>Calendar module functions are similar to calendar functions, but work with multiple calendar instances.</p>
+<section id="id1">
+<h3>Count periods<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
+<p>Counts time periods that satisfy specified conditions for the calendar.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[23]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html#lseg_analytics.pricing.reference_data.calendars.CountPeriodsOutput" title="lseg_analytics.pricing._basic_client.models._models.CountPeriodsOutput"><span class="n">counted_periods</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html#lseg_analytics.pricing.reference_data.calendars.count_periods" title="lseg_analytics.pricing.reference_data.calendars.count_periods"><span class="n">count_periods</span></a><span class="p">(</span>
+    <span class="n">start_date</span><span class="o">=</span><span class="n">datetime</span><span class="o">.</span><span class="n">date</span><span class="p">(</span><span class="mi">2023</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+    <span class="n">end_date</span><span class="o">=</span><span class="n">datetime</span><span class="o">.</span><span class="n">date</span><span class="p">(</span><span class="mi">2023</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">31</span><span class="p">),</span>
+    <span class="n">day_count_basis</span><span class="o">=</span><span class="n">DayCountBasis</span><span class="o">.</span><span class="n">DCB_30_360</span><span class="p">,</span>
+    <span class="n">period_type</span><span class="o">=</span><span class="n">PeriodType</span><span class="o">.</span><span class="n">WORKING_DAY</span><span class="p">,</span>
+    <span class="n">calendars</span><span class="o">=</span><span class="p">[</span><span class="n">ukg_cal</span><span class="o">.</span><span class="n">id</span><span class="p">]</span>
+<span class="p">)</span>
+
+<a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html#lseg_analytics.pricing.reference_data.calendars.CountPeriodsOutput" title="lseg_analytics.pricing._basic_client.models._models.CountPeriodsOutput"><span class="n">counted_periods</span></a>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[23]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+{'count': 251.0, 'periodType': 'WorkingDay'}
+</pre></div></div>
+</div>
+</section>
+<section id="id2">
+<h3>Compute dates<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
+<p>Computes dates for the calendar according to specified conditions.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[24]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">computed_dates</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html#lseg_analytics.pricing.reference_data.calendars.compute_dates" title="lseg_analytics.pricing.reference_data.calendars.compute_dates"><span class="n">compute_dates</span></a><span class="p">(</span>
+    <span class="n">tenors</span><span class="o">=</span><span class="p">[</span><span class="s2">"1M"</span><span class="p">,</span> <span class="s2">"2M"</span><span class="p">],</span>
+    <span class="n">calendars</span><span class="o">=</span><span class="p">[</span><span class="n">ukg_cal</span><span class="o">.</span><span class="n">id</span><span class="p">],</span>
+    <span class="n">start_date</span><span class="o">=</span><span class="n">datetime</span><span class="o">.</span><span class="n">date</span><span class="p">(</span><span class="mi">2024</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+    <span class="n">date_moving_convention</span><span class="o">=</span><span class="n">DateMovingConvention</span><span class="o">.</span><span class="n">NEXT_BUSINESS_DAY</span>
+<span class="p">)</span>
+
+<span class="n">computed_dates</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[24]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+[{'tenor': '1M', 'endDate': '2024-02-01'},
+ {'tenor': '2M', 'endDate': '2024-03-01'}]
+</pre></div></div>
+</div>
+</section>
+<section id="id3">
+<h3>Generate date schedule<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
+<p>Generates a schedule of dates for the calendar according to specified conditions.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[25]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">generated_date_schedule</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html#lseg_analytics.pricing.reference_data.calendars.generate_date_schedule" title="lseg_analytics.pricing.reference_data.calendars.generate_date_schedule"><span class="n">generate_date_schedule</span></a><span class="p">(</span>
+    <span class="n">frequency</span><span class="o">=</span><span class="n">Frequency</span><span class="o">.</span><span class="n">WEEKLY</span><span class="p">,</span>
+    <span class="n">calendars</span><span class="o">=</span><span class="p">[</span><span class="n">ukg_cal</span><span class="o">.</span><span class="n">id</span><span class="p">],</span>
+    <span class="n">start_date</span><span class="o">=</span><span class="n">datetime</span><span class="o">.</span><span class="n">date</span><span class="p">(</span><span class="mi">2023</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+    <span class="n">count</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span>
+    <span class="n">day_of_week</span><span class="o">=</span><span class="n">WeekDay</span><span class="o">.</span><span class="n">TUESDAY</span>
+<span class="p">)</span>
+
+<span class="n">generated_date_schedule</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[25]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+[datetime.date(2023, 1, 10),
+ datetime.date(2023, 1, 17),
+ datetime.date(2023, 1, 24),
+ datetime.date(2023, 1, 31),
+ datetime.date(2023, 2, 7),
+ datetime.date(2023, 2, 14),
+ datetime.date(2023, 2, 21)]
+</pre></div></div>
+</div>
+</section>
+<section id="id4">
+<h3>Generate holidays<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<p>Gets the holidays for the calendar within a date range.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[26]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">generated_holidays</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html#lseg_analytics.pricing.reference_data.calendars.generate_holidays" title="lseg_analytics.pricing.reference_data.calendars.generate_holidays"><span class="n">generate_holidays</span></a><span class="p">(</span>
+    <span class="n">calendars</span><span class="o">=</span><span class="p">[</span><span class="n">ukg_cal</span><span class="o">.</span><span class="n">id</span><span class="p">],</span>
+    <span class="n">start_date</span><span class="o">=</span><span class="n">datetime</span><span class="o">.</span><span class="n">date</span><span class="p">(</span><span class="mi">2024</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+    <span class="n">end_date</span><span class="o">=</span><span class="n">datetime</span><span class="o">.</span><span class="n">date</span><span class="p">(</span><span class="mi">2024</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">31</span><span class="p">),</span>
+<span class="p">)</span>
+
+<span class="n">generated_holidays</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[26]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+[{'date': '2024-01-01', 'names': [{'name': "New Year's Day", 'calendars': ['LSEG/UKG'], 'countries': ['GBR']}]},
+ {'date': '2024-03-29', 'names': [{'name': 'Good Friday', 'calendars': ['LSEG/UKG'], 'countries': ['GBR']}]},
+ {'date': '2024-03-31', 'names': [{'name': 'Easter Sunday', 'calendars': ['LSEG/UKG'], 'countries': ['GBR']}]},
+ {'date': '2024-04-01', 'names': [{'name': 'Easter Monday', 'calendars': ['LSEG/UKG'], 'countries': ['GBR']}]},
+ {'date': '2024-05-06', 'names': [{'name': 'Early May Bank Holiday', 'calendars': ['LSEG/UKG'], 'countries': ['GBR']}]},
+ {'date': '2024-05-27', 'names': [{'name': 'Spring Bank Holiday', 'calendars': ['LSEG/UKG'], 'countries': ['GBR']}]},
+ {'date': '2024-08-26', 'names': [{'name': 'Summer Bank Holiday', 'calendars': ['LSEG/UKG'], 'countries': ['GBR']}]},
+ {'date': '2024-12-25', 'names': [{'name': 'Christmas Day', 'calendars': ['LSEG/UKG'], 'countries': ['GBR']}]},
+ {'date': '2024-12-26', 'names': [{'name': 'Boxing Day', 'calendars': ['LSEG/UKG'], 'countries': ['GBR']}]}]
+</pre></div></div>
+</div>
+</section>
+</section>
+<section id="Delete">
+<h2>Delete<a class="headerlink" href="#Delete" title="Link to this heading">#</a></h2>
+<p>You can delete a calendar from the server in the following ways:</p>
+<section id="id5">
+<h3>By ID:<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[27]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html#lseg_analytics.pricing.reference_data.calendars.delete" title="lseg_analytics.pricing.reference_data.calendars.delete"><span class="n">delete</span></a><span class="p">(</span><span class="n">resource_id</span><span class="o">=</span><span class="n">uk_cal_id</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[27]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+True
+</pre></div></div>
+</div>
+</section>
+<section id="By-name-and-space-unique-pair">
+<h3>By name and space unique pair<a class="headerlink" href="#By-name-and-space-unique-pair" title="Link to this heading">#</a></h3>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[28]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html#lseg_analytics.pricing.reference_data.calendars.delete" title="lseg_analytics.pricing.reference_data.calendars.delete"><span class="n">delete</span></a><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"My_Calendar"</span><span class="p">,</span> <span class="n">space</span><span class="o">=</span><span class="s2">"HOME"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[28]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+True
+</pre></div></div>
+</div>
+</section>
+</section>
+</section>
+</article>
+<footer class="prev-next-footer d-print-none">
+<div class="prev-next-area">
+<a class="left-prev" href="../bonds/Bonds_Fundamentals.html" title="previous page">
+<i class="fa-solid fa-angle-left"></i>
+<div class="prev-next-info">
+<p class="prev-next-subtitle">previous</p>
+<p class="prev-next-title">Bond Fundamentals</p>
+</div>
+</a>
+<a class="right-next" href="../cap-floors/CapFloor_Fundamentals.html" title="next page">
+<div class="prev-next-info">
+<p class="prev-next-subtitle">next</p>
+<p class="prev-next-title">CapFloor Fundamentals</p>
+</div>
+<i class="fa-solid fa-angle-right"></i>
+</a>
+</div>
+</footer>
+</div>
+<dialog id="pst-secondary-sidebar-modal"></dialog>
+<div class="bd-sidebar-secondary bd-toc" id="pst-secondary-sidebar"><div class="sidebar-secondary-items sidebar-secondary__inner">
+<div class="sidebar-secondary-item"><div class="page-toc tocsection onthispage" id="pst-page-navigation-heading-2">
+<i class="fa-solid fa-list"></i> Contents
+  </div>
+<nav aria-labelledby="pst-page-navigation-heading-2" class="page-toc" id="pst-page-toc-nav">
+<ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Imports">Imports</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Constructors">Constructors</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Definition">Definition</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Description">Description</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Save">Save</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Location">Location</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Resource-ID">Resource ID</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Load">Load</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#By-name:">By name:</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#By-ID:">By ID:</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Search">Search</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Search-for-all-calendars">Search for all calendars</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Search-for-calendars-by-name">Search for calendars by name</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Search-for-calendars-by-space">Search for calendars by space</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Search-for-calendars-by-tag">Search for calendars by tag</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Data-access">Data access</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Calendar-functions">Calendar functions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Count-periods">Count periods</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Compute-dates">Compute dates</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Generate-date-schedule">Generate date schedule</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Generate-holidays">Generate holidays</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Calendar-module-functions">Calendar module functions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Count periods</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Compute dates</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Generate date schedule</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Generate holidays</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Delete">Delete</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">By ID:</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#By-name-and-space-unique-pair">By name and space unique pair</a></li>
+</ul>
+</li>
+</ul>
+</nav></div>
+</div></div>
+</div>
+<footer class="bd-footer-content">
+<div class="bd-footer-content__inner container">
+<div class="footer-item">
+<p class="component-author">
+By LSEG
+</p>
+</div>
+<div class="footer-item">
+<p class="copyright">
+    
+      © Copyright 2026, London Stock Exchange Group.
+      <br/>
+</p>
+</div>
+<div class="footer-item">
+</div>
+<div class="footer-item">
+</div>
+</div>
+</footer>
+</main>
+</div>
+</div>
+<!-- Scripts loaded after <body> so the DOM is not blocked -->
+<script defer="" src="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer="" src="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+<footer class="bd-footer">
+</footer>
+</body>
+</html>

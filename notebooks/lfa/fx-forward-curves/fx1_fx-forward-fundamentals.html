@@ -1,0 +1,1324 @@
+
+<!DOCTYPE html>
+
+<html data-content_root="../../../" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>FX Forward Curves Fundamentals — lseg-analytics-pricing 3.0.0b1 documentation</title>
+<script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+<!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+<noscript>
+<style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+</noscript>
+<!-- Loaded before other Sphinx assets -->
+<link href="../../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet"/>
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet"/>
+<link href="../../../_static/pygments.css?v=8f2a1f02" rel="stylesheet" type="text/css"/>
+<link href="../../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" rel="stylesheet" type="text/css"/>
+<link href="../../../_static/sphinx-codeautolink.css?v=b2176991" rel="stylesheet" type="text/css"/>
+<link href="../../../_static/copybutton.css?v=76b2166b" rel="stylesheet" type="text/css"/>
+<link href="../../../_static/nbsphinx-code-cells.css?v=2aa19091" rel="stylesheet" type="text/css"/>
+<link href="../../../_static/custom.css?v=d43f83be" rel="stylesheet" type="text/css"/>
+<!-- So that users can add custom icons -->
+<script src="../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+<!-- Pre-loaded scripts that we'll load fully later -->
+<link as="script" href="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" rel="preload"/>
+<link as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" rel="preload"/>
+<script src="../../../_static/documentation_options.js?v=dc3f8073"></script>
+<script src="../../../_static/doctools.js?v=9bcbadda"></script>
+<script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+<script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../../../_static/copybutton.js?v=f281be69"></script>
+<script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+<script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+<script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+<script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/lfa/fx-forward-curves/fx1_fx-forward-fundamentals';</script>
+<link href="../../../genindex.html" rel="index" title="Index"/>
+<link href="../../../search.html" rel="search" title="Search"/>
+<link href="../fx-forwards/Fx_Forwards_Fundamentals.html" rel="next" title="FX Forwards Fundamentals"/>
+<link href="../forward-rate-agreements/FRA_Fundamentals.html" rel="prev" title="Forward Rate Agreements Fundamentals"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="en" name="docsearch:language"/>
+<meta content="" name="docsearch:version"/>
+</head>
+<body data-bs-root-margin="0px 0px -60%" data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-default-mode="" data-offset="180">
+<div class="skip-link d-print-none" id="pst-skip-link"><a href="#main-content">Skip to main content</a></div>
+<div id="pst-scroll-pixel-helper"></div>
+<button class="btn rounded-pill" id="pst-back-to-top" type="button">
+<i class="fa-solid fa-arrow-up"></i>Back to top</button>
+<dialog id="pst-search-dialog">
+<form action="../../../search.html" class="bd-search d-flex align-items-center" method="get">
+<i class="fa-solid fa-magnifying-glass"></i>
+<input aria-label="Search..." autocapitalize="off" autocomplete="off" autocorrect="off" class="form-control" name="q" placeholder="Search..." spellcheck="false" type="search"/>
+<span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+</dialog>
+<div class="pst-async-banner-revealer d-none">
+<aside aria-label="Version warning" class="d-none d-print-none" id="bd-header-version-warning"></aside>
+</div>
+<header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+</header>
+<div class="bd-container">
+<div class="bd-container__inner bd-page-width">
+<dialog id="pst-primary-sidebar-modal"></dialog>
+<div class="bd-sidebar-primary bd-sidebar" id="pst-primary-sidebar">
+<div class="sidebar-header-items sidebar-primary__section">
+</div>
+<div class="sidebar-primary-items__start sidebar-primary__section">
+<div class="sidebar-primary-item">
+<a class="navbar-brand logo" href="../../../index.html">
+<img alt="lseg-analytics-pricing 3.0.0b1 documentation - Home" class="logo__image only-light" src="../../../_static/lseg-logo.webp"/>
+<img alt="lseg-analytics-pricing 3.0.0b1 documentation - Home" class="logo__image only-dark pst-js-only" src="../../../_static/lseg-logo.webp"/>
+</a></div>
+<div class="sidebar-primary-item">
+<button aria-label="Search" class="btn search-button-field search-button__button pst-js-only" data-bs-placement="bottom" data-bs-toggle="tooltip" title="Search">
+<i class="fa-solid fa-magnifying-glass"></i>
+<span class="search-button__default-text">Search</span>
+<span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+<div class="sidebar-primary-item"><nav aria-label="Main" class="bd-links bd-docs-nav">
+<div class="bd-toc-item navbar-nav active">
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../config.html">Configuration</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../api.html">API Reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.async_handler.html">lseg_analytics.pricing.async_handler package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.common.html">lseg_analytics.pricing.common package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.delivery.html">lseg_analytics.pricing.delivery package</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.priceit.html">lseg_analytics.pricing.priceit package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.priceit.pit_constants.html">lseg_analytics.pricing.priceit.pit_constants module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.priceit.pit_enums.html">lseg_analytics.pricing.priceit.pit_enums module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.priceit.pit_formula.html">lseg_analytics.pricing.priceit.pit_formula module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.priceit.pit_formula_base.html">lseg_analytics.pricing.priceit.pit_formula_base module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.priceit.pit_keywords.html">lseg_analytics.pricing.priceit.pit_keywords module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.priceit.pit_payoff.html">lseg_analytics.pricing.priceit.pit_payoff module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.html">lseg_analytics.pricing.reference_data package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html">lseg_analytics.pricing.reference_data.calendars package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.floating_rate_indices.html">lseg_analytics.pricing.reference_data.floating_rate_indices package</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.market_data.html">lseg_analytics.pricing.market_data package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.market_data.commodities_curves.html">lseg_analytics.pricing.market_data.commodities_curves package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html">lseg_analytics.pricing.market_data.credit_curves package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.market_data.eq_volatility.html">lseg_analytics.pricing.market_data.eq_volatility package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html">lseg_analytics.pricing.market_data.fx_forward_curves package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_volatility.html">lseg_analytics.pricing.market_data.fx_volatility package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.market_data.inflation_curves.html">lseg_analytics.pricing.market_data.inflation_curves package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.market_data.interest_rate_curves.html">lseg_analytics.pricing.market_data.interest_rate_curves package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.market_data.ipa_interest_rate_curves.html">lseg_analytics.pricing.market_data.ipa_interest_rate_curves package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.market_data.ircaplet_volatility.html">lseg_analytics.pricing.market_data.ircaplet_volatility package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.market_data.irswaption_volatility.html">lseg_analytics.pricing.market_data.irswaption_volatility package</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.html">lseg_analytics.pricing.instruments package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.bond.html">lseg_analytics.pricing.instruments.bond package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.bond_future.html">lseg_analytics.pricing.instruments.bond_future package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.cap_floor.html">lseg_analytics.pricing.instruments.cap_floor package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.cds.html">lseg_analytics.pricing.instruments.cds package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.forward_rate_agreement.html">lseg_analytics.pricing.instruments.forward_rate_agreement package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.fx_forwards.html">lseg_analytics.pricing.instruments.fx_forwards package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.fx_spots.html">lseg_analytics.pricing.instruments.fx_spots package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.ir_swaps.html">lseg_analytics.pricing.instruments.ir_swaps package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.loans.html">lseg_analytics.pricing.instruments.loans package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.options.html">lseg_analytics.pricing.instruments.options package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.repo.html">lseg_analytics.pricing.instruments.repo package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.structured_notes.html">lseg_analytics.pricing.instruments.structured_notes package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.structured_products.html">lseg_analytics.pricing.instruments.structured_products package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.swaption.html">lseg_analytics.pricing.instruments.swaption package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.term_deposit.html">lseg_analytics.pricing.instruments.term_deposit package</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.job_manager.html">lseg_analytics.pricing.job_manager package</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.templates.html">lseg_analytics.pricing.templates package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.templates.instrument_templates.html">lseg_analytics.pricing.templates.instrument_templates package</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.yield_book_rest.html">lseg_analytics.pricing.yield_book_rest package</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../helpers.html">Helpers</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../../../examples.html">Examples and Demos</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../bond-futures/Bond_Future_Fundamentals.html">Bond Future Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../bonds/Bonds_Fundamentals.html">Bond Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../calendars/cal0_calendars-fundamentals.html">Calendars Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cap-floors/CapFloor_Fundamentals.html">CapFloor Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cds/CDS_Fundamentals.html">Credit Default Swaps (CDS) Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../commodities-curves/Commodity_Curves_Fundamentals.html">Commodity Curves Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../credit-curves/Credit_Curves_Fundamentals.html">Credit Curves Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../eq-volatilities/Equity_Volatility_Fundamentals.html">Equity Volatility Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../floating-rate-indices/Floating_Rate_Indices_Fundamentals.html">Floating Rate Indices Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../forward-rate-agreements/FRA_Fundamentals.html">Forward Rate Agreements Fundamentals</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">FX Forward Curves Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fx-forwards/Fx_Forwards_Fundamentals.html">FX Forwards Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fx-volatilities/FX_Volatility_Fundamentals.html">FX Volatility Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../inflation-curves/Inflation_Curves_Fundamentals.html">Inflation Curves Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../instrument-templates/Instrument_Templates_Fundamentals.html">Instrument Templates Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../interest-rate-curves/IR_Curves_Fundamentals.html">Interest Rate Curves Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ir-swaps/IR_Swaps_Fundamentals.html">Interest Rate Swaps Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ircaplet-volatilities/Caplets_Volatility_Fundamentals.html">IR Caplets Volatility Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../irswaption-volatilities/Swaption_Volatility_Fundamentals.html">Swaption Volatility Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../loans/Loans_Fundamentals.html">Loans Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../options/Equity_Options_Fundamentals.html">Equity Options Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../options/FX_Options_Fundamentals.html">FX Options Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../repos/Bond_Repo_Fundamentals.html">Bond Repo Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structured-products/TARF_Fundamentals.html">Target Accrual Redemption Forward (TARF) Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structured-products/Tutorial_PriceIt_Fundamentals.html">Build Structured Product Definitions with PriceIt</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../swaptions/Swaption_Fundamentals.html">Swaption Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../term-deposits/Term_Deposits_Fundamentals.html">Term Deposits Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../yieldbook-rest/YieldBook-Rest-Fundamentals.html">Yield Book Fundamentals</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../bond_futures_workflows.html">Bond Futures Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../bond-futures/workflows/Bond_Future_Parametrization.html">Bond Future Parametrization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../bond_workflows.html">Bonds Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../bonds/workflows/Bonds_Cashflows.html">Bond Cashflows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bonds/workflows/Bonds_FRN.html">Bond FRN Analytics and Cashflows</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../calendars_workflows.html">Calendars Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../calendars/workflows/1_generating_public_holidays_using_an_LSEG-defined_calendar.html">Generate public holidays using an LSEG-defined calendar</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../calendars/workflows/2_adding_a_period_to_a_date_taking_holidays_into_account.html">Adding periods to a date, taking holidays into account</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../calendars/workflows/3_counting_days_and_periods_between_two_dates_taking_holidays_into_account.html">Counting days and periods between two dates, taking holidays into account</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../calendars/workflows/4_generating_a_date_schedule_taking_holidays_into_account.html">Generate a date schedule, taking holidays into account</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../calendars/workflows/5_manipulate_user-defined_calendars.html">Manipulate user-defined calendars</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../cap_floors_workflows.html">CapFloor Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../cap-floors/workflows/CapFloor_Cashflows.html">CapFloor Cashflows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../cap-floors/workflows/CapFloor_Sensitivities.html">CapFloor Sensitivities</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../cds_workflows.html">Credit Default Swaps Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../cds/workflows/CDS_Advanced_User_Defined_with_2_Legs.html">Credit Default Swaps (CDS) Advanced User Defined 2 Legs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../cds/workflows/CDS_Cashflows_And_Survival_Probabilities.html">Credit Default Swaps (CDS) Cashflows &amp; Survival Probabilities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../cds/workflows/CDS_with_Index_RIC.html">Credit Default Swaps (CDS) with Index RIC</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../credit_curves_workflows.html">Credit Curves Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../credit-curves/workflows/Credit_Curves_Calibration_Methods.html">Credit Curves Calibration Methods</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../credit-curves/workflows/Credit_Curves_Comparison_Between_Issuers.html">Credit Curves Comparison between Issuers</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../eq_volatilities_workflows.html">ETI Volatility Surfaces Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../eq-volatilities/workflows/Equity_Volatility_Layouts.html">Equity Volatility Layouts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../eq-volatilities/workflows/Equity_Volatility_Model_Comparison.html">Equity Volatility Model Comparison</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../eq-volatilities/workflows/Equity_Volatility_Parameterization.html">Equity Volatility Parameterization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../forward_rate_agreement_workflows.html">Forward Rate Agreements Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../forward-rate-agreements/workflows/FRA_cash_settlement.html">Forward Rate Agreements Cash Settlement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../forward-rate-agreements/workflows/FRA_pricing_broken_date.html">Forward Rate Agreements Pricing on Broken Date</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../fx_forward_curve_workflows.html">FX Forward Curve Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="workflows/1_calculate_an_FX_forward_curve_defined_by_LSEG.html">Calculate an FX Forward curve defined by LSEG</a></li>
+<li class="toctree-l3"><a class="reference internal" href="workflows/2_create_an_FX_forward_curve_from_FX_forward_constituents.html">Create an FX Forward curve using FX Forward constituents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="workflows/3_create_an_FX_forward_curve_from_deposit_constituents.html">Create and save an FX Forward curve from deposit constituents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="workflows/4_create_an_FX_forward_curve_from_sources.html">Create and save an FX Forward curve from sources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="workflows/5_create_an_FX_forward_curve_from_cbs_and_IR_curves.html">Create and Save an FX Forward Curve from Currency Basis Swaps</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../fx_forward_workflows.html">FX Forwards Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../fx-forwards/workflows/1_price_an_FX_forward_on_broken_dates.html">Price an FX Forward on broken dates or non standard tenors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../fx-forwards/workflows/2_price_an_FX_forward_using_an_LSEG-defined_curve.html">Price an FX Forward using an LSEG-defined curve</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../fx-forwards/workflows/3_value_an_FX_forward_using_an_LSEG-defined_curve.html">Value an FX Forward using an LSEG-defined curve</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../fx_volatilities_workflows.html">FX Volatility Surfaces Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../fx-volatilities/workflows/Fx_Volatility_Layouts.html">FX Volatility Layouts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../fx-volatilities/workflows/Fx_Volatility_Model_Comparison.html">FX Volatility Model Comparison</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../fx-volatilities/workflows/Fx_Volatility_Parameterization.html">FX Volatility Parameterization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../inflation_curves_workflows.html">Inflation Curves Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../inflation-curves/workflows/Inflation_Curves_Override_CPIs_Parameterization.html">Inflation Curves Override CPIs &amp; Parameterization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../inflation-curves/workflows/Inflation_Curves_Seasonality.html">Inflation Curves Seasonality Adjustment</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../ir_swaps_workflows.html">IR Swaps Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../ir-swaps/workflows/10_capped_floored_swaps_valuation.html">Capped Floored Swaps Valuation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ir-swaps/workflows/1_interest_rate_swaps_templates.html">Interest Rate Swaps Templates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ir-swaps/workflows/2_interest_rate_indices.html">Interest Rate Indices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ir-swaps/workflows/3_interest_rate_swaps_valuation.html">Valuing Interest Rate Swaps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ir-swaps/workflows/4_cross_currency_basis_swap_valuation.html">Valuing Cross Currency Basis Swaps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ir-swaps/workflows/5_cross_currency_swap_valuation.html">Valuing Cross Currency Basis Swaps (fixed to float)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ir-swaps/workflows/6_non_deliverable_swap_valuation.html">Valuing NDCCS (Non deliverable cross currency swaps)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ir-swaps/workflows/7_IR_Vanilla_Swaps_OTC.html">Interest Rate Vanilla Swaps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ir-swaps/workflows/8_Cross_Currency_Swaps_OTC.html">Cross Currency Swaps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ir-swaps/workflows/9_inflation_swaps_valuation.html">Inflation Swaps Valuation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../ircaplet_volatilities_workflows.html">Interest Rate Caplets Volatility Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../ircaplet-volatilities/workflows/Caplets_Volatility_Layout.html">IR Caplets Volatility Layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ircaplet-volatilities/workflows/Caplets_Volatility_Parametrization.html">IR Caplets Volatility Parametrization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../irswaption_volatilities_workflows.html">Swaption Volatility Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../irswaption-volatilities/workflows/Swaption_Volatility_Parametrisation.html">Swaption Volatility Parametrisation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../options_workflows.html">Options Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../options/workflows/1_Vanilla_OTC_Option.html">Vanilla OTC Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../options/workflows/2_Asian_OTC_Option.html">Asian OTC Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../options/workflows/4_DoubleBarrier_OTC_Option.html">Double Barrier OTC Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../options/workflows/5_FX_Vanilla_OTC_Option.html">FX Vanilla OTC Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../options/workflows/6_FX_Asian_OTC_Option.html">FX Asian OTC Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../options/workflows/8_FX_BarrierDown_OTC_Option.html">FX Barrier Down OTC Options</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../repos_workflows.html">Bond Repo Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../repos/workflows/Bond_Repo_Cashflows.html">Bond Repo Cashflows</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../structured_notes_workflows.html">Structured Notes Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../structured-notes/workflows/Structured_Notes.html">Structured Notes</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../structured_products_workflows.html">Structured Products Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/CMS_Swap_Capped_Price-It_Payoff_Builder.html">CMS Swap Capped - Price-It Payoff Builder with Python</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/ELN_Autocallable_Athena_basket.html">Equity Linked Notes - Autocallable Athena (basket)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/ELN_Autocallable_Athena_single.html">Equity Linked Notes - Autocallable Athena (single)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/ELN_Autocallable_PhoenixMemory_basket.html">Equity Linked Notes - Autocallable Phoenix Memory (basket)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/ELN_Autocallable_PhoenixMemory_basket_Price-It_Payoff_Builder.html">Equity Linked Notes - Autocallable Phoenix Memory (basket) - Price-It Payoff Builder with Python</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/ELN_Autocallable_PhoenixMemory_single.html">Equity Linked Notes - Autocallable Phoenix Memory (single)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/ELN_Autocallable_Phoenix_basket.html">Equity Linked Notes - Autocallable Phoenix (basket)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/ELN_Autocallable_Phoenix_single.html">Equity Linked Notes - Autocallable Phoenix (single)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/ELN_ReverseConvertible_basket.html">Equity Linked Notes - Reverse Convertible (basket)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/ELN_ReverseConvertible_single.html">Equity Linked Notes - Reverse Convertible (single)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/ELN_ReverseConvertible_single_Price-It_Payoff_Builder.html">Equity Linked Notes - Reverse Convertible (single) - Price-It Payoff Builder with Python</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/Range_Accrual_Basics.html">Range Accrual Basics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/Range_Accrual_Basics_Price-It_Payoff_Builder.html">Range Accrual Basics - Price-It Payoff Builder with Python</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/Range_Accrual_Fixed_Funding_Leg_Callable.html">Callable Range Accrual with Fixed Funding Leg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/TARF_Barrier.html">Target Accrual Redemption Forward (TARF) Barrier</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/TARF_Dual_Strike.html">Target Accrual Redemption Forward (TARF) Dual Strike</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/TARF_Global_KO.html">Target Accrual Redemption Forward (TARF) Global KO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/TARF_Leveraged_KO.html">Target Accrual Redemption Forward (TARF) Leveraged KO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/TARF_Pivot.html">Target Accrual Redemption Forward (TARF) Pivot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/TARF_Target_KO.html">Target Accrual Redemption Forward (TARF) Target KO</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../swaption_workflows.html">Swaption Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../swaptions/workflows/Swaption_BERM.html">Swaption Bermudan swaption pricing and sensitivities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../swaptions/workflows/Swaption_EURO.html">Swaption European swaption pricing and sensitivities</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../term_deposits_workflows.html">Term Deposits Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../term-deposits/workflows/Term_Deposits_Cashflows.html">Term Deposits Cashflows</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../yieldbook_rest_workflows.html">Yield Book Rest Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../yieldbook-rest/workflows/Bulk_Functions.html">Bulk Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../yieldbook-rest/workflows/Complex_Cash_Flow.html">Complex Cash Flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../yieldbook-rest/workflows/Complex_Price_Yield.html">Complex Price Yield</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../yieldbook-rest/workflows/Complex_Scenario_Analysis.html">Complex Scenario Analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../yieldbook-rest/workflows/Multi_Scenario_Scenario_Analysis.html">Multi-Scenario Scenario Analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../yieldbook-rest/workflows/Multiple_Instruments_fetch.html">Multiple Instrument Reference Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../yieldbook-rest/workflows/Simple_Cash_Flow.html">Simple Cash Flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../yieldbook-rest/workflows/Simple_Price_Yield.html">Simple Price Yield</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../yieldbook-rest/workflows/Simple_Scenario_Analysis.html">Simple Scenario Analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../yieldbook-rest/workflows/Single_Instrument_fetch.html">Single Instrument Reference Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../yieldbook-rest/workflows/User_Defined_Instrument_Creation.html">User Defined Instrument Creation</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../changelog.html">Changelog</a></li>
+</ul>
+</div>
+</nav></div>
+</div>
+<div class="sidebar-primary-items__end sidebar-primary__section">
+<div class="sidebar-primary-item">
+<div class="flat" data-ea-manual="true" data-ea-publisher="readthedocs" data-ea-type="readthedocs-sidebar" id="ethical-ad-placement">
+</div></div>
+</div>
+</div>
+<main class="bd-main" id="main-content" role="main">
+<div class="sbt-scroll-pixel-helper"></div>
+<div class="bd-content">
+<div class="bd-article-container">
+<div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+<div class="header-article-items__start">
+<div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" data-bs-placement="bottom" data-bs-toggle="tooltip" title="Toggle primary sidebar">
+<span class="fa-solid fa-bars"></span>
+</button></div>
+</div>
+<div class="header-article-items__end">
+<div class="header-article-item">
+<div class="article-header-buttons">
+<div class="dropdown dropdown-download-buttons">
+<button aria-expanded="false" aria-label="Download this page" class="btn dropdown-toggle" data-bs-toggle="dropdown" type="button">
+<i class="fas fa-download"></i>
+</button>
+<ul class="dropdown-menu">
+<li><a class="btn btn-sm btn-download-source-button dropdown-item" data-bs-placement="left" data-bs-toggle="tooltip" href="../../../_sources/notebooks/lfa/fx-forward-curves/fx1_fx-forward-fundamentals.ipynb" target="_blank" title="Download source file">
+<span class="btn__icon-container">
+<i class="fas fa-file"></i>
+</span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+<li>
+<button class="btn btn-sm btn-download-pdf-button dropdown-item" data-bs-placement="left" data-bs-toggle="tooltip" onclick="window.print()" title="Print to PDF">
+<span class="btn__icon-container">
+<i class="fas fa-file-pdf"></i>
+</span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+</ul>
+</div>
+<button class="btn btn-sm btn-fullscreen-button pst-navbar-icon" data-bs-placement="bottom" data-bs-toggle="tooltip" onclick="toggleFullScreen()" title="Fullscreen mode">
+<span class="btn__icon-container">
+<i class="fas fa-expand"></i>
+</span>
+</button>
+<button aria-label="Color mode" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" data-bs-placement="bottom" data-bs-title="Color mode" data-bs-toggle="tooltip">
+<i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+<i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+<i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+</button>
+<button aria-label="Search" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" data-bs-placement="bottom" data-bs-toggle="tooltip" title="Search">
+<i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" data-bs-placement="bottom" data-bs-toggle="tooltip" title="Toggle secondary sidebar">
+<span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+</div>
+</div>
+</div>
+<div class="onlyprint" id="jb-print-docs-body">
+<h1>FX Forward Curves Fundamentals</h1>
+<!-- Table of contents -->
+<div id="print-main-content">
+<div id="jb-print-toc">
+<div>
+<h2> Contents </h2>
+</div>
+<nav aria-label="Page">
+<ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Imports">Imports</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Constructors">Constructors</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Definition">Definition</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Description">Description</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Builders">Builders</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Create-FxForwardCurve-from-scratch.">Create FxForwardCurve from scratch.</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Create-definition-from-FXForwards">Create definition from FXForwards</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Create-definition-from-deposits">Create definition from deposits</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Save">Save</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Clone">Clone</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Location">Location</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Resource-ID">Resource ID</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Load">Load</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#By-name">By name</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#By-ID">By ID</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Search">Search</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Search-for-all-curves">Search for all curves</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Search-for-curves-by-names">Search for curves by names</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Search-for-curves-by-spaces">Search for curves by spaces</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Search-for-curves-by-tags">Search for curves by tags</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Combine-search-criteria">Combine search criteria</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Data-access">Data access</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Curves-functions">Curves functions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Calculate">Calculate</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Delete">Delete</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#By-ID:">By ID:</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#By-name-and-space-unique-pair:">By name and space unique pair:</a></li>
+</ul>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div id="searchbox"></div>
+<article class="bd-article">
+<section id="FX-Forward-Curves-Fundamentals">
+<h1>FX Forward Curves Fundamentals<a class="headerlink" href="#FX-Forward-Curves-Fundamentals" title="Link to this heading">#</a></h1>
+<section id="Imports">
+<h2>Imports<a class="headerlink" href="#Imports" title="Link to this heading">#</a></h2>
+<p>You can use namespaces in your Python by importing the necessary modules.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span>
+
+<span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.common.html#module-lseg_analytics.pricing.common" title="lseg_analytics.pricing.common"><span class="nn">lseg_analytics.pricing.common</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.common.html#lseg_analytics.pricing.common.Description" title="lseg_analytics.pricing._basic_client.models._models.Description"><span class="n">Description</span></a><span class="p">,</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.common.html#lseg_analytics.pricing.common.TenorType" title="lseg_analytics.pricing._basic_client.models._enums.TenorType"><span class="n">TenorType</span></a><span class="p">,</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.common.html#lseg_analytics.pricing.common.Quote" title="lseg_analytics.pricing._basic_client.models._models.Quote"><span class="n">Quote</span></a><span class="p">,</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.common.html#lseg_analytics.pricing.common.QuoteDefinition" title="lseg_analytics.pricing._basic_client.models._models.QuoteDefinition"><span class="n">QuoteDefinition</span></a>
+
+<span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#module-lseg_analytics.pricing.market_data.fx_forward_curves" title="lseg_analytics.pricing.market_data.fx_forward_curves"><span class="nn">lseg_analytics.pricing.market_data.fx_forward_curves</span></a><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.DepositFxConstituent" title="lseg_analytics.pricing._basic_client.models._models.DepositFxConstituent"><span class="n">DepositFxConstituent</span></a><span class="p">,</span>
+    <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.interest_rate_curves.html#lseg_analytics.pricing.market_data.interest_rate_curves.DepositConstituentDefinition" title="lseg_analytics.pricing._basic_client.models._models.DepositConstituentDefinition"><span class="n">DepositConstituentDefinition</span></a><span class="p">,</span>
+    <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.CurrencyBasisSwapConstituent" title="lseg_analytics.pricing._basic_client.models._models.CurrencyBasisSwapConstituent"><span class="n">CurrencyBasisSwapConstituent</span></a><span class="p">,</span>
+    <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.CurrencyBasisSwapConstituentDefinition" title="lseg_analytics.pricing._basic_client.models._models.CurrencyBasisSwapConstituentDefinition"><span class="n">CurrencyBasisSwapConstituentDefinition</span></a><span class="p">,</span>
+    <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.FxForwardConstituent" title="lseg_analytics.pricing._basic_client.models._models.FxForwardConstituent"><span class="n">FxForwardConstituent</span></a><span class="p">,</span>
+    <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.FxSpotConstituentDefinition" title="lseg_analytics.pricing._basic_client.models._models.FxSpotConstituentDefinition"><span class="n">FxSpotConstituentDefinition</span></a><span class="p">,</span>
+    <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.FxForwardConstituentDefinition" title="lseg_analytics.pricing._basic_client.models._models.FxForwardConstituentDefinition"><span class="n">FxForwardConstituentDefinition</span></a><span class="p">,</span>
+    <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.FxSpotConstituent" title="lseg_analytics.pricing._basic_client.models._models.FxSpotConstituent"><span class="n">FxSpotConstituent</span></a><span class="p">,</span>
+    <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.IndirectSourcesDeposits" title="lseg_analytics.pricing._basic_client.models._models.IndirectSourcesDeposits"><span class="n">IndirectSourcesDeposits</span></a><span class="p">,</span>
+    <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.IndirectSourcesSwaps" title="lseg_analytics.pricing._basic_client.models._models.IndirectSourcesSwaps"><span class="n">IndirectSourcesSwaps</span></a><span class="p">,</span>
+    <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.FxForwardCurve" title="lseg_analytics.pricing.market_data.fx_forward_curves._fx_forward_curve.FxForwardCurve"><span class="n">FxForwardCurve</span></a><span class="p">,</span>
+    <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.FxForwardCurveDefinition" title="lseg_analytics.pricing._basic_client.models._models.FxForwardCurveDefinition"><span class="n">FxForwardCurveDefinition</span></a><span class="p">,</span>
+    <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.delete" title="lseg_analytics.pricing.market_data.fx_forward_curves.delete"><span class="n">delete</span></a><span class="p">,</span>
+    <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.load" title="lseg_analytics.pricing.market_data.fx_forward_curves.load"><span class="n">load</span></a><span class="p">,</span>
+    <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.search" title="lseg_analytics.pricing.market_data.fx_forward_curves.search"><span class="n">search</span></a><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>You can import api modules using their original names:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.html#module-lseg_analytics.pricing.market_data" title="lseg_analytics.pricing.market_data"><span class="nn">lseg_analytics.pricing.market_data</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#module-lseg_analytics.pricing.market_data.fx_forward_curves" title="lseg_analytics.pricing.market_data.fx_forward_curves"><span class="n">fx_forward_curves</span></a>
+
+<span class="n">fx_forward_curves</span><span class="o">.</span><span class="vm">__name__</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+'lseg_analytics.pricing.market_data.fx_forward_curves'
+</pre></div></div>
+</div>
+<p>Or you can import them using an alias to prevent name conflicts:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.html#module-lseg_analytics.pricing.market_data" title="lseg_analytics.pricing.market_data"><span class="nn">lseg_analytics.pricing.market_data</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#module-lseg_analytics.pricing.market_data.fx_forward_curves" title="lseg_analytics.pricing.market_data.fx_forward_curves"><span class="n">fx_forward_curves</span></a> <span class="k">as</span> <span class="n">ffc</span>
+
+<a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.FxForwardCurve" title="lseg_analytics.pricing.market_data.fx_forward_curves._fx_forward_curve.FxForwardCurve"><span class="n">ffc</span><span class="o">.</span><span class="n">FxForwardCurve</span></a><span class="p">,</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.load" title="lseg_analytics.pricing.market_data.fx_forward_curves.load"><span class="n">ffc</span><span class="o">.</span><span class="n">load</span></a>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+(lseg_analytics.pricing.market_data.fx_forward_curves._fx_forward_curve.FxForwardCurve,
+ &lt;function lseg_analytics.pricing.market_data.fx_forward_curves._functions.load(*, resource_id: Optional[str] = None, name: Optional[str] = None, space: Optional[str] = None)&gt;)
+</pre></div></div>
+</div>
+</section>
+<section id="Constructors">
+<h2>Constructors<a class="headerlink" href="#Constructors" title="Link to this heading">#</a></h2>
+<p>Each object might have the following parameters:</p>
+<ul class="simple">
+<li><p>A definition containing information that <em>defines</em> a resource, used to build the resource object itself.</p></li>
+<li><p>A description containing information that <em>describes</em> a resource, for example a summary and/or tags.</p></li>
+</ul>
+<p>The definition is mandatory while description is optional.</p>
+<section id="Definition">
+<h3>Definition<a class="headerlink" href="#Definition" title="Link to this heading">#</a></h3>
+<p>You can construct objects in more than one way.</p>
+<p>In this case, define the FxForwardCurve with a simple ‘definition’:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Create a FxForwardCurve instance.</span>
+<a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.FxForwardCurve" title="lseg_analytics.pricing.market_data.fx_forward_curves._fx_forward_curve.FxForwardCurve"><span class="n">new_curve</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.FxForwardCurve" title="lseg_analytics.pricing.market_data.fx_forward_curves._fx_forward_curve.FxForwardCurve"><span class="n">FxForwardCurve</span></a><span class="p">(</span>
+    <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.FxForwardCurveDefinition" title="lseg_analytics.pricing._basic_client.models._models.FxForwardCurveDefinition"><span class="n">FxForwardCurveDefinition</span></a><span class="p">(</span>
+        <span class="n">cross_currency</span><span class="o">=</span><span class="s2">"USDJPY"</span><span class="p">,</span> <span class="n">reference_currency</span><span class="o">=</span><span class="s2">"JPY"</span>
+    <span class="p">)</span>
+<span class="p">)</span>
+
+<a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.FxForwardCurve" title="lseg_analytics.pricing.market_data.fx_forward_curves._fx_forward_curve.FxForwardCurve"><span class="n">new_curve</span></a>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&lt;FxForwardCurve space=None name='' unsaved&gt;
+</pre></div></div>
+</div>
+</section>
+<section id="Description">
+<h3>Description<a class="headerlink" href="#Description" title="Link to this heading">#</a></h3>
+<p>You can add the description later:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">new_curve</span><span class="o">.</span><span class="n">description</span><span class="o">.</span><span class="n">summary</span><span class="o">=</span><span class="s2">"New curve"</span>
+
+<span class="n">new_curve</span><span class="o">.</span><span class="n">description</span><span class="o">.</span><span class="n">summary</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+'New curve'
+</pre></div></div>
+</div>
+</section>
+</section>
+<section id="Builders">
+<h2>Builders<a class="headerlink" href="#Builders" title="Link to this heading">#</a></h2>
+<p>Curves can have a large number of parameters to enable them to cover many use cases. This provides flexibility, but makes curve creation complex.</p>
+<p>The platform provides dedicated endpoints to create curves for specific use cases, allowing creation using only the parameters necessary for that use.</p>
+<p>These endpoints are exposed as functions.</p>
+<section id="Create-FxForwardCurve-from-scratch.">
+<h3>Create FxForwardCurve from scratch.<a class="headerlink" href="#Create-FxForwardCurve-from-scratch." title="Link to this heading">#</a></h3>
+<p>This example creates a FX forward curve without using one of the dedicated functions.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.FxForwardCurve" title="lseg_analytics.pricing.market_data.fx_forward_curves._fx_forward_curve.FxForwardCurve"><span class="n">curve_from_scratch</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.FxForwardCurve" title="lseg_analytics.pricing.market_data.fx_forward_curves._fx_forward_curve.FxForwardCurve"><span class="n">FxForwardCurve</span></a><span class="p">(</span>
+    <span class="n">description</span><span class="o">=</span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.common.html#lseg_analytics.pricing.common.Description" title="lseg_analytics.pricing._basic_client.models._models.Description"><span class="n">Description</span></a><span class="p">(</span><span class="n">summary</span><span class="o">=</span><span class="s2">"My FX Forward Curve"</span><span class="p">,</span> <span class="n">tags</span><span class="o">=</span><span class="p">[</span><span class="s2">"tag1"</span><span class="p">,</span> <span class="s2">"tag2"</span><span class="p">]),</span>
+    <span class="n">definition</span><span class="o">=</span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.FxForwardCurveDefinition" title="lseg_analytics.pricing._basic_client.models._models.FxForwardCurveDefinition"><span class="n">FxForwardCurveDefinition</span></a><span class="p">(</span>
+        <span class="n">cross_currency</span><span class="o">=</span><span class="s2">"EURCHF"</span><span class="p">,</span>
+        <span class="n">reference_currency</span><span class="o">=</span><span class="s2">"TRY"</span><span class="p">,</span>
+        <span class="n">constituents</span><span class="o">=</span><span class="p">[</span>
+            <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.FxSpotConstituent" title="lseg_analytics.pricing._basic_client.models._models.FxSpotConstituent"><span class="n">FxSpotConstituent</span></a><span class="p">(</span>
+                <span class="n">quote</span><span class="o">=</span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.common.html#lseg_analytics.pricing.common.Quote" title="lseg_analytics.pricing._basic_client.models._models.Quote"><span class="n">Quote</span></a><span class="p">(</span><span class="n">definition</span><span class="o">=</span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.common.html#lseg_analytics.pricing.common.QuoteDefinition" title="lseg_analytics.pricing._basic_client.models._models.QuoteDefinition"><span class="n">QuoteDefinition</span></a><span class="p">(</span><span class="n">instrument_code</span><span class="o">=</span><span class="s2">"TRY="</span><span class="p">)),</span>
+                <span class="n">definition</span><span class="o">=</span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.FxSpotConstituentDefinition" title="lseg_analytics.pricing._basic_client.models._models.FxSpotConstituentDefinition"><span class="n">FxSpotConstituentDefinition</span></a><span class="p">(</span><span class="n">template</span><span class="o">=</span><span class="s2">"USDEUR"</span><span class="p">),</span>
+            <span class="p">),</span>
+            <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.FxForwardConstituent" title="lseg_analytics.pricing._basic_client.models._models.FxForwardConstituent"><span class="n">FxForwardConstituent</span></a><span class="p">(</span>
+                <span class="n">definition</span><span class="o">=</span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.FxForwardConstituentDefinition" title="lseg_analytics.pricing._basic_client.models._models.FxForwardConstituentDefinition"><span class="n">FxForwardConstituentDefinition</span></a><span class="p">(</span><span class="n">template</span><span class="o">=</span><span class="s2">"USDEUR"</span><span class="p">),</span>
+            <span class="p">),</span>
+            <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.CurrencyBasisSwapConstituent" title="lseg_analytics.pricing._basic_client.models._models.CurrencyBasisSwapConstituent"><span class="n">CurrencyBasisSwapConstituent</span></a><span class="p">(</span>
+                <span class="n">definition</span><span class="o">=</span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.CurrencyBasisSwapConstituentDefinition" title="lseg_analytics.pricing._basic_client.models._models.CurrencyBasisSwapConstituentDefinition"><span class="n">CurrencyBasisSwapConstituentDefinition</span></a><span class="p">(</span>
+                    <span class="n">template</span><span class="o">=</span><span class="s2">"USDEUR"</span><span class="p">,</span> <span class="n">tenor</span><span class="o">=</span><span class="s2">"1W"</span>
+                <span class="p">),</span>
+            <span class="p">),</span>
+            <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.DepositFxConstituent" title="lseg_analytics.pricing._basic_client.models._models.DepositFxConstituent"><span class="n">DepositFxConstituent</span></a><span class="p">(</span>
+                <span class="n">definition</span><span class="o">=</span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.interest_rate_curves.html#lseg_analytics.pricing.market_data.interest_rate_curves.DepositConstituentDefinition" title="lseg_analytics.pricing._basic_client.models._models.DepositConstituentDefinition"><span class="n">DepositConstituentDefinition</span></a><span class="p">(</span>
+                    <span class="n">tenor</span><span class="o">=</span><span class="s2">"1D"</span><span class="p">,</span> <span class="n">template</span><span class="o">=</span><span class="s2">"USDEUR"</span>
+                <span class="p">)</span>
+            <span class="p">),</span>
+        <span class="p">],</span>
+    <span class="p">),</span>
+<span class="p">)</span>
+
+<a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.FxForwardCurve" title="lseg_analytics.pricing.market_data.fx_forward_curves._fx_forward_curve.FxForwardCurve"><span class="n">curve_from_scratch</span></a>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&lt;FxForwardCurve space=None name='' unsaved&gt;
+</pre></div></div>
+</div>
+</section>
+<section id="Create-definition-from-FXForwards">
+<h3>Create definition from FXForwards<a class="headerlink" href="#Create-definition-from-FXForwards" title="Link to this heading">#</a></h3>
+<p>This example creates a curve from FXForwards.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.FxForwardCurve" title="lseg_analytics.pricing.market_data.fx_forward_curves._fx_forward_curve.FxForwardCurve"><span class="n">from_fx_forwards</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.create_from_fx_forwards" title="lseg_analytics.pricing.market_data.fx_forward_curves.create_from_fx_forwards"><span class="n">fx_forward_curves</span><span class="o">.</span><span class="n">create_from_fx_forwards</span></a><span class="p">(</span>
+            <span class="n">cross_currency</span><span class="o">=</span><span class="s2">"EURGBP"</span><span class="p">,</span>
+            <span class="n">reference_currency</span><span class="o">=</span><span class="s2">"USD"</span><span class="p">,</span>
+            <span class="n">sources</span><span class="o">=</span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.IndirectSourcesSwaps" title="lseg_analytics.pricing._basic_client.models._models.IndirectSourcesSwaps"><span class="n">IndirectSourcesSwaps</span></a><span class="p">(</span><span class="n">base_fx_forwards</span><span class="o">=</span><span class="s2">"RFB"</span><span class="p">),</span>
+            <span class="n">additional_tenor_types</span><span class="o">=</span><span class="p">[</span><span class="n">TenorType</span><span class="o">.</span><span class="n">LONG</span><span class="p">,</span> <span class="n">TenorType</span><span class="o">.</span><span class="n">END_OF_MONTH</span><span class="p">],</span>
+        <span class="p">)</span>
+
+<a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.FxForwardCurve" title="lseg_analytics.pricing.market_data.fx_forward_curves._fx_forward_curve.FxForwardCurve"><span class="n">from_fx_forwards</span></a>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&lt;FxForwardCurve space=None name='' unsaved&gt;
+</pre></div></div>
+</div>
+</section>
+<section id="Create-definition-from-deposits">
+<h3>Create definition from deposits<a class="headerlink" href="#Create-definition-from-deposits" title="Link to this heading">#</a></h3>
+<p>This example creates a curve from Deposits.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.FxForwardCurve" title="lseg_analytics.pricing.market_data.fx_forward_curves._fx_forward_curve.FxForwardCurve"><span class="n">from_deposits</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.create_from_deposits" title="lseg_analytics.pricing.market_data.fx_forward_curves.create_from_deposits"><span class="n">fx_forward_curves</span><span class="o">.</span><span class="n">create_from_deposits</span></a><span class="p">(</span>
+            <span class="n">cross_currency</span><span class="o">=</span><span class="s2">"EURGBP"</span><span class="p">,</span>
+            <span class="n">additional_tenor_types</span><span class="o">=</span><span class="p">[</span><span class="n">TenorType</span><span class="o">.</span><span class="n">LONG</span><span class="p">,</span> <span class="n">TenorType</span><span class="o">.</span><span class="n">END_OF_MONTH</span><span class="p">],</span>
+        <span class="p">)</span>
+
+<a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.FxForwardCurve" title="lseg_analytics.pricing.market_data.fx_forward_curves._fx_forward_curve.FxForwardCurve"><span class="n">from_deposits</span></a>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&lt;FxForwardCurve space=None name='' unsaved&gt;
+</pre></div></div>
+</div>
+</section>
+</section>
+<section id="Save">
+<h2>Save<a class="headerlink" href="#Save" title="Link to this heading">#</a></h2>
+<p>This example illustrates how you can save a curve to a space.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">os</span><span class="w"> </span><span class="kn">import</span> <span class="n">name</span>
+
+
+<a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.FxForwardCurve" title="lseg_analytics.pricing.market_data.fx_forward_curves._fx_forward_curve.FxForwardCurve"><span class="n">curve</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.FxForwardCurve" title="lseg_analytics.pricing.market_data.fx_forward_curves._fx_forward_curve.FxForwardCurve"><span class="n">FxForwardCurve</span></a><span class="p">(</span>
+    <span class="n">definition</span><span class="o">=</span><span class="n">from_fx_forwards</span><span class="o">.</span><span class="n">definition</span><span class="p">,</span>
+    <span class="n">description</span><span class="o">=</span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.common.html#lseg_analytics.pricing.common.Description" title="lseg_analytics.pricing._basic_client.models._models.Description"><span class="n">Description</span></a><span class="p">(</span><span class="n">summary</span><span class="o">=</span><span class="s2">"EURGBP Fx Forward Curve via USD"</span><span class="p">,</span> <span class="n">tags</span><span class="o">=</span><span class="p">[</span><span class="s2">"EURGBP"</span><span class="p">,</span> <span class="s2">"EUR"</span><span class="p">,</span> <span class="s2">"GBP"</span><span class="p">,</span> <span class="s2">"FxCurve"</span><span class="p">]),</span>
+<span class="p">)</span>
+
+<a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.FxForwardCurve" title="lseg_analytics.pricing.market_data.fx_forward_curves._fx_forward_curve.FxForwardCurve"><span class="n">curve</span></a>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&lt;FxForwardCurve space=None name='' unsaved&gt;
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">curve</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"EURGBP_Fx_Forward_Curve"</span><span class="p">,</span> <span class="n">space</span><span class="o">=</span><span class="s2">"HOME"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+True
+</pre></div></div>
+</div>
+</section>
+<section id="Clone">
+<h2>Clone<a class="headerlink" href="#Clone" title="Link to this heading">#</a></h2>
+<p>Clone the existing instance on definition and description.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.FxForwardCurve" title="lseg_analytics.pricing.market_data.fx_forward_curves._fx_forward_curve.FxForwardCurve"><span class="n">cloned_fx_forward</span></a> <span class="o">=</span> <span class="n">curve</span><span class="o">.</span><span class="n">clone</span><span class="p">()</span>
+<span class="n">cloned_fx_forward</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"my_saved_curve2"</span><span class="p">,</span> <span class="n">space</span><span class="o">=</span><span class="s2">"HOME"</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Curve_id: </span><span class="si">{</span><span class="n">curve</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Cloned_fx_forwards_id: </span><span class="si">{</span><span class="n">cloned_fx_forward</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.delete" title="lseg_analytics.pricing.market_data.fx_forward_curves.delete"><span class="n">delete</span></a><span class="p">(</span><span class="n">resource_id</span><span class="o">=</span><span class="n">cloned_fx_forward</span><span class="o">.</span><span class="n">id</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Curve_id: f4b3d062-4fb1-4c35-a549-af095c1d747a
+Cloned_fx_forwards_id: befab179-837e-46e5-877d-6ad9defbcf0d
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+True
+</pre></div></div>
+</div>
+</section>
+<section id="Location">
+<h2>Location<a class="headerlink" href="#Location" title="Link to this heading">#</a></h2>
+<p>Name and space are location attributes, which are automatically set when a resource object is saved for the first time.</p>
+<p>Unsaved resources have their name and space set to None.</p>
+<p>Location attributes are read-only.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Curve name: </span><span class="si">{</span><span class="n">curve</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Curve space: </span><span class="si">{</span><span class="n">curve</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">space</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Curve name: EURGBP_Fx_Forward_Curve
+Curve space: HOME
+</pre></div></div>
+</div>
+</section>
+<section id="Resource-ID">
+<h2>Resource ID<a class="headerlink" href="#Resource-ID" title="Link to this heading">#</a></h2>
+<p>A resource ID is the unique resource identifier for an object on the platform.</p>
+<p>The resource ID is created on saving.</p>
+<p>IDs are read-only.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">curve_id</span> <span class="o">=</span> <span class="n">curve</span><span class="o">.</span><span class="n">id</span>
+
+<span class="n">curve_id</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+'f4b3d062-4fb1-4c35-a549-af095c1d747a'
+</pre></div></div>
+</div>
+</section>
+<section id="Load">
+<h2>Load<a class="headerlink" href="#Load" title="Link to this heading">#</a></h2>
+<p>Previously saved resources can be loaded in either by name or by ID.</p>
+<section id="By-name">
+<h3>By name<a class="headerlink" href="#By-name" title="Link to this heading">#</a></h3>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">loaded_by_name_curve</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.load" title="lseg_analytics.pricing.market_data.fx_forward_curves.load"><span class="n">load</span></a><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"EURGBP_Fx_Forward_Curve"</span><span class="p">)</span>
+<span class="n">loaded_by_name_curve</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&lt;FxForwardCurve space='HOME' name='EURGBP_Fx_Forward_Curve' f4b3d062‥&gt;
+</pre></div></div>
+</div>
+</section>
+<section id="By-ID">
+<h3>By ID<a class="headerlink" href="#By-ID" title="Link to this heading">#</a></h3>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">loaded_by_id_curve</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.load" title="lseg_analytics.pricing.market_data.fx_forward_curves.load"><span class="n">load</span></a><span class="p">(</span><span class="n">resource_id</span><span class="o">=</span><span class="n">curve_id</span><span class="p">)</span>
+<span class="n">loaded_by_id_curve</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&lt;FxForwardCurve space='HOME' name='EURGBP_Fx_Forward_Curve' f4b3d062‥&gt;
+</pre></div></div>
+</div>
+<p>Space is optional, but crucial if you need to have resources with the same name in different spaces:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">loaded_by_name_and_space_curve</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.load" title="lseg_analytics.pricing.market_data.fx_forward_curves.load"><span class="n">load</span></a><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"EURGBP_Fx_Forward_Curve"</span><span class="p">,</span> <span class="n">space</span><span class="o">=</span><span class="s2">"HOME"</span><span class="p">)</span>
+<span class="n">loaded_by_name_and_space_curve</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&lt;FxForwardCurve space='HOME' name='EURGBP_Fx_Forward_Curve' f4b3d062‥&gt;
+</pre></div></div>
+</div>
+</section>
+</section>
+<section id="Search">
+<h2>Search<a class="headerlink" href="#Search" title="Link to this heading">#</a></h2>
+<p>You can search for previously saved curves using the following techniques.</p>
+<section id="Search-for-all-curves">
+<h3>Search for all curves<a class="headerlink" href="#Search-for-all-curves" title="Link to this heading">#</a></h3>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[17]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">curves</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.search" title="lseg_analytics.pricing.market_data.fx_forward_curves.search"><span class="n">search</span></a><span class="p">()</span>
+
+<span class="n">curves</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[17]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+[{'type': 'FxForwardCurve', 'id': '334e46c7-257e-4436-9cb2-2d72773055ac', 'location': {'space': 'HOME', 'name': 'EURGBP_curve_from_FxForward_testEkMRcf'}, 'description': {'summary': 'My EURGBP curve from FxForward', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': 'f4b3d062-4fb1-4c35-a549-af095c1d747a', 'location': {'space': 'HOME', 'name': 'EURGBP_Fx_Forward_Curve'}, 'description': {'summary': 'EURGBP Fx Forward Curve via USD', 'tags': ['EURGBP', 'EUR', 'GBP', 'FxCurve']}},
+ {'type': 'FxForwardCurve', 'id': '1cc3b925-411a-4189-8660-64639a1d039f', 'location': {'space': 'HOME', 'name': 'TestCurve_AmGskl'}, 'description': {'summary': '', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '08b06333-bc98-4528-b145-86a2485c6b33', 'location': {'space': 'HOME', 'name': 'TestCurve_b5bHjm'}, 'description': {'summary': '', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '7bce5931-f4f5-487e-a218-7b8c0011b3cc', 'location': {'space': 'HOME', 'name': 'TestCurve_B89Vyu'}, 'description': {'summary': '', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '4a2aed4a-93c9-4930-8afd-ca53f9b886af', 'location': {'space': 'HOME', 'name': 'TestCurve_C8HOgF'}, 'description': {'summary': '', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '0fa046c1-a0d2-4816-a9d0-1cfbbd21dc1d', 'location': {'space': 'HOME', 'name': 'TestCurve_EKNRD1'}, 'description': {'summary': '', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '664dba1f-fbb1-4eb9-8cea-dafca8fd5c90', 'location': {'space': 'HOME', 'name': 'TestCurve_k3CRcs'}, 'description': {'summary': '', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '55ca84c6-f98d-473e-8889-dcda119d6cb5', 'location': {'space': 'HOME', 'name': 'TestCurve_SEzppd'}, 'description': {'summary': '', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '9c21e54b-bbf6-4e4f-96b1-ca080210ca96', 'location': {'space': 'HOME', 'name': 'TestCurve_TrEpUn'}, 'description': {'summary': '', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '66e7470f-2ece-427e-96b2-113978cdc086', 'location': {'space': 'HOME', 'name': 'TestCurve_uHKvp3'}, 'description': {'summary': '', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': 'edf17288-103c-47bc-bb20-d0d65f50f231', 'location': {'space': 'HOME', 'name': 'TestCurve_we9NO0'}, 'description': {'summary': '', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '189d51d6-a69f-4590-9d72-03cdca01c547', 'location': {'space': 'HOME', 'name': 'TestCurve_Ypk7vc'}, 'description': {'summary': '', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '64be2734-1ff3-4e91-86f5-0f4005274876', 'location': {'space': 'HOME', 'name': 'TestCurve_YxxmDN'}, 'description': {'summary': '', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '7bbef511-5e4f-4b3b-952d-43ae78cba800', 'location': {'space': 'HOME', 'name': 'TestCurve_z9Fupb'}, 'description': {'summary': '', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '61be5d8b-b80e-403a-95c4-1d19e00723d4', 'location': {'space': 'HOME', 'name': 'TestCurve_Zt31Yl'}, 'description': {'summary': '', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '8624ce0d-ad56-42ac-acd0-f7d21f32be2b', 'location': {'space': 'LSEG', 'name': 'AUD_AONIAUSD_SOFR_FxCross'}, 'description': {'summary': 'LSEG AUD AONIA/USD SOFR FxCross', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '3a45f4cb-29b7-4607-9f2e-7ab8a8086535', 'location': {'space': 'LSEG', 'name': 'AUD_BBSWUSD_SOFR_FxCross'}, 'description': {'summary': 'LSEG AUD BBSW/USD SOFR FxCross', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '1d3c2ac9-2761-499a-8df4-cc7e054bb029', 'location': {'space': 'LSEG', 'name': 'AUD_CAD_FxForward'}, 'description': {'summary': 'LSEG AUD CAD FxForward', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '9bac7c80-4d50-45ad-b66a-d935a8cf5655', 'location': {'space': 'LSEG', 'name': 'AUD_CHF_FxForward'}, 'description': {'summary': 'LSEG AUD CHF FxForward', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '11edca10-aa9b-4cc3-9b86-54d5d78119df', 'location': {'space': 'LSEG', 'name': 'AUD_JPY_FxForward'}, 'description': {'summary': 'LSEG AUD JPY FxForward', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '01ea94d4-710e-4769-b937-fa485a0dea36', 'location': {'space': 'LSEG', 'name': 'AUD_NZD_FxForward'}, 'description': {'summary': 'LSEG AUD NZD FxForward', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '310211eb-0490-4d16-9550-86780aa4639b', 'location': {'space': 'LSEG', 'name': 'AUD_USD_FxCross'}, 'description': {'summary': 'LSEG AUD USD FxCross', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': 'cc31e969-e64c-4e11-b266-75b335c0d788', 'location': {'space': 'LSEG', 'name': 'AUD_USD_FxForward'}, 'description': {'summary': 'LSEG AUD USD FxForward', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '35c6b411-1f40-4442-81fd-0250b33fa879', 'location': {'space': 'LSEG', 'name': 'CAD_CHF_FxForward'}, 'description': {'summary': 'LSEG CAD CHF FxForward', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': 'f719ef29-9348-42d5-86e6-e36f8468ad17', 'location': {'space': 'LSEG', 'name': 'CAD_JPY_FxForward'}, 'description': {'summary': 'LSEG CAD JPY FxForward', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '2f01b9d5-39a6-44f5-b1ef-9c88a5530c42', 'location': {'space': 'LSEG', 'name': 'CHF_JPY_FxForward'}, 'description': {'summary': 'LSEG CHF JPY FxForward', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': 'ffc4704e-78f1-4b76-81fb-238abdda27c9', 'location': {'space': 'LSEG', 'name': 'EUR_AUD_FxForward'}, 'description': {'summary': 'LSEG EUR AUD FxForward', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': 'c5568d63-c7c8-483f-baa9-2eb1a0a4e577', 'location': {'space': 'LSEG', 'name': 'EUR_CAD_FxForward'}, 'description': {'summary': 'LSEG EUR CAD FxForward', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': 'b4abc17d-c199-4dc5-87de-7c2f206dfcaa', 'location': {'space': 'LSEG', 'name': 'EUR_CHF_FxCross'}, 'description': {'summary': 'LSEG EUR CHF FxCross', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': 'd53ef572-55dd-4b43-8c13-6f0c831f81b2', 'location': {'space': 'LSEG', 'name': 'EUR_CHF_FxForward'}, 'description': {'summary': 'LSEG EUR CHF FxForward', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': 'fea72a89-3fb8-4e3b-a972-e586c2862f50', 'location': {'space': 'LSEG', 'name': 'EUR_DKK_FxCross'}, 'description': {'summary': 'LSEG EUR DKK FxCross', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '1b62cb08-f23c-4880-af20-dfa0bc5a7634', 'location': {'space': 'LSEG', 'name': 'EUR_EONIAUSD_SOFR_FxCross'}, 'description': {'summary': 'LSEG EUR EONIA/USD SOFR FxCross', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': 'd410fda2-e29c-4d92-be5b-e53b590f8814', 'location': {'space': 'LSEG', 'name': 'EUR_ESTRCAD_CORRA_FxCross'}, 'description': {'summary': 'LSEG EUR ESTR/CAD CORRA FxCross', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': 'be1fb842-fa7b-42a5-9a39-f077aca70636', 'location': {'space': 'LSEG', 'name': 'EUR_ESTRCHF_SARON_FxCross'}, 'description': {'summary': 'LSEG EUR ESTR/CHF SARON FxCross', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': 'a9b1d9b5-8d8f-417c-908d-9ff346300c4d', 'location': {'space': 'LSEG', 'name': 'EUR_ESTRDKK_CIBOR_FxCross'}, 'description': {'summary': 'LSEG EUR ESTR/DKK CIBOR FxCross', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': 'c0782845-1551-4efb-9562-0f1ea2c48f9d', 'location': {'space': 'LSEG', 'name': 'EUR_ESTRDKK_DESTR_FxCross'}, 'description': {'summary': 'LSEG EUR ESTR/DKK DESTR FxCross', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '6449fcf8-dead-4ceb-be17-109ff3af1108', 'location': {'space': 'LSEG', 'name': 'EUR_ESTRNOK_OIBOR_FxCross'}, 'description': {'summary': 'LSEG EUR ESTR/NOK OIBOR FxCross', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '3c3ee380-37f2-468e-9b6f-faba92e13880', 'location': {'space': 'LSEG', 'name': 'EUR_ESTRSEK_STIBOR_FxCross'}, 'description': {'summary': 'LSEG EUR ESTR/SEK STIBOR FxCross', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '99b3b2d3-d541-4fef-9b14-7e335bb5a6e5', 'location': {'space': 'LSEG', 'name': 'EUR_ESTRUSD_SOFR_FxCross'}, 'description': {'summary': 'LSEG EUR ESTR/USD SOFR FxCross', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '882c9997-df44-4a23-b06f-bb1729d87b4e', 'location': {'space': 'LSEG', 'name': 'EUR_EURIBORUSD_SOFR_FxCross'}, 'description': {'summary': 'LSEG EUR EURIBOR/USD SOFR FxCross', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '402b67df-9193-4516-bb6e-57dcf3264f41', 'location': {'space': 'LSEG', 'name': 'EUR_GBP_FxCross'}, 'description': {'summary': 'LSEG EUR GBP FxCross', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '765d23ef-c270-43c0-b274-9ec724bb77b5', 'location': {'space': 'LSEG', 'name': 'EUR_GBP_FxForward'}, 'description': {'summary': 'LSEG EUR GBP FxForward', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '99cd7624-df17-485d-8ffb-b1b4f1a788c3', 'location': {'space': 'LSEG', 'name': 'EUR_JPY_FxCross'}, 'description': {'summary': 'LSEG EUR JPY FxCross', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '345d2beb-487f-4e60-93e9-42e106720233', 'location': {'space': 'LSEG', 'name': 'EUR_JPY_FxForward'}, 'description': {'summary': 'LSEG EUR JPY FxForward', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': 'fa0dd0c7-5d79-493a-909b-31bc6bb68b2d', 'location': {'space': 'LSEG', 'name': 'EUR_NOK_FxCross'}, 'description': {'summary': 'LSEG EUR NOK FxCross', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': 'ba918d6f-693f-476f-a4a3-000fa701188e', 'location': {'space': 'LSEG', 'name': 'EUR_NZD_FxForward'}, 'description': {'summary': 'LSEG EUR NZD FxForward', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': 'cd524336-5956-4eae-bfdc-40a3fc607f39', 'location': {'space': 'LSEG', 'name': 'EUR_RON_FxCross'}, 'description': {'summary': 'LSEG EUR RON FxCross', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': 'cef9add0-e4e1-48b1-b2f7-aedebda0224b', 'location': {'space': 'LSEG', 'name': 'EUR_SEK_FxCross'}, 'description': {'summary': 'LSEG EUR SEK FxCross', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': 'd1822c9c-b08e-42bb-9a11-ce40a73b0b41', 'location': {'space': 'LSEG', 'name': 'EUR_USD_FxCross'}, 'description': {'summary': 'LSEG EUR USD FxCross', 'tags': []}}]
+</pre></div></div>
+</div>
+</section>
+<section id="Search-for-curves-by-names">
+<h3>Search for curves by names<a class="headerlink" href="#Search-for-curves-by-names" title="Link to this heading">#</a></h3>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[18]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">curves_by_name</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.search" title="lseg_analytics.pricing.market_data.fx_forward_curves.search"><span class="n">search</span></a><span class="p">(</span><span class="n">names</span><span class="o">=</span><span class="p">[</span><span class="s2">"EURGBP_Fx_Forward_Curve"</span><span class="p">])</span>
+
+<a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.FxForwardCurve" title="lseg_analytics.pricing.market_data.fx_forward_curves._fx_forward_curve.FxForwardCurve"><span class="n">new_curve</span></a>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[18]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&lt;FxForwardCurve space=None name='' unsaved&gt;
+</pre></div></div>
+</div>
+</section>
+<section id="Search-for-curves-by-spaces">
+<h3>Search for curves by spaces<a class="headerlink" href="#Search-for-curves-by-spaces" title="Link to this heading">#</a></h3>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[19]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">curves_by_spaces</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.search" title="lseg_analytics.pricing.market_data.fx_forward_curves.search"><span class="n">search</span></a><span class="p">(</span><span class="n">spaces</span><span class="o">=</span><span class="p">[</span><span class="s2">"LSEG"</span><span class="p">])</span>
+
+<span class="n">curves_by_spaces</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[19]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+[{'type': 'FxForwardCurve', 'id': '8624ce0d-ad56-42ac-acd0-f7d21f32be2b', 'location': {'space': 'LSEG', 'name': 'AUD_AONIAUSD_SOFR_FxCross'}, 'description': {'summary': 'LSEG AUD AONIA/USD SOFR FxCross', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '3a45f4cb-29b7-4607-9f2e-7ab8a8086535', 'location': {'space': 'LSEG', 'name': 'AUD_BBSWUSD_SOFR_FxCross'}, 'description': {'summary': 'LSEG AUD BBSW/USD SOFR FxCross', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '1d3c2ac9-2761-499a-8df4-cc7e054bb029', 'location': {'space': 'LSEG', 'name': 'AUD_CAD_FxForward'}, 'description': {'summary': 'LSEG AUD CAD FxForward', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '9bac7c80-4d50-45ad-b66a-d935a8cf5655', 'location': {'space': 'LSEG', 'name': 'AUD_CHF_FxForward'}, 'description': {'summary': 'LSEG AUD CHF FxForward', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '11edca10-aa9b-4cc3-9b86-54d5d78119df', 'location': {'space': 'LSEG', 'name': 'AUD_JPY_FxForward'}, 'description': {'summary': 'LSEG AUD JPY FxForward', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '01ea94d4-710e-4769-b937-fa485a0dea36', 'location': {'space': 'LSEG', 'name': 'AUD_NZD_FxForward'}, 'description': {'summary': 'LSEG AUD NZD FxForward', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '310211eb-0490-4d16-9550-86780aa4639b', 'location': {'space': 'LSEG', 'name': 'AUD_USD_FxCross'}, 'description': {'summary': 'LSEG AUD USD FxCross', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': 'cc31e969-e64c-4e11-b266-75b335c0d788', 'location': {'space': 'LSEG', 'name': 'AUD_USD_FxForward'}, 'description': {'summary': 'LSEG AUD USD FxForward', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '35c6b411-1f40-4442-81fd-0250b33fa879', 'location': {'space': 'LSEG', 'name': 'CAD_CHF_FxForward'}, 'description': {'summary': 'LSEG CAD CHF FxForward', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': 'f719ef29-9348-42d5-86e6-e36f8468ad17', 'location': {'space': 'LSEG', 'name': 'CAD_JPY_FxForward'}, 'description': {'summary': 'LSEG CAD JPY FxForward', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '2f01b9d5-39a6-44f5-b1ef-9c88a5530c42', 'location': {'space': 'LSEG', 'name': 'CHF_JPY_FxForward'}, 'description': {'summary': 'LSEG CHF JPY FxForward', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': 'ffc4704e-78f1-4b76-81fb-238abdda27c9', 'location': {'space': 'LSEG', 'name': 'EUR_AUD_FxForward'}, 'description': {'summary': 'LSEG EUR AUD FxForward', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': 'c5568d63-c7c8-483f-baa9-2eb1a0a4e577', 'location': {'space': 'LSEG', 'name': 'EUR_CAD_FxForward'}, 'description': {'summary': 'LSEG EUR CAD FxForward', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': 'b4abc17d-c199-4dc5-87de-7c2f206dfcaa', 'location': {'space': 'LSEG', 'name': 'EUR_CHF_FxCross'}, 'description': {'summary': 'LSEG EUR CHF FxCross', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': 'd53ef572-55dd-4b43-8c13-6f0c831f81b2', 'location': {'space': 'LSEG', 'name': 'EUR_CHF_FxForward'}, 'description': {'summary': 'LSEG EUR CHF FxForward', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': 'fea72a89-3fb8-4e3b-a972-e586c2862f50', 'location': {'space': 'LSEG', 'name': 'EUR_DKK_FxCross'}, 'description': {'summary': 'LSEG EUR DKK FxCross', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '1b62cb08-f23c-4880-af20-dfa0bc5a7634', 'location': {'space': 'LSEG', 'name': 'EUR_EONIAUSD_SOFR_FxCross'}, 'description': {'summary': 'LSEG EUR EONIA/USD SOFR FxCross', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': 'd410fda2-e29c-4d92-be5b-e53b590f8814', 'location': {'space': 'LSEG', 'name': 'EUR_ESTRCAD_CORRA_FxCross'}, 'description': {'summary': 'LSEG EUR ESTR/CAD CORRA FxCross', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': 'be1fb842-fa7b-42a5-9a39-f077aca70636', 'location': {'space': 'LSEG', 'name': 'EUR_ESTRCHF_SARON_FxCross'}, 'description': {'summary': 'LSEG EUR ESTR/CHF SARON FxCross', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': 'a9b1d9b5-8d8f-417c-908d-9ff346300c4d', 'location': {'space': 'LSEG', 'name': 'EUR_ESTRDKK_CIBOR_FxCross'}, 'description': {'summary': 'LSEG EUR ESTR/DKK CIBOR FxCross', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': 'c0782845-1551-4efb-9562-0f1ea2c48f9d', 'location': {'space': 'LSEG', 'name': 'EUR_ESTRDKK_DESTR_FxCross'}, 'description': {'summary': 'LSEG EUR ESTR/DKK DESTR FxCross', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '6449fcf8-dead-4ceb-be17-109ff3af1108', 'location': {'space': 'LSEG', 'name': 'EUR_ESTRNOK_OIBOR_FxCross'}, 'description': {'summary': 'LSEG EUR ESTR/NOK OIBOR FxCross', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '3c3ee380-37f2-468e-9b6f-faba92e13880', 'location': {'space': 'LSEG', 'name': 'EUR_ESTRSEK_STIBOR_FxCross'}, 'description': {'summary': 'LSEG EUR ESTR/SEK STIBOR FxCross', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '99b3b2d3-d541-4fef-9b14-7e335bb5a6e5', 'location': {'space': 'LSEG', 'name': 'EUR_ESTRUSD_SOFR_FxCross'}, 'description': {'summary': 'LSEG EUR ESTR/USD SOFR FxCross', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '882c9997-df44-4a23-b06f-bb1729d87b4e', 'location': {'space': 'LSEG', 'name': 'EUR_EURIBORUSD_SOFR_FxCross'}, 'description': {'summary': 'LSEG EUR EURIBOR/USD SOFR FxCross', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '402b67df-9193-4516-bb6e-57dcf3264f41', 'location': {'space': 'LSEG', 'name': 'EUR_GBP_FxCross'}, 'description': {'summary': 'LSEG EUR GBP FxCross', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '765d23ef-c270-43c0-b274-9ec724bb77b5', 'location': {'space': 'LSEG', 'name': 'EUR_GBP_FxForward'}, 'description': {'summary': 'LSEG EUR GBP FxForward', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '99cd7624-df17-485d-8ffb-b1b4f1a788c3', 'location': {'space': 'LSEG', 'name': 'EUR_JPY_FxCross'}, 'description': {'summary': 'LSEG EUR JPY FxCross', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '345d2beb-487f-4e60-93e9-42e106720233', 'location': {'space': 'LSEG', 'name': 'EUR_JPY_FxForward'}, 'description': {'summary': 'LSEG EUR JPY FxForward', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': 'fa0dd0c7-5d79-493a-909b-31bc6bb68b2d', 'location': {'space': 'LSEG', 'name': 'EUR_NOK_FxCross'}, 'description': {'summary': 'LSEG EUR NOK FxCross', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': 'ba918d6f-693f-476f-a4a3-000fa701188e', 'location': {'space': 'LSEG', 'name': 'EUR_NZD_FxForward'}, 'description': {'summary': 'LSEG EUR NZD FxForward', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': 'cd524336-5956-4eae-bfdc-40a3fc607f39', 'location': {'space': 'LSEG', 'name': 'EUR_RON_FxCross'}, 'description': {'summary': 'LSEG EUR RON FxCross', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': 'cef9add0-e4e1-48b1-b2f7-aedebda0224b', 'location': {'space': 'LSEG', 'name': 'EUR_SEK_FxCross'}, 'description': {'summary': 'LSEG EUR SEK FxCross', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': 'd1822c9c-b08e-42bb-9a11-ce40a73b0b41', 'location': {'space': 'LSEG', 'name': 'EUR_USD_FxCross'}, 'description': {'summary': 'LSEG EUR USD FxCross', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '7b7fe9d2-9beb-409d-8078-efe07698a1e1', 'location': {'space': 'LSEG', 'name': 'EUR_USD_FxForward'}, 'description': {'summary': 'LSEG EUR USD FxForward', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '2a080cda-d54e-4476-8ca7-c1894d263840', 'location': {'space': 'LSEG', 'name': 'EURUSD_WMR_Fixing'}, 'description': {'summary': 'LSEG EURUSD WMR Fixing', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '9c0a63f9-8559-4ac5-8c9e-cded045000f4', 'location': {'space': 'LSEG', 'name': 'GBP_AUD_FxForward'}, 'description': {'summary': 'LSEG GBP AUD FxForward', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '08b1e53f-1cb9-4aeb-8827-efcf74861387', 'location': {'space': 'LSEG', 'name': 'GBP_CAD_FxForward'}, 'description': {'summary': 'LSEG GBP CAD FxForward', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '31e2572a-a683-495e-ae73-fa8e10c0ad0e', 'location': {'space': 'LSEG', 'name': 'GBP_CHF_FxForward'}, 'description': {'summary': 'LSEG GBP CHF FxForward', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '5631a762-9d8a-4062-a941-f65ed3d8ae5c', 'location': {'space': 'LSEG', 'name': 'GBP_JPY_FxForward'}, 'description': {'summary': 'LSEG GBP JPY FxForward', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': 'd1a51af9-44b5-4dc4-bee0-56b404d52f09', 'location': {'space': 'LSEG', 'name': 'GBP_NZD_FxForward'}, 'description': {'summary': 'LSEG GBP NZD FxForward', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': 'd9bbda8a-d873-4383-8137-cbf7c6d246cc', 'location': {'space': 'LSEG', 'name': 'GBP_SONIAEUR_ESTR_FxCross'}, 'description': {'summary': 'LSEG GBP SONIA/EUR ESTR FxCross', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '3940f35a-ef55-4eec-b537-2f48d2dce4fd', 'location': {'space': 'LSEG', 'name': 'GBP_SONIAUSD_FFER_FxCross'}, 'description': {'summary': 'LSEG GBP SONIA/USD FFER FxCross', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': 'b1c9ff9a-b6fb-445f-a9c1-7d6f5010efc8', 'location': {'space': 'LSEG', 'name': 'GBP_SONIAUSD_SOFR_FxCross'}, 'description': {'summary': 'LSEG GBP SONIA/USD SOFR FxCross', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '0d8ca898-3903-4313-9bba-9579e67c5542', 'location': {'space': 'LSEG', 'name': 'GBP_USD_FxCross'}, 'description': {'summary': 'LSEG GBP USD FxCross', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': 'c6c1f844-8566-4e1c-b8a9-3d3e49904b14', 'location': {'space': 'LSEG', 'name': 'GBP_USD_FxForward'}, 'description': {'summary': 'LSEG GBP USD FxForward', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': 'f772fe45-8a62-4f01-98df-83939a70b465', 'location': {'space': 'LSEG', 'name': 'MXV_MXN_FxCross'}, 'description': {'summary': 'LSEG MXV MXN FxCross', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '62f42329-a40e-4470-a7f9-4e2ad7ec7d77', 'location': {'space': 'LSEG', 'name': 'NOK_NOWAEUR_ESTR_FxCross'}, 'description': {'summary': 'LSEG NOK NOWA/EUR ESTR FxCross', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': '4e724ca1-3a75-4134-bea1-c93e8e67c775', 'location': {'space': 'LSEG', 'name': 'NZD_BKBMUSD_SOFR_FxCross'}, 'description': {'summary': 'LSEG NZD BKBM/USD SOFR FxCross', 'tags': []}},
+ {'type': 'FxForwardCurve', 'id': 'b1245d1d-c63a-471c-a62c-3f1793e898ec', 'location': {'space': 'LSEG', 'name': 'NZD_JPY_FxForward'}, 'description': {'summary': 'LSEG NZD JPY FxForward', 'tags': []}}]
+</pre></div></div>
+</div>
+</section>
+<section id="Search-for-curves-by-tags">
+<h3>Search for curves by tags<a class="headerlink" href="#Search-for-curves-by-tags" title="Link to this heading">#</a></h3>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[20]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">curves_by_tags</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.search" title="lseg_analytics.pricing.market_data.fx_forward_curves.search"><span class="n">search</span></a><span class="p">(</span><span class="n">tags</span><span class="o">=</span><span class="p">[</span><span class="s2">"EUR"</span><span class="p">,</span> <span class="s2">"USD"</span><span class="p">])</span>
+
+<span class="n">curves_by_tags</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[20]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+[]
+</pre></div></div>
+</div>
+</section>
+<section id="Combine-search-criteria">
+<h3>Combine search criteria<a class="headerlink" href="#Combine-search-criteria" title="Link to this heading">#</a></h3>
+<p>It’s also possible to combine search items:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[21]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">searched_curves</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.search" title="lseg_analytics.pricing.market_data.fx_forward_curves.search"><span class="n">search</span></a><span class="p">(</span><span class="n">spaces</span><span class="o">=</span><span class="p">[</span><span class="s2">"LSEG"</span><span class="p">],</span> <span class="n">tags</span><span class="o">=</span><span class="p">[</span><span class="s2">"EUR"</span><span class="p">])</span>
+
+<span class="n">searched_curves</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[21]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+[]
+</pre></div></div>
+</div>
+</section>
+</section>
+<section id="Data-access">
+<h2>Data access<a class="headerlink" href="#Data-access" title="Link to this heading">#</a></h2>
+<p>You can access resource data through the root attributes of the resource object:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[22]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Curve cross currency: </span><span class="si">{</span><span class="n">curve</span><span class="o">.</span><span class="n">definition</span><span class="o">.</span><span class="n">cross_currency</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Curve reference currency: </span><span class="si">{</span><span class="n">curve</span><span class="o">.</span><span class="n">definition</span><span class="o">.</span><span class="n">reference_currency</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<br/></pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Curve cross currency: EURGBP
+Curve reference currency: USD
+</pre></div></div>
+</div>
+</section>
+<section id="Curves-functions">
+<h2>Curves functions<a class="headerlink" href="#Curves-functions" title="Link to this heading">#</a></h2>
+<section id="Calculate">
+<h3>Calculate<a class="headerlink" href="#Calculate" title="Link to this heading">#</a></h3>
+<p>You can use Calculte to calculate an FxForward curve.</p>
+<p>You can pass in the valuation date as a datetime.date object, or as a date string:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[23]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#module-lseg_analytics.pricing.market_data.fx_forward_curves" title="lseg_analytics.pricing.market_data.fx_forward_curves"><span class="nn">lseg_analytics.pricing.market_data.fx_forward_curves</span></a><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.interest_rate_curves.html#lseg_analytics.pricing.market_data.interest_rate_curves.FxForwardCurveCalculationParameters" title="lseg_analytics.pricing._basic_client.models._models.FxForwardCurveCalculationParameters"><span class="n">FxForwardCurveCalculationParameters</span></a><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">curve</span><span class="o">.</span><span class="n">calculate</span><span class="p">(</span>
+    <span class="n">pricing_preferences</span><span class="o">=</span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.interest_rate_curves.html#lseg_analytics.pricing.market_data.interest_rate_curves.FxForwardCurveCalculationParameters" title="lseg_analytics.pricing._basic_client.models._models.FxForwardCurveCalculationParameters"><span class="n">FxForwardCurveCalculationParameters</span></a><span class="p">(</span>
+        <span class="n">valuation_date</span><span class="o">=</span><span class="n">datetime</span><span class="o">.</span><span class="n">date</span><span class="p">(</span><span class="mi">2023</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+    <span class="p">)</span>
+<span class="p">)</span>
+
+<span class="n">curve</span><span class="o">.</span><span class="n">calculate</span><span class="p">(</span>
+    <span class="n">pricing_preferences</span><span class="o">=</span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.interest_rate_curves.html#lseg_analytics.pricing.market_data.interest_rate_curves.FxForwardCurveCalculationParameters" title="lseg_analytics.pricing._basic_client.models._models.FxForwardCurveCalculationParameters"><span class="n">FxForwardCurveCalculationParameters</span></a><span class="p">(</span><span class="n">valuation_date</span><span class="o">=</span><span class="s2">"2023-10-10"</span><span class="p">)</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[23]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+{'resource': {'type': 'FxForwardCurve', 'id': 'f4b3d062-4fb1-4c35-a549-af095c1d747a', 'location': {'space': 'HOME', 'name': 'EURGBP_Fx_Forward_Curve'}, 'description': {'summary': 'EURGBP Fx Forward Curve via USD', 'tags': ['EURGBP', 'EUR', 'GBP', 'FxCurve']}, 'definition': {'crossCurrency': 'EURGBP', 'referenceCurrency': 'USD', 'constituents': [{'type': 'FxSpot', 'definition': {'template': 'EURUSD'}, 'quote': {'definition': {'instrumentCode': 'EUR=', 'source': 'Composite'}, 'values': {'bid': {'value': 1.1729}, 'ask': {'value': 1.173}}}}, {'type': 'FxForward', 'definition': {'tenor': 'ON', 'template': 'EURUSD'}, 'quote': {'definition': {'instrumentCode': 'EURON=RFB', 'source': 'RFB'}, 'values': {'bid': {'value': 0.5397}, 'ask': {'value': 0.5447}}}}, {'type': 'FxForward', 'definition': {'tenor': 'TN', 'template': 'EURUSD'}, 'quote': {'definition': {'instrumentCode': 'EURTN=RFB', 'source': 'RFB'}, 'values': {'bid': {'value': 0.5393}, 'ask': {'value': 0.5433}}}}, {'type': 'FxForward', 'definition': {'tenor': 'SN', 'template': 'EURUSD'}, 'quote': {'definition': {'instrumentCode': 'EURSN=RFB', 'source': 'RFB'}, 'values': {'bid': {'value': 1.6302}, 'ask': {'value': 1.6402}}}}, {'type': 'FxForward', 'definition': {'tenor': 'SW', 'template': 'EURUSD'}, 'quote': {'definition': {'instrumentCode': 'EURSW=RFB', 'source': 'RFB'}, 'values': {'bid': {'value': 3.81}, 'ask': {'value': 3.83}}}}, {'type': 'FxForward', 'definition': {'tenor': 'MAYM', 'template': 'EURUSD'}, 'quote': {'definition': {'instrumentCode': 'EURMAYM=RFB', 'source': 'RFB'}, 'values': {'bid': {'value': 11.44}, 'ask': {'value': 11.49}}}}, {'type': 'FxForward', 'definition': {'tenor': '1M', 'template': 'EURUSD'}, 'quote': {'definition': {'instrumentCode': 'EUR1M=RFB', 'source': 'RFB'}, 'values': {'bid': {'value': 16.97}, 'ask': {'value': 16.99}}}}, {'type': 'FxForward', 'definition': {'tenor': 'JUNM', 'template': 'EURUSD'}, 'quote': {'definition': {'instrumentCode': 'EURJUNM=RFB', 'source': 'RFB'}, 'values': {'bid': {'value': 28.09}, 'ask': {'value': 28.17}}}}, {'type': 'FxForward', 'definition': {'tenor': '2M', 'template': 'EURUSD'}, 'quote': {'definition': {'instrumentCode': 'EUR2M=RFB', 'source': 'RFB'}, 'values': {'bid': {'value': 32.05}, 'ask': {'value': 32.14}}}}, {'type': 'FxForward', 'definition': {'tenor': 'JULM', 'template': 'EURUSD'}, 'quote': {'definition': {'instrumentCode': 'EURJULM=RFB', 'source': 'RFB'}, 'values': {'bid': {'value': 42.78}, 'ask': {'value': 42.91}}}}, {'type': 'FxForward', 'definition': {'tenor': '3M', 'template': 'EURUSD'}, 'quote': {'definition': {'instrumentCode': 'EUR3M=RFB', 'source': 'RFB'}, 'values': {'bid': {'value': 47.28}, 'ask': {'value': 47.43}}}}, {'type': 'FxForward', 'definition': {'tenor': 'AUGM', 'template': 'EURUSD'}, 'quote': {'definition': {'instrumentCode': 'EURAUGM=RFB', 'source': 'RFB'}, 'values': {'bid': {'value': 56.37}, 'ask': {'value': 56.55}}}}, {'type': 'FxForward', 'definition': {'tenor': 'SEPM', 'template': 'EURUSD'}, 'quote': {'definition': {'instrumentCode': 'EURSEPM=RFB', 'source': 'RFB'}, 'values': {'bid': {'value': 68.6}, 'ask': {'value': 68.73}}}}, {'type': 'FxForward', 'definition': {'tenor': 'OCTM', 'template': 'EURUSD'}, 'quote': {'definition': {'instrumentCode': 'EUROCTM=RFB', 'source': 'RFB'}, 'values': {'bid': {'value': 79.92}, 'ask': {'value': 80.21}}}}, {'type': 'FxForward', 'definition': {'tenor': '6M', 'template': 'EURUSD'}, 'quote': {'definition': {'instrumentCode': 'EUR6M=RFB', 'source': 'RFB'}, 'values': {'bid': {'value': 83.69}, 'ask': {'value': 84.09}}}}, {'type': 'FxForward', 'definition': {'tenor': 'NOVM', 'template': 'EURUSD'}, 'quote': {'definition': {'instrumentCode': 'EURNOVM=RFB', 'source': 'RFB'}, 'values': {'bid': {'value': 91.49}, 'ask': {'value': 91.85}}}}, {'type': 'FxForward', 'definition': {'tenor': 'DECM', 'template': 'EURUSD'}, 'quote': {'definition': {'instrumentCode': 'EURDECM=RFB', 'source': 'RFB'}, 'values': {'bid': {'value': 102.42}, 'ask': {'value': 102.88}}}}, {'type': 'FxForward', 'definition': {'tenor': 'JANM', 'template': 'EURUSD'}, 'quote': {'definition': {'instrumentCode': 'EURJANM=RFB', 'source': 'RFB'}, 'values': {'bid': {'value': 114.46}, 'ask': {'value': 114.92}}}}, {'type': 'FxForward', 'definition': {'tenor': '9M', 'template': 'EURUSD'}, 'quote': {'definition': {'instrumentCode': 'EUR9M=RFB', 'source': 'RFB'}, 'values': {'bid': {'value': 118.03}, 'ask': {'value': 118.47}}}}, {'type': 'FxForward', 'definition': {'tenor': 'FEBM', 'template': 'EURUSD'}, 'quote': {'definition': {'instrumentCode': 'EURFEBM=RFB', 'source': 'RFB'}, 'values': {'bid': {'value': 124.53}, 'ask': {'value': 124.95}}}}, {'type': 'FxForward', 'definition': {'tenor': 'MARM', 'template': 'EURUSD'}, 'quote': {'definition': {'instrumentCode': 'EURMARM=RFB', 'source': 'RFB'}, 'values': {'bid': {'value': 136.46}, 'ask': {'value': 136.97}}}}, {'type': 'FxForward', 'definition': {'tenor': 'APRM', 'template': 'EURUSD'}, 'quote': {'definition': {'instrumentCode': 'EURAPRM=RFB', 'source': 'RFB'}, 'values': {'bid': {'value': 147.75}, 'ask': {'value': 148.47}}}}, {'type': 'FxForward', 'definition': {'tenor': '1Y', 'template': 'EURUSD'}, 'quote': {'definition': {'instrumentCode': 'EUR1Y=RFB', 'source': 'RFB'}, 'values': {'bid': {'value': 151.11}, 'ask': {'value': 151.7}}}}, {'type': 'FxForward', 'definition': {'tenor': '2Y', 'template': 'EURUSD'}, 'quote': {'definition': {'instrumentCode': 'EUR2Y=RFB', 'source': 'RFB'}, 'values': {'bid': {'value': 284.26}, 'ask': {'value': 287.68}}}}, {'type': 'FxForward', 'definition': {'tenor': '3Y', 'template': 'EURUSD'}, 'quote': {'definition': {'instrumentCode': 'EUR3Y=RFB', 'source': 'RFB'}, 'values': {'bid': {'value': 416.62}, 'ask': {'value': 421.62}}}}, {'type': 'FxForward', 'definition': {'tenor': '4Y', 'template': 'EURUSD'}, 'quote': {'definition': {'instrumentCode': 'EUR4Y=RFB', 'source': 'RFB'}, 'values': {'bid': {'value': 551.67}, 'ask': {'value': 556.37}}}}, {'type': 'FxForward', 'definition': {'tenor': '5Y', 'template': 'EURUSD'}, 'quote': {'definition': {'instrumentCode': 'EUR5Y=RFB', 'source': 'RFB'}, 'values': {'bid': {'value': 688.08}, 'ask': {'value': 694.58}}}}, {'type': 'FxForward', 'definition': {'tenor': '6Y', 'template': 'EURUSD'}, 'quote': {'definition': {'instrumentCode': 'EUR6Y=RFB', 'source': 'RFB'}, 'values': {'bid': {'value': 834.0}, 'ask': {'value': 844.0}}}}, {'type': 'FxForward', 'definition': {'tenor': '7Y', 'template': 'EURUSD'}, 'quote': {'definition': {'instrumentCode': 'EUR7Y=RFB', 'source': 'RFB'}, 'values': {'bid': {'value': 978.4}, 'ask': {'value': 988.4}}}}, {'type': 'FxForward', 'definition': {'tenor': '8Y', 'template': 'EURUSD'}, 'quote': {'definition': {'instrumentCode': 'EUR8Y=RFB', 'source': 'RFB'}, 'values': {'bid': {'value': 1121.6}, 'ask': {'value': 1131.6}}}}, {'type': 'FxForward', 'definition': {'tenor': '9Y', 'template': 'EURUSD'}, 'quote': {'definition': {'instrumentCode': 'EUR9Y=RFB', 'source': 'RFB'}, 'values': {'bid': {'value': 1266.8}, 'ask': {'value': 1278.8}}}}, {'type': 'FxForward', 'definition': {'tenor': '10Y', 'template': 'EURUSD'}, 'quote': {'definition': {'instrumentCode': 'EUR10Y=RFB', 'source': 'RFB'}, 'values': {'bid': {'value': 1415.2}, 'ask': {'value': 1428.2}}}}, {'type': 'FxSpot', 'definition': {'template': 'GBPUSD'}, 'quote': {'definition': {'instrumentCode': 'GBP=', 'source': 'Composite'}, 'values': {'bid': {'value': 1.3592}, 'ask': {'value': 1.3595}}}}, {'type': 'FxForward', 'definition': {'tenor': 'ON', 'template': 'GBPUSD'}, 'quote': {'definition': {'instrumentCode': 'GBPON=', 'source': 'Composite'}, 'values': {'bid': {'value': -0.07}, 'ask': {'value': 0.03}}}}, {'type': 'FxForward', 'definition': {'tenor': 'TN', 'template': 'GBPUSD'}, 'quote': {'definition': {'instrumentCode': 'GBPTN=', 'source': 'Composite'}, 'values': {'bid': {'value': -0.045}, 'ask': {'value': 0.005}}}}, {'type': 'FxForward', 'definition': {'tenor': 'SN', 'template': 'GBPUSD'}, 'quote': {'definition': {'instrumentCode': 'GBPSN=', 'source': 'Composite'}, 'values': {'bid': {'value': -0.085}, 'ask': {'value': -0.035}}}}, {'type': 'FxForward', 'definition': {'tenor': 'SW', 'template': 'GBPUSD'}, 'quote': {'definition': {'instrumentCode': 'GBPSW=', 'source': 'Composite'}, 'values': {'bid': {'value': -0.22}, 'ask': {'value': -0.04}}}}, {'type': 'FxForward', 'definition': {'tenor': '1M', 'template': 'GBPUSD'}, 'quote': {'definition': {'instrumentCode': 'GBP1M=', 'source': 'Composite'}, 'values': {'bid': {'value': -0.7}, 'ask': {'value': -0.42}}}}, {'type': 'FxForward', 'definition': {'tenor': '2M', 'template': 'GBPUSD'}, 'quote': {'definition': {'instrumentCode': 'GBP2M=', 'source': 'Composite'}, 'values': {'bid': {'value': -2.34}, 'ask': {'value': -1.96}}}}, {'type': 'FxForward', 'definition': {'tenor': '3M', 'template': 'GBPUSD'}, 'quote': {'definition': {'instrumentCode': 'GBP3M=', 'source': 'Composite'}, 'values': {'bid': {'value': -5.59}, 'ask': {'value': -5.01}}}}, {'type': 'FxForward', 'definition': {'tenor': '6M', 'template': 'GBPUSD'}, 'quote': {'definition': {'instrumentCode': 'GBP6M=', 'source': 'Composite'}, 'values': {'bid': {'value': -22.37}, 'ask': {'value': -21.52}}}}, {'type': 'FxForward', 'definition': {'tenor': '9M', 'template': 'GBPUSD'}, 'quote': {'definition': {'instrumentCode': 'GBP9M=', 'source': 'Composite'}, 'values': {'bid': {'value': -45.69}, 'ask': {'value': -41.19}}}}, {'type': 'FxForward', 'definition': {'tenor': '1Y', 'template': 'GBPUSD'}, 'quote': {'definition': {'instrumentCode': 'GBP1Y=', 'source': 'Composite'}, 'values': {'bid': {'value': -67.3}, 'ask': {'value': -64.1}}}}, {'type': 'FxForward', 'definition': {'tenor': '2Y', 'template': 'GBPUSD'}, 'quote': {'definition': {'instrumentCode': 'GBP2Y=', 'source': 'Composite'}, 'values': {'bid': {'value': -152.0}, 'ask': {'value': -140.0}}}}, {'type': 'FxForward', 'definition': {'tenor': '3Y', 'template': 'GBPUSD'}, 'quote': {'definition': {'instrumentCode': 'GBP3Y=', 'source': 'Composite'}, 'values': {'bid': {'value': -231.0}, 'ask': {'value': -211.0}}}}, {'type': 'FxForward', 'definition': {'tenor': '4Y', 'template': 'GBPUSD'}, 'quote': {'definition': {'instrumentCode': 'GBP4Y=', 'source': 'Composite'}, 'values': {'bid': {'value': -285.7}, 'ask': {'value': -278.6}}}}, {'type': 'FxForward', 'definition': {'tenor': '5Y', 'template': 'GBPUSD'}, 'quote': {'definition': {'instrumentCode': 'GBP5Y=', 'source': 'Composite'}, 'values': {'bid': {'value': -367.0}, 'ask': {'value': -309.0}}}}, {'type': 'FxForward', 'definition': {'tenor': '6Y', 'template': 'GBPUSD'}, 'quote': {'definition': {'instrumentCode': 'GBP6Y=', 'source': 'Composite'}, 'values': {'bid': {'value': -428.0}, 'ask': {'value': -361.0}}}}, {'type': 'FxForward', 'definition': {'tenor': '7Y', 'template': 'GBPUSD'}, 'quote': {'definition': {'instrumentCode': 'GBP7Y=', 'source': 'Composite'}, 'values': {'bid': {'value': -490.0}, 'ask': {'value': -416.0}}}}, {'type': 'FxForward', 'definition': {'tenor': '8Y', 'template': 'GBPUSD'}, 'quote': {'definition': {'instrumentCode': 'GBP8Y=', 'source': 'Composite'}, 'values': {'bid': {'value': -523.0}, 'ask': {'value': -505.0}}}}, {'type': 'FxForward', 'definition': {'tenor': '9Y', 'template': 'GBPUSD'}, 'quote': {'definition': {'instrumentCode': 'GBP9Y=', 'source': 'Composite'}, 'values': {'bid': {'value': -628.0}, 'ask': {'value': -542.0}}}}, {'type': 'FxForward', 'definition': {'tenor': '10Y', 'template': 'GBPUSD'}, 'quote': {'definition': {'instrumentCode': 'GBP10Y=', 'source': 'Composite'}, 'values': {'bid': {'value': -703.0}, 'ask': {'value': -611.0}}}}]}}, 'pricingPreferences': {'fxForwardCurveCalculationPreferences': {'extrapolationMode': 'Constant', 'interpolationMode': 'Linear', 'useDelayedDataIfDenied': False, 'ignoreInvalidInstruments': True, 'ignorePivotCurrencyHolidays': False}, 'valuationDate': '2023-10-10'}, 'analytics': {'constituents': [{'type': 'FxSpot', 'definition': {'template': 'EURUSD'}, 'quote': {'startDate': '2023-10-10', 'endDate': '2023-10-12', 'definition': {'instrumentCode': 'EUR='}, 'values': {'bid': {'value': 1.1729, 'isOverridden': True, 'marketValue': 1.0603}, 'ask': {'value': 1.173, 'isOverridden': True, 'marketValue': 1.0607}}}}, {'type': 'FxForward', 'definition': {'tenor': 'ON', 'template': 'EURUSD'}, 'quote': {'startDate': '2023-10-10', 'endDate': '2023-10-11', 'definition': {'instrumentCode': 'EURON=RFB'}, 'values': {'bid': {'value': 0.5397, 'isOverridden': True, 'marketValue': 0.4151}, 'ask': {'value': 0.5447, 'isOverridden': True, 'marketValue': 0.4171}}}}, {'type': 'FxForward', 'definition': {'tenor': 'TN', 'template': 'EURUSD'}, 'quote': {'startDate': '2023-10-11', 'endDate': '2023-10-12', 'definition': {'instrumentCode': 'EURTN=RFB'}, 'values': {'bid': {'value': 0.5393, 'isOverridden': True, 'marketValue': 0.4124}, 'ask': {'value': 0.5433, 'isOverridden': True, 'marketValue': 0.4134}}}}, {'type': 'FxForward', 'definition': {'tenor': 'SN', 'template': 'EURUSD'}, 'quote': {'startDate': '2023-10-12', 'endDate': '2023-10-13', 'definition': {'instrumentCode': 'EURSN=RFB'}, 'values': {'bid': {'value': 1.6302, 'isOverridden': True, 'marketValue': 0.4131}, 'ask': {'value': 1.6402, 'isOverridden': True, 'marketValue': 0.4191}}}}, {'type': 'FxForward', 'definition': {'tenor': 'SW', 'template': 'EURUSD'}, 'quote': {'startDate': '2023-10-12', 'endDate': '2023-10-19', 'definition': {'instrumentCode': 'EURSW=RFB'}, 'values': {'bid': {'value': 3.81, 'isOverridden': True, 'marketValue': 2.92}, 'ask': {'value': 3.83, 'isOverridden': True, 'marketValue': 2.96}}}}, {'type': 'FxForward', 'definition': {'tenor': 'OCTM', 'template': 'EURUSD'}, 'quote': {'startDate': '2023-10-12', 'endDate': '2023-10-31', 'definition': {'instrumentCode': 'EUROCTM=RFB'}, 'values': {'bid': {'value': 79.92, 'isOverridden': True, 'marketValue': 8.09}, 'ask': {'value': 80.21, 'isOverridden': True, 'marketValue': 8.14}}}}, {'type': 'FxForward', 'definition': {'tenor': '1M', 'template': 'EURUSD'}, 'quote': {'startDate': '2023-10-12', 'endDate': '2023-11-13', 'definition': {'instrumentCode': 'EUR1M=RFB'}, 'values': {'bid': {'value': 16.97, 'isOverridden': True, 'marketValue': 13.91}, 'ask': {'value': 16.99, 'isOverridden': True, 'marketValue': 13.93}}}}, {'type': 'FxForward', 'definition': {'tenor': 'NOVM', 'template': 'EURUSD'}, 'quote': {'startDate': '2023-10-12', 'endDate': '2023-11-30', 'definition': {'instrumentCode': 'EURNOVM=RFB'}, 'values': {'bid': {'value': 91.49, 'isOverridden': True, 'marketValue': 21.7}, 'ask': {'value': 91.85, 'isOverridden': True, 'marketValue': 21.76}}}}, {'type': 'FxForward', 'definition': {'tenor': '2M', 'template': 'EURUSD'}, 'quote': {'startDate': '2023-10-12', 'endDate': '2023-12-12', 'definition': {'instrumentCode': 'EUR2M=RFB'}, 'values': {'bid': {'value': 32.05, 'isOverridden': True, 'marketValue': 27.11}, 'ask': {'value': 32.14, 'isOverridden': True, 'marketValue': 27.2}}}}, {'type': 'FxForward', 'definition': {'tenor': 'DECM', 'template': 'EURUSD'}, 'quote': {'startDate': '2023-10-12', 'endDate': '2023-12-29', 'definition': {'instrumentCode': 'EURDECM=RFB'}, 'values': {'bid': {'value': 102.42, 'isOverridden': True, 'marketValue': 35.05}, 'ask': {'value': 102.88, 'isOverridden': True, 'marketValue': 35.16}}}}, {'type': 'FxForward', 'definition': {'tenor': '3M', 'template': 'EURUSD'}, 'quote': {'startDate': '2023-10-12', 'endDate': '2024-01-12', 'definition': {'instrumentCode': 'EUR3M=RFB'}, 'values': {'bid': {'value': 47.28, 'isOverridden': True, 'marketValue': 47.4}, 'ask': {'value': 47.43, 'isOverridden': True, 'marketValue': 47.53}}}}, {'type': 'FxForward', 'definition': {'tenor': 'JANM', 'template': 'EURUSD'}, 'quote': {'startDate': '2023-10-12', 'endDate': '2024-01-31', 'definition': {'instrumentCode': 'EURJANM=RFB'}, 'values': {'bid': {'value': 114.46, 'isOverridden': True, 'marketValue': 56.39}, 'ask': {'value': 114.92, 'isOverridden': True, 'marketValue': 56.61}}}}, {'type': 'FxForward', 'definition': {'tenor': 'FEBM', 'template': 'EURUSD'}, 'quote': {'startDate': '2023-10-12', 'endDate': '2024-02-29', 'definition': {'instrumentCode': 'EURFEBM=RFB'}, 'values': {'bid': {'value': 124.53, 'isOverridden': True, 'marketValue': 70.42}, 'ask': {'value': 124.95, 'isOverridden': True, 'marketValue': 70.71}}}}, {'type': 'FxForward', 'definition': {'tenor': 'MARM', 'template': 'EURUSD'}, 'quote': {'startDate': '2023-10-12', 'endDate': '2024-03-28', 'definition': {'instrumentCode': 'EURMARM=RFB'}, 'values': {'bid': {'value': 136.46, 'isOverridden': True, 'marketValue': 84.0}, 'ask': {'value': 136.97, 'isOverridden': True, 'marketValue': 84.33}}}}, {'type': 'FxForward', 'definition': {'tenor': '6M', 'template': 'EURUSD'}, 'quote': {'startDate': '2023-10-12', 'endDate': '2024-04-12', 'definition': {'instrumentCode': 'EUR6M=RFB'}, 'values': {'bid': {'value': 83.69, 'isOverridden': True, 'marketValue': 92.06}, 'ask': {'value': 84.09, 'isOverridden': True, 'marketValue': 92.41}}}}, {'type': 'FxForward', 'definition': {'tenor': 'APRM', 'template': 'EURUSD'}, 'quote': {'startDate': '2023-10-12', 'endDate': '2024-04-30', 'definition': {'instrumentCode': 'EURAPRM=RFB'}, 'values': {'bid': {'value': 147.75, 'isOverridden': True, 'marketValue': 100.69}, 'ask': {'value': 148.47, 'isOverridden': True, 'marketValue': 101.18}}}}, {'type': 'FxForward', 'definition': {'tenor': 'MAYM', 'template': 'EURUSD'}, 'quote': {'startDate': '2023-10-12', 'endDate': '2024-05-31', 'definition': {'instrumentCode': 'EURMAYM=RFB'}, 'values': {'bid': {'value': 11.44, 'isOverridden': True, 'marketValue': 116.11}, 'ask': {'value': 11.49, 'isOverridden': True, 'marketValue': 116.62}}}}, {'type': 'FxForward', 'definition': {'tenor': 'JUNM', 'template': 'EURUSD'}, 'quote': {'startDate': '2023-10-12', 'endDate': '2024-06-28', 'definition': {'instrumentCode': 'EURJUNM=RFB'}, 'values': {'bid': {'value': 28.09, 'isOverridden': True, 'marketValue': 129.45}, 'ask': {'value': 28.17, 'isOverridden': True, 'marketValue': 129.93}}}}, {'type': 'FxForward', 'definition': {'tenor': '9M', 'template': 'EURUSD'}, 'quote': {'startDate': '2023-10-12', 'endDate': '2024-07-12', 'definition': {'instrumentCode': 'EUR9M=RFB'}, 'values': {'bid': {'value': 118.03, 'isOverridden': True, 'marketValue': 136.88}, 'ask': {'value': 118.47, 'isOverridden': True, 'marketValue': 137.38}}}}, {'type': 'FxForward', 'definition': {'tenor': 'JULM', 'template': 'EURUSD'}, 'quote': {'startDate': '2023-10-12', 'endDate': '2024-07-31', 'definition': {'instrumentCode': 'EURJULM=RFB'}, 'values': {'bid': {'value': 42.78, 'isOverridden': True, 'marketValue': 146.1}, 'ask': {'value': 42.91, 'isOverridden': True, 'marketValue': 146.67}}}}, {'type': 'FxForward', 'definition': {'tenor': 'AUGM', 'template': 'EURUSD'}, 'quote': {'startDate': '2023-10-12', 'endDate': '2024-08-30', 'definition': {'instrumentCode': 'EURAUGM=RFB'}, 'values': {'bid': {'value': 56.37, 'isOverridden': True, 'marketValue': 161.24}, 'ask': {'value': 56.55, 'isOverridden': True, 'marketValue': 161.9}}}}, {'type': 'FxForward', 'definition': {'tenor': 'SEPM', 'template': 'EURUSD'}, 'quote': {'startDate': '2023-10-12', 'endDate': '2024-09-30', 'definition': {'instrumentCode': 'EURSEPM=RFB'}, 'values': {'bid': {'value': 68.6, 'isOverridden': True, 'marketValue': 176.37}, 'ask': {'value': 68.73, 'isOverridden': True, 'marketValue': 177.23}}}}, {'type': 'FxForward', 'definition': {'tenor': '1Y', 'template': 'EURUSD'}, 'quote': {'startDate': '2023-10-12', 'endDate': '2024-10-15', 'definition': {'instrumentCode': 'EUR1Y=RFB'}, 'values': {'bid': {'value': 151.11, 'isOverridden': True, 'marketValue': 183.65}, 'ask': {'value': 151.7, 'isOverridden': True, 'marketValue': 184.65}}}}, {'type': 'FxForward', 'definition': {'tenor': '2Y', 'template': 'EURUSD'}, 'quote': {'startDate': '2023-10-12', 'endDate': '2025-10-14', 'definition': {'instrumentCode': 'EUR2Y=RFB'}, 'values': {'bid': {'value': 284.26, 'isOverridden': True, 'marketValue': 354.24}, 'ask': {'value': 287.68, 'isOverridden': True, 'marketValue': 357.66}}}}, {'type': 'FxForward', 'definition': {'tenor': '3Y', 'template': 'EURUSD'}, 'quote': {'startDate': '2023-10-12', 'endDate': '2026-10-13', 'definition': {'instrumentCode': 'EUR3Y=RFB'}, 'values': {'bid': {'value': 416.62, 'isOverridden': True, 'marketValue': 513.63}, 'ask': {'value': 421.62, 'isOverridden': True, 'marketValue': 518.63}}}}, {'type': 'FxForward', 'definition': {'tenor': '4Y', 'template': 'EURUSD'}, 'quote': {'startDate': '2023-10-12', 'endDate': '2027-10-12', 'definition': {'instrumentCode': 'EUR4Y=RFB'}, 'values': {'bid': {'value': 551.67, 'isOverridden': True, 'marketValue': 673.65}, 'ask': {'value': 556.37, 'isOverridden': True, 'marketValue': 680.65}}}}, {'type': 'FxForward', 'definition': {'tenor': '5Y', 'template': 'EURUSD'}, 'quote': {'startDate': '2023-10-12', 'endDate': '2028-10-12', 'definition': {'instrumentCode': 'EUR5Y=RFB'}, 'values': {'bid': {'value': 688.08, 'isOverridden': True, 'marketValue': 836.68}, 'ask': {'value': 694.58, 'isOverridden': True, 'marketValue': 847.68}}}}, {'type': 'FxForward', 'definition': {'tenor': '6Y', 'template': 'EURUSD'}, 'quote': {'startDate': '2023-10-12', 'endDate': '2029-10-12', 'definition': {'instrumentCode': 'EUR6Y=RFB'}, 'values': {'bid': {'value': 834.0, 'isOverridden': True, 'marketValue': 1001.63}, 'ask': {'value': 844.0, 'isOverridden': True, 'marketValue': 1015.63}}}}, {'type': 'FxForward', 'definition': {'tenor': '7Y', 'template': 'EURUSD'}, 'quote': {'startDate': '2023-10-12', 'endDate': '2030-10-15', 'definition': {'instrumentCode': 'EUR7Y=RFB'}, 'values': {'bid': {'value': 978.4, 'isOverridden': True, 'marketValue': 1165.75}, 'ask': {'value': 988.4, 'isOverridden': True, 'marketValue': 1181.75}}}}, {'type': 'FxForward', 'definition': {'tenor': '8Y', 'template': 'EURUSD'}, 'quote': {'startDate': '2023-10-12', 'endDate': '2031-10-14', 'definition': {'instrumentCode': 'EUR8Y=RFB'}, 'values': {'bid': {'value': 1121.6, 'isOverridden': True, 'marketValue': 1315.0}, 'ask': {'value': 1131.6, 'isOverridden': True, 'marketValue': 1354.0}}}}, {'type': 'FxForward', 'definition': {'tenor': '9Y', 'template': 'EURUSD'}, 'quote': {'startDate': '2023-10-12', 'endDate': '2032-10-12', 'definition': {'instrumentCode': 'EUR9Y=RFB'}, 'values': {'bid': {'value': 1266.8, 'isOverridden': True, 'marketValue': 1469.5}, 'ask': {'value': 1278.8, 'isOverridden': True, 'marketValue': 1519.5}}}}, {'type': 'FxForward', 'definition': {'tenor': '10Y', 'template': 'EURUSD'}, 'quote': {'startDate': '2023-10-12', 'endDate': '2033-10-12', 'definition': {'instrumentCode': 'EUR10Y=RFB'}, 'values': {'bid': {'value': 1415.2, 'isOverridden': True, 'marketValue': 1629.67}, 'ask': {'value': 1428.2, 'isOverridden': True, 'marketValue': 1664.67}}}}, {'type': 'FxSpot', 'definition': {'template': 'GBPUSD'}, 'quote': {'startDate': '2023-10-10', 'endDate': '2023-10-12', 'definition': {'instrumentCode': 'GBP='}, 'values': {'bid': {'value': 1.3592, 'isOverridden': True, 'marketValue': 1.2285}, 'ask': {'value': 1.3595, 'isOverridden': True, 'marketValue': 1.2288}}}}, {'type': 'FxForward', 'definition': {'tenor': 'ON', 'template': 'GBPUSD'}, 'quote': {'startDate': '2023-10-10', 'endDate': '2023-10-11', 'definition': {'instrumentCode': 'GBPON='}, 'values': {'bid': {'value': -0.07, 'isOverridden': True, 'marketValue': 0.03}, 'ask': {'value': 0.03, 'isOverridden': True, 'marketValue': 0.13}}}}, {'type': 'FxForward', 'definition': {'tenor': 'TN', 'template': 'GBPUSD'}, 'quote': {'startDate': '2023-10-11', 'endDate': '2023-10-12', 'definition': {'instrumentCode': 'GBPTN='}, 'values': {'bid': {'value': -0.045, 'isOverridden': True, 'marketValue': 0.025}, 'ask': {'value': 0.005, 'isOverridden': True, 'marketValue': 0.125}}}}, {'type': 'FxForward', 'definition': {'tenor': 'SN', 'template': 'GBPUSD'}, 'quote': {'startDate': '2023-10-12', 'endDate': '2023-10-13', 'definition': {'instrumentCode': 'GBPSN='}, 'values': {'bid': {'value': -0.085, 'isOverridden': True, 'marketValue': 0.068}, 'ask': {'value': -0.035, 'isOverridden': True, 'marketValue': 0.082}}}}, {'type': 'FxForward', 'definition': {'tenor': 'SW', 'template': 'GBPUSD'}, 'quote': {'startDate': '2023-10-12', 'endDate': '2023-10-19', 'definition': {'instrumentCode': 'GBPSW='}, 'values': {'bid': {'value': -0.22, 'isOverridden': True, 'marketValue': 0.41}, 'ask': {'value': -0.04, 'isOverridden': True, 'marketValue': 0.61}}}}, {'type': 'FxForward', 'definition': {'tenor': '1M', 'template': 'GBPUSD'}, 'quote': {'startDate': '2023-10-12', 'endDate': '2023-11-13', 'definition': {'instrumentCode': 'GBP1M='}, 'values': {'bid': {'value': -0.7, 'isOverridden': True, 'marketValue': 2.23}, 'ask': {'value': -0.42, 'isOverridden': True, 'marketValue': 2.28}}}}, {'type': 'FxForward', 'definition': {'tenor': '2M', 'template': 'GBPUSD'}, 'quote': {'startDate': '2023-10-12', 'endDate': '2023-12-12', 'definition': {'instrumentCode': 'GBP2M='}, 'values': {'bid': {'value': -2.34, 'isOverridden': True, 'marketValue': 3.81}, 'ask': {'value': -1.96, 'isOverridden': True, 'marketValue': 4.49}}}}, {'type': 'FxForward', 'definition': {'tenor': '3M', 'template': 'GBPUSD'}, 'quote': {'startDate': '2023-10-12', 'endDate': '2024-01-12', 'definition': {'instrumentCode': 'GBP3M='}, 'values': {'bid': {'value': -5.59, 'isOverridden': True, 'marketValue': 9.03}, 'ask': {'value': -5.01, 'isOverridden': True, 'marketValue': 9.27}}}}, {'type': 'FxForward', 'definition': {'tenor': '6M', 'template': 'GBPUSD'}, 'quote': {'startDate': '2023-10-12', 'endDate': '2024-04-12', 'definition': {'instrumentCode': 'GBP6M='}, 'values': {'bid': {'value': -22.37, 'isOverridden': True, 'marketValue': 13.56}, 'ask': {'value': -21.52, 'isOverridden': True, 'marketValue': 16.06}}}}, {'type': 'FxForward', 'definition': {'tenor': '9M', 'template': 'GBPUSD'}, 'quote': {'startDate': '2023-10-12', 'endDate': '2024-07-12', 'definition': {'instrumentCode': 'GBP9M='}, 'values': {'bid': {'value': -45.69, 'isOverridden': True, 'marketValue': 15.49}, 'ask': {'value': -41.19, 'isOverridden': True, 'marketValue': 18.89}}}}, {'type': 'FxForward', 'definition': {'tenor': '1Y', 'template': 'GBPUSD'}, 'quote': {'startDate': '2023-10-12', 'endDate': '2024-10-15', 'definition': {'instrumentCode': 'GBP1Y='}, 'values': {'bid': {'value': -67.3, 'isOverridden': True, 'marketValue': 13.85}, 'ask': {'value': -64.1, 'isOverridden': True, 'marketValue': 18.85}}}}, {'type': 'FxForward', 'definition': {'tenor': '2Y', 'template': 'GBPUSD'}, 'quote': {'startDate': '2023-10-12', 'endDate': '2025-10-14', 'definition': {'instrumentCode': 'GBP2Y='}, 'values': {'bid': {'value': -152.0, 'isOverridden': True, 'marketValue': -18.4}, 'ask': {'value': -140.0, 'isOverridden': True, 'marketValue': -0.6}}}}, {'type': 'FxForward', 'definition': {'tenor': '3Y', 'template': 'GBPUSD'}, 'quote': {'startDate': '2023-10-12', 'endDate': '2026-10-13', 'definition': {'instrumentCode': 'GBP3Y='}, 'values': {'bid': {'value': -231.0, 'isOverridden': True, 'marketValue': -36.0}, 'ask': {'value': -211.0, 'isOverridden': True, 'marketValue': 15.25}}}}, {'type': 'FxForward', 'definition': {'tenor': '4Y', 'template': 'GBPUSD'}, 'quote': {'startDate': '2023-10-12', 'endDate': '2027-10-12', 'definition': {'instrumentCode': 'GBP4Y='}, 'values': {'bid': {'value': -285.7, 'isOverridden': True, 'marketValue': -22.25}, 'ask': {'value': -278.6, 'isOverridden': True, 'marketValue': 43.5}}}}, {'type': 'FxForward', 'definition': {'tenor': '5Y', 'template': 'GBPUSD'}, 'quote': {'startDate': '2023-10-12', 'endDate': '2028-10-12', 'definition': {'instrumentCode': 'GBP5Y='}, 'values': {'bid': {'value': -367.0, 'isOverridden': True, 'marketValue': 23.75}, 'ask': {'value': -309.0, 'isOverridden': True, 'marketValue': 103.25}}}}, {'type': 'FxForward', 'definition': {'tenor': '6Y', 'template': 'GBPUSD'}, 'quote': {'startDate': '2023-10-12', 'endDate': '2029-10-12', 'definition': {'instrumentCode': 'GBP6Y='}, 'values': {'bid': {'value': -428.0, 'isOverridden': True, 'marketValue': 113.0}, 'ask': {'value': -361.0, 'isOverridden': True, 'marketValue': 155.0}}}}, {'type': 'FxForward', 'definition': {'tenor': '7Y', 'template': 'GBPUSD'}, 'quote': {'startDate': '2023-10-12', 'endDate': '2030-10-15', 'definition': {'instrumentCode': 'GBP7Y='}, 'values': {'bid': {'value': -490.0, 'isOverridden': True, 'marketValue': 175.0}, 'ask': {'value': -416.0, 'isOverridden': True, 'marketValue': 222.0}}}}, {'type': 'FxForward', 'definition': {'tenor': '8Y', 'template': 'GBPUSD'}, 'quote': {'startDate': '2023-10-12', 'endDate': '2031-10-14', 'definition': {'instrumentCode': 'GBP8Y='}, 'values': {'bid': {'value': -523.0, 'isOverridden': True, 'marketValue': 245.0}, 'ask': {'value': -505.0, 'isOverridden': True, 'marketValue': 275.0}}}}, {'type': 'FxForward', 'definition': {'tenor': '9Y', 'template': 'GBPUSD'}, 'quote': {'startDate': '2023-10-12', 'endDate': '2032-10-12', 'definition': {'instrumentCode': 'GBP9Y='}, 'values': {'bid': {'value': -628.0, 'isOverridden': True, 'marketValue': 289.0}, 'ask': {'value': -542.0, 'isOverridden': True, 'marketValue': 347.0}}}}, {'type': 'FxForward', 'definition': {'tenor': '10Y', 'template': 'GBPUSD'}, 'quote': {'startDate': '2023-10-12', 'endDate': '2033-10-12', 'definition': {'instrumentCode': 'GBP10Y='}, 'values': {'bid': {'value': -703.0, 'isOverridden': True, 'marketValue': 350.0}, 'ask': {'value': -611.0, 'isOverridden': True, 'marketValue': 386.0}}}}], 'outrightCurve': {'curveType': 'FxOutrightCurve', 'crossCurrency': 'EURGBP', 'points': [{'startDate': '2023-10-10', 'tenor': 'ON', 'endDate': '2023-10-11', 'outright': {'bid': 0.8626563291299854, 'ask': 0.8629304887115293, 'mid': 0.8627934089207574}, 'instruments': [{'instrumentCode': 'EURON=RFB'}, {'instrumentCode': 'GBPON='}]}, {'startDate': '2023-10-11', 'tenor': 'TN', 'endDate': '2023-10-12', 'outright': {'bid': 0.8627008369593482, 'ask': 0.8629682912626147, 'mid': 0.8628345641109814}, 'instruments': [{'instrumentCode': 'EURTN=RFB'}, {'instrumentCode': 'GBPTN='}]}, {'startDate': '2023-10-12', 'tenor': 'SPOT', 'endDate': '2023-10-12', 'outright': {'bid': 0.8627436557557927, 'ask': 0.8630076515597411, 'mid': 0.8628756536577669}, 'instruments': [{'instrumentCode': 'EUR='}, {'instrumentCode': 'GBP='}]}, {'startDate': '2023-10-12', 'tenor': 'SN', 'endDate': '2023-10-13', 'outright': {'bid': 0.8628657889152346, 'ask': 0.8631337232465036, 'mid': 0.8629997560808691}, 'instruments': [{'instrumentCode': 'EURSN=RFB'}, {'instrumentCode': 'GBPSN='}]}, {'startDate': '2023-10-12', 'tenor': 'SW', 'endDate': '2023-10-19', 'outright': {'bid': 0.8630264450943584, 'ask': 0.8633034083835966, 'mid': 0.8631649267389776}, 'instruments': [{'instrumentCode': 'EURSW=RFB'}, {'instrumentCode': 'GBPSW='}]}, {'startDate': '2023-10-12', 'tenor': 'OCTM', 'endDate': '2023-10-31', 'outright': {'bid': 0.8686364975915458, 'ask': 0.8689377111201508, 'mid': 0.8687871043558484}, 'instruments': [{'instrumentCode': 'EUROCTM=RFB'}]}, {'startDate': '2023-10-12', 'tenor': '1M', 'endDate': '2023-11-13', 'outright': {'bid': 0.8640186015309044, 'ask': 0.8643021638842495, 'mid': 0.864160382707577}, 'instruments': [{'instrumentCode': 'EUR1M=RFB'}, {'instrumentCode': 'GBP1M='}]}, {'startDate': '2023-10-12', 'tenor': 'NOVM', 'endDate': '2023-11-30', 'outright': {'bid': 0.8695579415419908, 'ask': 0.8698716293943299, 'mid': 0.8697147854681604}, 'instruments': [{'instrumentCode': 'EURNOVM=RFB'}]}, {'startDate': '2023-10-12', 'tenor': '2M', 'endDate': '2023-12-12', 'outright': {'bid': 0.8652258803034495, 'ask': 0.8655212860365897, 'mid': 0.8653735831700196}, 'instruments': [{'instrumentCode': 'EUR2M=RFB'}, {'instrumentCode': 'GBP2M='}]}, {'startDate': '2023-10-12', 'tenor': 'DECM', 'endDate': '2023-12-29', 'outright': {'bid': 0.8705099078663286, 'ask': 0.8708409234122607, 'mid': 0.8706754156392946}, 'instruments': [{'instrumentCode': 'EURDECM=RFB'}]}, {'startDate': '2023-10-12', 'tenor': '3M', 'endDate': '2024-01-12', 'outright': {'bid': 0.8665407406480802, 'ask': 0.8668537163238854, 'mid': 0.8666972284859829}, 'instruments': [{'instrumentCode': 'EUR3M=RFB'}, {'instrumentCode': 'GBP3M='}]}, {'startDate': '2023-10-12', 'tenor': 'JANM', 'endDate': '2024-01-31', 'outright': {'bid': 0.8717051956873294, 'ask': 0.8720460539409871, 'mid': 0.8718756248141583}, 'instruments': [{'instrumentCode': 'EURJANM=RFB'}]}, {'startDate': '2023-10-12', 'tenor': 'FEBM', 'endDate': '2024-02-29', 'outright': {'bid': 0.8727843585556887, 'ask': 0.8731282250664631, 'mid': 0.8729562918110759}, 'instruments': [{'instrumentCode': 'EURFEBM=RFB'}]}, {'startDate': '2023-10-12', 'tenor': 'MARM', 'endDate': '2024-03-28', 'outright': {'bid': 0.8739896842594621, 'ask': 0.8743459929734724, 'mid': 0.8741678386164673}, 'instruments': [{'instrumentCode': 'EURMARM=RFB'}]}, {'startDate': '2023-10-12', 'tenor': '6M', 'endDate': '2024-04-12', 'outright': {'bid': 0.870277187574594, 'ask': 0.8706272757621247, 'mid': 0.8704522316683594}, 'instruments': [{'instrumentCode': 'EUR6M=RFB'}, {'instrumentCode': 'GBP6M='}]}, {'startDate': '2023-10-12', 'tenor': 'APRM', 'endDate': '2024-04-30', 'outright': {'bid': 0.875247569990498, 'ask': 0.875669361761727, 'mid': 0.8754584658761125}, 'instruments': [{'instrumentCode': 'EURAPRM=RFB'}]}, {'startDate': '2023-10-12', 'tenor': 'MAYM', 'endDate': '2024-05-31', 'outright': {'bid': 0.8656297685624603, 'ask': 0.8660785357856062, 'mid': 0.8658541521740333}, 'instruments': [{'instrumentCode': 'EURMAYM=RFB'}]}, {'startDate': '2023-10-12', 'tenor': 'JUNM', 'endDate': '2024-06-28', 'outright': {'bid': 0.8672443825814364, 'ask': 0.8677681755984875, 'mid': 0.8675062790899619}, 'instruments': [{'instrumentCode': 'EURJUNM=RFB'}]}, {'startDate': '2023-10-12', 'tenor': '9M', 'endDate': '2024-07-12', 'outright': {'bid': 0.8740737844192888, 'ask': 0.8746640228962722, 'mid': 0.8743689036577805}, 'instruments': [{'instrumentCode': 'EUR9M=RFB'}, {'instrumentCode': 'GBP9M='}]}, {'startDate': '2023-10-12', 'tenor': 'JULM', 'endDate': '2024-07-31', 'outright': {'bid': 0.8688155517052338, 'ask': 0.8693634937499576, 'mid': 0.8690895227275957}, 'instruments': [{'instrumentCode': 'EURJULM=RFB'}]}, {'startDate': '2023-10-12', 'tenor': 'AUGM', 'endDate': '2024-08-30', 'outright': {'bid': 0.8702832567538686, 'ask': 0.8708095582239216, 'mid': 0.8705464074888951}, 'instruments': [{'instrumentCode': 'EURAUGM=RFB'}]}, {'startDate': '2023-10-12', 'tenor': 'SEPM', 'endDate': '2024-09-30', 'outright': {'bid': 0.8716675799261486, 'ask': 0.8721638250920217, 'mid': 0.8719157025090851}, 'instruments': [{'instrumentCode': 'EURSEPM=RFB'}]}, {'startDate': '2023-10-12', 'tenor': '1Y', 'endDate': '2024-10-15', 'outright': {'bid': 0.8779985071207387, 'ask': 0.8785185623340998, 'mid': 0.8782585347274192}, 'instruments': [{'instrumentCode': 'EUR1Y=RFB'}, {'instrumentCode': 'GBP1Y='}]}, {'startDate': '2023-10-12', 'tenor': '2Y', 'endDate': '2025-10-14', 'outright': {'bid': 0.8928472686733557, 'ask': 0.8941726190476191, 'mid': 0.8935099438604874}, 'instruments': [{'instrumentCode': 'EUR2Y=RFB'}, {'instrumentCode': 'GBP2Y='}]}, {'startDate': '2023-10-12', 'tenor': '3Y', 'endDate': '2026-10-13', 'outright': {'bid': 0.907473102211596, 'ask': 0.9094843200359255, 'mid': 0.9084787111237608}, 'instruments': [{'instrumentCode': 'EUR3Y=RFB'}, {'instrumentCode': 'GBP3Y='}]}, {'startDate': '2023-10-12', 'tenor': '4Y', 'endDate': '2027-10-12', 'outright': {'bid': 0.9222214712685111, 'ask': 0.9233498418042582, 'mid': 0.9227856565363846}, 'instruments': [{'instrumentCode': 'EUR4Y=RFB'}, {'instrumentCode': 'GBP4Y='}]}, {'startDate': '2023-10-12', 'tenor': '5Y', 'endDate': '2028-10-12', 'outright': {'bid': 0.9345988258317026, 'ask': 0.9394767485822306, 'mid': 0.9370377872069666}, 'instruments': [{'instrumentCode': 'EUR5Y=RFB'}, {'instrumentCode': 'GBP5Y='}]}, {'startDate': '2023-10-12', 'tenor': '6Y', 'endDate': '2029-10-12', 'outright': {'bid': 0.9492972646214297, 'ask': 0.9551807961106047, 'mid': 0.9522390303660172}, 'instruments': [{'instrumentCode': 'EUR6Y=RFB'}, {'instrumentCode': 'GBP6Y='}]}, {'startDate': '2023-10-12', 'tenor': '7Y', 'endDate': '2030-10-15', 'outright': {'bid': 0.9642157978602323, 'ask': 0.9707220271714242, 'mid': 0.9674689125158282}, 'instruments': [{'instrumentCode': 'EUR7Y=RFB'}, {'instrumentCode': 'GBP7Y='}]}, {'startDate': '2023-10-12', 'tenor': '8Y', 'endDate': '2031-10-14', 'outright': {'bid': 0.9817112299465242, 'ask': 0.984130384880251, 'mid': 0.9829208074133875}, 'instruments': [{'instrumentCode': 'EUR8Y=RFB'}, {'instrumentCode': 'GBP8Y='}]}, {'startDate': '2023-10-12', 'tenor': '9Y', 'endDate': '2032-10-12', 'outright': {'bid': 0.9956178656247606, 'ask': 1.0034557235421167, 'mid': 0.9995367945834386}, 'instruments': [{'instrumentCode': 'EUR9Y=RFB'}, {'instrumentCode': 'GBP9Y='}]}, {'startDate': '2023-10-12', 'tenor': '10Y', 'endDate': '2033-10-12', 'outright': {'bid': 1.0123382624768948, 'ask': 1.0208860268445963, 'mid': 1.0166121446607455}, 'instruments': [{'instrumentCode': 'EUR10Y=RFB'}, {'instrumentCode': 'GBP10Y='}]}]}, 'underlyingCurves': [{'curveType': 'FxOutrightCurve', 'crossCurrency': 'EURGBP', 'points': [{'startDate': '2023-10-10', 'tenor': 'ON', 'endDate': '2023-10-11', 'outright': {'bid': 0.8626563291299854, 'ask': 0.8629304887115293, 'mid': 0.8627934089207574}, 'instruments': [{'instrumentCode': 'EURON=RFB'}, {'instrumentCode': 'GBPON='}]}, {'startDate': '2023-10-11', 'tenor': 'TN', 'endDate': '2023-10-12', 'outright': {'bid': 0.8627008369593482, 'ask': 0.8629682912626147, 'mid': 0.8628345641109814}, 'instruments': [{'instrumentCode': 'EURTN=RFB'}, {'instrumentCode': 'GBPTN='}]}, {'startDate': '2023-10-12', 'tenor': 'SPOT', 'endDate': '2023-10-12', 'outright': {'bid': 0.8627436557557927, 'ask': 0.8630076515597411, 'mid': 0.8628756536577669}, 'instruments': [{'instrumentCode': 'EUR='}, {'instrumentCode': 'GBP='}]}, {'startDate': '2023-10-12', 'tenor': 'SN', 'endDate': '2023-10-13', 'outright': {'bid': 0.8628657889152346, 'ask': 0.8631337232465036, 'mid': 0.8629997560808691}, 'instruments': [{'instrumentCode': 'EURSN=RFB'}, {'instrumentCode': 'GBPSN='}]}, {'startDate': '2023-10-12', 'tenor': 'SW', 'endDate': '2023-10-19', 'outright': {'bid': 0.8630264450943584, 'ask': 0.8633034083835966, 'mid': 0.8631649267389776}, 'instruments': [{'instrumentCode': 'EURSW=RFB'}, {'instrumentCode': 'GBPSW='}]}, {'startDate': '2023-10-12', 'tenor': 'OCTM', 'endDate': '2023-10-31', 'outright': {'bid': 0.8686364975915458, 'ask': 0.8689377111201508, 'mid': 0.8687871043558484}, 'instruments': [{'instrumentCode': 'EUROCTM=RFB'}]}, {'startDate': '2023-10-12', 'tenor': '1M', 'endDate': '2023-11-13', 'outright': {'bid': 0.8640186015309044, 'ask': 0.8643021638842495, 'mid': 0.864160382707577}, 'instruments': [{'instrumentCode': 'EUR1M=RFB'}, {'instrumentCode': 'GBP1M='}]}, {'startDate': '2023-10-12', 'tenor': 'NOVM', 'endDate': '2023-11-30', 'outright': {'bid': 0.8695579415419908, 'ask': 0.8698716293943299, 'mid': 0.8697147854681604}, 'instruments': [{'instrumentCode': 'EURNOVM=RFB'}]}, {'startDate': '2023-10-12', 'tenor': '2M', 'endDate': '2023-12-12', 'outright': {'bid': 0.8652258803034495, 'ask': 0.8655212860365897, 'mid': 0.8653735831700196}, 'instruments': [{'instrumentCode': 'EUR2M=RFB'}, {'instrumentCode': 'GBP2M='}]}, {'startDate': '2023-10-12', 'tenor': 'DECM', 'endDate': '2023-12-29', 'outright': {'bid': 0.8705099078663286, 'ask': 0.8708409234122607, 'mid': 0.8706754156392946}, 'instruments': [{'instrumentCode': 'EURDECM=RFB'}]}, {'startDate': '2023-10-12', 'tenor': '3M', 'endDate': '2024-01-12', 'outright': {'bid': 0.8665407406480802, 'ask': 0.8668537163238854, 'mid': 0.8666972284859829}, 'instruments': [{'instrumentCode': 'EUR3M=RFB'}, {'instrumentCode': 'GBP3M='}]}, {'startDate': '2023-10-12', 'tenor': 'JANM', 'endDate': '2024-01-31', 'outright': {'bid': 0.8717051956873294, 'ask': 0.8720460539409871, 'mid': 0.8718756248141583}, 'instruments': [{'instrumentCode': 'EURJANM=RFB'}]}, {'startDate': '2023-10-12', 'tenor': 'FEBM', 'endDate': '2024-02-29', 'outright': {'bid': 0.8727843585556887, 'ask': 0.8731282250664631, 'mid': 0.8729562918110759}, 'instruments': [{'instrumentCode': 'EURFEBM=RFB'}]}, {'startDate': '2023-10-12', 'tenor': 'MARM', 'endDate': '2024-03-28', 'outright': {'bid': 0.8739896842594621, 'ask': 0.8743459929734724, 'mid': 0.8741678386164673}, 'instruments': [{'instrumentCode': 'EURMARM=RFB'}]}, {'startDate': '2023-10-12', 'tenor': '6M', 'endDate': '2024-04-12', 'outright': {'bid': 0.870277187574594, 'ask': 0.8706272757621247, 'mid': 0.8704522316683594}, 'instruments': [{'instrumentCode': 'EUR6M=RFB'}, {'instrumentCode': 'GBP6M='}]}, {'startDate': '2023-10-12', 'tenor': 'APRM', 'endDate': '2024-04-30', 'outright': {'bid': 0.875247569990498, 'ask': 0.875669361761727, 'mid': 0.8754584658761125}, 'instruments': [{'instrumentCode': 'EURAPRM=RFB'}]}, {'startDate': '2023-10-12', 'tenor': 'MAYM', 'endDate': '2024-05-31', 'outright': {'bid': 0.8656297685624603, 'ask': 0.8660785357856062, 'mid': 0.8658541521740333}, 'instruments': [{'instrumentCode': 'EURMAYM=RFB'}]}, {'startDate': '2023-10-12', 'tenor': 'JUNM', 'endDate': '2024-06-28', 'outright': {'bid': 0.8672443825814364, 'ask': 0.8677681755984875, 'mid': 0.8675062790899619}, 'instruments': [{'instrumentCode': 'EURJUNM=RFB'}]}, {'startDate': '2023-10-12', 'tenor': '9M', 'endDate': '2024-07-12', 'outright': {'bid': 0.8740737844192888, 'ask': 0.8746640228962722, 'mid': 0.8743689036577805}, 'instruments': [{'instrumentCode': 'EUR9M=RFB'}, {'instrumentCode': 'GBP9M='}]}, {'startDate': '2023-10-12', 'tenor': 'JULM', 'endDate': '2024-07-31', 'outright': {'bid': 0.8688155517052338, 'ask': 0.8693634937499576, 'mid': 0.8690895227275957}, 'instruments': [{'instrumentCode': 'EURJULM=RFB'}]}, {'startDate': '2023-10-12', 'tenor': 'AUGM', 'endDate': '2024-08-30', 'outright': {'bid': 0.8702832567538686, 'ask': 0.8708095582239216, 'mid': 0.8705464074888951}, 'instruments': [{'instrumentCode': 'EURAUGM=RFB'}]}, {'startDate': '2023-10-12', 'tenor': 'SEPM', 'endDate': '2024-09-30', 'outright': {'bid': 0.8716675799261486, 'ask': 0.8721638250920217, 'mid': 0.8719157025090851}, 'instruments': [{'instrumentCode': 'EURSEPM=RFB'}]}, {'startDate': '2023-10-12', 'tenor': '1Y', 'endDate': '2024-10-15', 'outright': {'bid': 0.8779985071207387, 'ask': 0.8785185623340998, 'mid': 0.8782585347274192}, 'instruments': [{'instrumentCode': 'EUR1Y=RFB'}, {'instrumentCode': 'GBP1Y='}]}, {'startDate': '2023-10-12', 'tenor': '2Y', 'endDate': '2025-10-14', 'outright': {'bid': 0.8928472686733557, 'ask': 0.8941726190476191, 'mid': 0.8935099438604874}, 'instruments': [{'instrumentCode': 'EUR2Y=RFB'}, {'instrumentCode': 'GBP2Y='}]}, {'startDate': '2023-10-12', 'tenor': '3Y', 'endDate': '2026-10-13', 'outright': {'bid': 0.907473102211596, 'ask': 0.9094843200359255, 'mid': 0.9084787111237608}, 'instruments': [{'instrumentCode': 'EUR3Y=RFB'}, {'instrumentCode': 'GBP3Y='}]}, {'startDate': '2023-10-12', 'tenor': '4Y', 'endDate': '2027-10-12', 'outright': {'bid': 0.9222214712685111, 'ask': 0.9233498418042582, 'mid': 0.9227856565363846}, 'instruments': [{'instrumentCode': 'EUR4Y=RFB'}, {'instrumentCode': 'GBP4Y='}]}, {'startDate': '2023-10-12', 'tenor': '5Y', 'endDate': '2028-10-12', 'outright': {'bid': 0.9345988258317026, 'ask': 0.9394767485822306, 'mid': 0.9370377872069666}, 'instruments': [{'instrumentCode': 'EUR5Y=RFB'}, {'instrumentCode': 'GBP5Y='}]}, {'startDate': '2023-10-12', 'tenor': '6Y', 'endDate': '2029-10-12', 'outright': {'bid': 0.9492972646214297, 'ask': 0.9551807961106047, 'mid': 0.9522390303660172}, 'instruments': [{'instrumentCode': 'EUR6Y=RFB'}, {'instrumentCode': 'GBP6Y='}]}, {'startDate': '2023-10-12', 'tenor': '7Y', 'endDate': '2030-10-15', 'outright': {'bid': 0.9642157978602323, 'ask': 0.9707220271714242, 'mid': 0.9674689125158282}, 'instruments': [{'instrumentCode': 'EUR7Y=RFB'}, {'instrumentCode': 'GBP7Y='}]}, {'startDate': '2023-10-12', 'tenor': '8Y', 'endDate': '2031-10-14', 'outright': {'bid': 0.9817112299465242, 'ask': 0.984130384880251, 'mid': 0.9829208074133875}, 'instruments': [{'instrumentCode': 'EUR8Y=RFB'}, {'instrumentCode': 'GBP8Y='}]}, {'startDate': '2023-10-12', 'tenor': '9Y', 'endDate': '2032-10-12', 'outright': {'bid': 0.9956178656247606, 'ask': 1.0034557235421167, 'mid': 0.9995367945834386}, 'instruments': [{'instrumentCode': 'EUR9Y=RFB'}, {'instrumentCode': 'GBP9Y='}]}, {'startDate': '2023-10-12', 'tenor': '10Y', 'endDate': '2033-10-12', 'outright': {'bid': 1.0123382624768948, 'ask': 1.0208860268445963, 'mid': 1.0166121446607455}, 'instruments': [{'instrumentCode': 'EUR10Y=RFB'}, {'instrumentCode': 'GBP10Y='}]}]}, {'curveType': 'FxOutrightCurve', 'crossCurrency': 'EURUSD', 'points': [{'startDate': '2023-10-10', 'tenor': 'ON', 'endDate': '2023-10-11', 'outright': {'bid': 1.1727912, 'ask': 1.1728921, 'mid': 1.17284165}, 'instruments': [{'instrumentCode': 'EURON=RFB'}]}, {'startDate': '2023-10-11', 'tenor': 'TN', 'endDate': '2023-10-12', 'outright': {'bid': 1.17284567, 'ask': 1.17294607, 'mid': 1.17289587}, 'instruments': [{'instrumentCode': 'EURTN=RFB'}]}, {'startDate': '2023-10-12', 'tenor': 'SPOT', 'endDate': '2023-10-12', 'outright': {'bid': 1.1729, 'ask': 1.173, 'mid': 1.1729500000000002}, 'instruments': [{'instrumentCode': 'EUR='}]}, {'startDate': '2023-10-12', 'tenor': 'SN', 'endDate': '2023-10-13', 'outright': {'bid': 1.17306302, 'ask': 1.17316402, 'mid': 1.17311352}, 'instruments': [{'instrumentCode': 'EURSN=RFB'}]}, {'startDate': '2023-10-12', 'tenor': 'SW', 'endDate': '2023-10-19', 'outright': {'bid': 1.173281, 'ask': 1.173383, 'mid': 1.173332}, 'instruments': [{'instrumentCode': 'EURSW=RFB'}]}, {'startDate': '2023-10-12', 'tenor': 'OCTM', 'endDate': '2023-10-31', 'outright': {'bid': 1.180892, 'ask': 1.181021, 'mid': 1.1809565000000002}, 'instruments': [{'instrumentCode': 'EUROCTM=RFB'}]}, {'startDate': '2023-10-12', 'tenor': '1M', 'endDate': '2023-11-13', 'outright': {'bid': 1.1745970000000001, 'ask': 1.174699, 'mid': 1.174648}, 'instruments': [{'instrumentCode': 'EUR1M=RFB'}]}, {'startDate': '2023-10-12', 'tenor': 'NOVM', 'endDate': '2023-11-30', 'outright': {'bid': 1.1820490000000001, 'ask': 1.182185, 'mid': 1.182117}, 'instruments': [{'instrumentCode': 'EURNOVM=RFB'}]}, {'startDate': '2023-10-12', 'tenor': '2M', 'endDate': '2023-12-12', 'outright': {'bid': 1.176105, 'ask': 1.176214, 'mid': 1.1761595}, 'instruments': [{'instrumentCode': 'EUR2M=RFB'}]}, {'startDate': '2023-10-12', 'tenor': 'DECM', 'endDate': '2023-12-29', 'outright': {'bid': 1.1831420000000001, 'ask': 1.1832880000000001, 'mid': 1.1832150000000001}, 'instruments': [{'instrumentCode': 'EURDECM=RFB'}]}, {'startDate': '2023-10-12', 'tenor': '3M', 'endDate': '2024-01-12', 'outright': {'bid': 1.1776280000000001, 'ask': 1.177743, 'mid': 1.1776855}, 'instruments': [{'instrumentCode': 'EUR3M=RFB'}]}, {'startDate': '2023-10-12', 'tenor': 'JANM', 'endDate': '2024-01-31', 'outright': {'bid': 1.1843460000000001, 'ask': 1.184492, 'mid': 1.184419}, 'instruments': [{'instrumentCode': 'EURJANM=RFB'}]}, {'startDate': '2023-10-12', 'tenor': 'FEBM', 'endDate': '2024-02-29', 'outright': {'bid': 1.185353, 'ask': 1.185495, 'mid': 1.185424}, 'instruments': [{'instrumentCode': 'EURFEBM=RFB'}]}, {'startDate': '2023-10-12', 'tenor': 'MARM', 'endDate': '2024-03-28', 'outright': {'bid': 1.186546, 'ask': 1.1866970000000001, 'mid': 1.1866215000000002}, 'instruments': [{'instrumentCode': 'EURMARM=RFB'}]}, {'startDate': '2023-10-12', 'tenor': '6M', 'endDate': '2024-04-12', 'outright': {'bid': 1.1812690000000001, 'ask': 1.181409, 'mid': 1.181339}, 'instruments': [{'instrumentCode': 'EUR6M=RFB'}]}, {'startDate': '2023-10-12', 'tenor': 'APRM', 'endDate': '2024-04-30', 'outright': {'bid': 1.187675, 'ask': 1.187847, 'mid': 1.187761}, 'instruments': [{'instrumentCode': 'EURAPRM=RFB'}]}, {'startDate': '2023-10-12', 'tenor': 'MAYM', 'endDate': '2024-05-31', 'outright': {'bid': 1.174044, 'ask': 1.174149, 'mid': 1.1740965}, 'instruments': [{'instrumentCode': 'EURMAYM=RFB'}]}, {'startDate': '2023-10-12', 'tenor': 'JUNM', 'endDate': '2024-06-28', 'outright': {'bid': 1.1757090000000001, 'ask': 1.1758170000000001, 'mid': 1.1757630000000001}, 'instruments': [{'instrumentCode': 'EURJUNM=RFB'}]}, {'startDate': '2023-10-12', 'tenor': '9M', 'endDate': '2024-07-12', 'outright': {'bid': 1.184703, 'ask': 1.184847, 'mid': 1.1847750000000001}, 'instruments': [{'instrumentCode': 'EUR9M=RFB'}]}, {'startDate': '2023-10-12', 'tenor': 'JULM', 'endDate': '2024-07-31', 'outright': {'bid': 1.177178, 'ask': 1.177291, 'mid': 1.1772345}, 'instruments': [{'instrumentCode': 'EURJULM=RFB'}]}, {'startDate': '2023-10-12', 'tenor': 'AUGM', 'endDate': '2024-08-30', 'outright': {'bid': 1.178537, 'ask': 1.178655, 'mid': 1.178596}, 'instruments': [{'instrumentCode': 'EURAUGM=RFB'}]}, {'startDate': '2023-10-12', 'tenor': 'SEPM', 'endDate': '2024-09-30', 'outright': {'bid': 1.1797600000000001, 'ask': 1.179873, 'mid': 1.1798165}, 'instruments': [{'instrumentCode': 'EURSEPM=RFB'}]}, {'startDate': '2023-10-12', 'tenor': '1Y', 'endDate': '2024-10-15', 'outright': {'bid': 1.1880110000000002, 'ask': 1.18817, 'mid': 1.1880905}, 'instruments': [{'instrumentCode': 'EUR1Y=RFB'}]}, {'startDate': '2023-10-12', 'tenor': '2Y', 'endDate': '2025-10-14', 'outright': {'bid': 1.2013260000000001, 'ask': 1.201768, 'mid': 1.2015470000000001}, 'instruments': [{'instrumentCode': 'EUR2Y=RFB'}]}, {'startDate': '2023-10-12', 'tenor': '3Y', 'endDate': '2026-10-13', 'outright': {'bid': 1.2145620000000001, 'ask': 1.215162, 'mid': 1.214862}, 'instruments': [{'instrumentCode': 'EUR3Y=RFB'}]}, {'startDate': '2023-10-12', 'tenor': '4Y', 'endDate': '2027-10-12', 'outright': {'bid': 1.228067, 'ask': 1.228637, 'mid': 1.228352}, 'instruments': [{'instrumentCode': 'EUR4Y=RFB'}]}, {'startDate': '2023-10-12', 'tenor': '5Y', 'endDate': '2028-10-12', 'outright': {'bid': 1.241708, 'ask': 1.242458, 'mid': 1.242083}, 'instruments': [{'instrumentCode': 'EUR5Y=RFB'}]}, {'startDate': '2023-10-12', 'tenor': '6Y', 'endDate': '2029-10-12', 'outright': {'bid': 1.2563, 'ask': 1.2574, 'mid': 1.25685}, 'instruments': [{'instrumentCode': 'EUR6Y=RFB'}]}, {'startDate': '2023-10-12', 'tenor': '7Y', 'endDate': '2030-10-15', 'outright': {'bid': 1.27074, 'ask': 1.27184, 'mid': 1.27129}, 'instruments': [{'instrumentCode': 'EUR7Y=RFB'}]}, {'startDate': '2023-10-12', 'tenor': '8Y', 'endDate': '2031-10-14', 'outright': {'bid': 1.28506, 'ask': 1.28616, 'mid': 1.2856100000000001}, 'instruments': [{'instrumentCode': 'EUR8Y=RFB'}]}, {'startDate': '2023-10-12', 'tenor': '9Y', 'endDate': '2032-10-12', 'outright': {'bid': 1.29958, 'ask': 1.30088, 'mid': 1.30023}, 'instruments': [{'instrumentCode': 'EUR9Y=RFB'}]}, {'startDate': '2023-10-12', 'tenor': '10Y', 'endDate': '2033-10-12', 'outright': {'bid': 1.3144200000000001, 'ask': 1.31582, 'mid': 1.31512}, 'instruments': [{'instrumentCode': 'EUR10Y=RFB'}]}]}, {'curveType': 'FxOutrightCurve', 'crossCurrency': 'GBPUSD', 'points': [{'startDate': '2023-10-10', 'tenor': 'ON', 'endDate': '2023-10-11', 'outright': {'bid': 1.3591965, 'ask': 1.3595115, 'mid': 1.359354}, 'instruments': [{'instrumentCode': 'GBPON='}]}, {'startDate': '2023-10-11', 'tenor': 'TN', 'endDate': '2023-10-12', 'outright': {'bid': 1.3591995, 'ask': 1.3595045, 'mid': 1.359352}, 'instruments': [{'instrumentCode': 'GBPTN='}]}, {'startDate': '2023-10-12', 'tenor': 'SPOT', 'endDate': '2023-10-12', 'outright': {'bid': 1.3592, 'ask': 1.3595, 'mid': 1.35935}, 'instruments': [{'instrumentCode': 'GBP='}]}, {'startDate': '2023-10-12', 'tenor': 'SN', 'endDate': '2023-10-13', 'outright': {'bid': 1.3591914999999999, 'ask': 1.3594964999999999, 'mid': 1.3593439999999999}, 'instruments': [{'instrumentCode': 'GBPSN='}]}, {'startDate': '2023-10-12', 'tenor': 'SW', 'endDate': '2023-10-19', 'outright': {'bid': 1.359178, 'ask': 1.359496, 'mid': 1.359337}, 'instruments': [{'instrumentCode': 'GBPSW='}]}, {'startDate': '2023-10-12', 'tenor': 'OCTM', 'endDate': '2023-10-31', 'outright': {'bid': 1.35915496, 'ask': 1.3594777599999999, 'mid': 1.3593163599999998}}, {'startDate': '2023-10-12', 'tenor': '1M', 'endDate': '2023-11-13', 'outright': {'bid': 1.35913, 'ask': 1.3594579999999998, 'mid': 1.3592939999999998}, 'instruments': [{'instrumentCode': 'GBP1M='}]}, {'startDate': '2023-10-12', 'tenor': 'NOVM', 'endDate': '2023-11-30', 'outright': {'bid': 1.3590338620689655, 'ask': 1.359367724137931, 'mid': 1.3592007931034482}}, {'startDate': '2023-10-12', 'tenor': '2M', 'endDate': '2023-12-12', 'outright': {'bid': 1.358966, 'ask': 1.3593039999999998, 'mid': 1.3591349999999998}, 'instruments': [{'instrumentCode': 'GBP2M='}]}, {'startDate': '2023-10-12', 'tenor': 'DECM', 'endDate': '2023-12-29', 'outright': {'bid': 1.3587877741935483, 'ask': 1.3591367419354838, 'mid': 1.358962258064516}}, {'startDate': '2023-10-12', 'tenor': '3M', 'endDate': '2024-01-12', 'outright': {'bid': 1.358641, 'ask': 1.3589989999999998, 'mid': 1.35882}, 'instruments': [{'instrumentCode': 'GBP3M='}]}, {'startDate': '2023-10-12', 'tenor': 'JANM', 'endDate': '2024-01-31', 'outright': {'bid': 1.3582906483516486, 'ask': 1.3586542857142856, 'mid': 1.358472467032967}}, {'startDate': '2023-10-12', 'tenor': 'FEBM', 'endDate': '2024-02-29', 'outright': {'bid': 1.3577559010989013, 'ask': 1.3581281428571428, 'mid': 1.357942021978022}}, {'startDate': '2023-10-12', 'tenor': 'MARM', 'endDate': '2024-03-28', 'outright': {'bid': 1.3572395934065937, 'ask': 1.3576201428571428, 'mid': 1.3574298681318684}}, {'startDate': '2023-10-12', 'tenor': '6M', 'endDate': '2024-04-12', 'outright': {'bid': 1.356963, 'ask': 1.357348, 'mid': 1.3571555}, 'instruments': [{'instrumentCode': 'GBP6M='}]}, {'startDate': '2023-10-12', 'tenor': 'APRM', 'endDate': '2024-04-30', 'outright': {'bid': 1.3565017252747251, 'ask': 1.356958923076923, 'mid': 1.3567303241758242}}, {'startDate': '2023-10-12', 'tenor': 'MAYM', 'endDate': '2024-05-31', 'outright': {'bid': 1.3557073076923076, 'ask': 1.356288846153846, 'mid': 1.3559980769230768}}, {'startDate': '2023-10-12', 'tenor': 'JUNM', 'endDate': '2024-06-28', 'outright': {'bid': 1.354989769230769, 'ask': 1.3556836153846152, 'mid': 1.3553366923076922}}, {'startDate': '2023-10-12', 'tenor': '9M', 'endDate': '2024-07-12', 'outright': {'bid': 1.354631, 'ask': 1.355381, 'mid': 1.355006}, 'instruments': [{'instrumentCode': 'GBP9M='}]}, {'startDate': '2023-10-12', 'tenor': 'JULM', 'endDate': '2024-07-31', 'outright': {'bid': 1.3541988, 'ask': 1.3549227999999998, 'mid': 1.3545607999999998}}, {'startDate': '2023-10-12', 'tenor': 'AUGM', 'endDate': '2024-08-30', 'outright': {'bid': 1.3535163789473685, 'ask': 1.3541993263157892, 'mid': 1.3538578526315788}}, {'startDate': '2023-10-12', 'tenor': 'SEPM', 'endDate': '2024-09-30', 'outright': {'bid': 1.352811210526316, 'ask': 1.3534517368421048, 'mid': 1.3531314736842104}}, {'startDate': '2023-10-12', 'tenor': '1Y', 'endDate': '2024-10-15', 'outright': {'bid': 1.35247, 'ask': 1.35309, 'mid': 1.35278}, 'instruments': [{'instrumentCode': 'GBP1Y='}]}, {'startDate': '2023-10-12', 'tenor': '2Y', 'endDate': '2025-10-14', 'outright': {'bid': 1.3439999999999999, 'ask': 1.3455, 'mid': 1.34475}, 'instruments': [{'instrumentCode': 'GBP2Y='}]}, {'startDate': '2023-10-12', 'tenor': '3Y', 'endDate': '2026-10-13', 'outright': {'bid': 1.3361, 'ask': 1.3384, 'mid': 1.33725}, 'instruments': [{'instrumentCode': 'GBP3Y='}]}, {'startDate': '2023-10-12', 'tenor': '4Y', 'endDate': '2027-10-12', 'outright': {'bid': 1.33063, 'ask': 1.33164, 'mid': 1.331135}, 'instruments': [{'instrumentCode': 'GBP4Y='}]}, {'startDate': '2023-10-12', 'tenor': '5Y', 'endDate': '2028-10-12', 'outright': {'bid': 1.3225, 'ask': 1.3286, 'mid': 1.32555}, 'instruments': [{'instrumentCode': 'GBP5Y='}]}, {'startDate': '2023-10-12', 'tenor': '6Y', 'endDate': '2029-10-12', 'outright': {'bid': 1.3164, 'ask': 1.3234, 'mid': 1.3199}, 'instruments': [{'instrumentCode': 'GBP6Y='}]}, {'startDate': '2023-10-12', 'tenor': '7Y', 'endDate': '2030-10-15', 'outright': {'bid': 1.3102, 'ask': 1.3178999999999998, 'mid': 1.31405}, 'instruments': [{'instrumentCode': 'GBP7Y='}]}, {'startDate': '2023-10-12', 'tenor': '8Y', 'endDate': '2031-10-14', 'outright': {'bid': 1.3069, 'ask': 1.309, 'mid': 1.30795}, 'instruments': [{'instrumentCode': 'GBP8Y='}]}, {'startDate': '2023-10-12', 'tenor': '9Y', 'endDate': '2032-10-12', 'outright': {'bid': 1.2964, 'ask': 1.3053, 'mid': 1.30085}, 'instruments': [{'instrumentCode': 'GBP9Y='}]}, {'startDate': '2023-10-12', 'tenor': '10Y', 'endDate': '2033-10-12', 'outright': {'bid': 1.2889, 'ask': 1.2984, 'mid': 1.29365}, 'instruments': [{'instrumentCode': 'GBP10Y='}]}]}], 'invalidConstituents': []}}
+</pre></div></div>
+</div>
+</section>
+</section>
+<section id="Delete">
+<h2>Delete<a class="headerlink" href="#Delete" title="Link to this heading">#</a></h2>
+<p>You can delete a curve from the server in the following ways:</p>
+<section id="By-ID:">
+<h3>By ID:<a class="headerlink" href="#By-ID:" title="Link to this heading">#</a></h3>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[24]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.delete" title="lseg_analytics.pricing.market_data.fx_forward_curves.delete"><span class="n">delete</span></a><span class="p">(</span><span class="n">resource_id</span><span class="o">=</span><span class="n">curve_id</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[24]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+True
+</pre></div></div>
+</div>
+</section>
+<section id="By-name-and-space-unique-pair:">
+<h3>By name and space unique pair:<a class="headerlink" href="#By-name-and-space-unique-pair:" title="Link to this heading">#</a></h3>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[25]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.FxForwardCurve" title="lseg_analytics.pricing.market_data.fx_forward_curves._fx_forward_curve.FxForwardCurve"><span class="n">new_curve</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.FxForwardCurve" title="lseg_analytics.pricing.market_data.fx_forward_curves._fx_forward_curve.FxForwardCurve"><span class="n">FxForwardCurve</span></a><span class="p">(</span>
+    <span class="n">definition</span><span class="o">=</span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.FxForwardCurveDefinition" title="lseg_analytics.pricing._basic_client.models._models.FxForwardCurveDefinition"><span class="n">FxForwardCurveDefinition</span></a><span class="p">(</span><span class="n">cross_currency</span><span class="o">=</span><span class="s2">"GPBEUR"</span><span class="p">),</span>
+    <span class="n">description</span><span class="o">=</span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.common.html#lseg_analytics.pricing.common.Description" title="lseg_analytics.pricing._basic_client.models._models.Description"><span class="n">Description</span></a><span class="p">(</span><span class="n">summary</span><span class="o">=</span><span class="s2">"GPBCurve"</span><span class="p">,</span> <span class="n">tags</span><span class="o">=</span><span class="p">[</span><span class="s2">"GPB"</span><span class="p">,</span> <span class="s2">"EUR"</span><span class="p">]),</span>
+<span class="p">)</span>
+
+<span class="n">new_curve</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"new_curve"</span><span class="p">,</span> <span class="n">space</span><span class="o">=</span><span class="s2">"newspace"</span><span class="p">)</span>
+
+<a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html#lseg_analytics.pricing.market_data.fx_forward_curves.delete" title="lseg_analytics.pricing.market_data.fx_forward_curves.delete"><span class="n">delete</span></a><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"new_curve"</span><span class="p">,</span> <span class="n">space</span><span class="o">=</span><span class="s2">"newspace"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[25]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+True
+</pre></div></div>
+</div>
+</section>
+</section>
+</section>
+</article>
+<footer class="prev-next-footer d-print-none">
+<div class="prev-next-area">
+<a class="left-prev" href="../forward-rate-agreements/FRA_Fundamentals.html" title="previous page">
+<i class="fa-solid fa-angle-left"></i>
+<div class="prev-next-info">
+<p class="prev-next-subtitle">previous</p>
+<p class="prev-next-title">Forward Rate Agreements Fundamentals</p>
+</div>
+</a>
+<a class="right-next" href="../fx-forwards/Fx_Forwards_Fundamentals.html" title="next page">
+<div class="prev-next-info">
+<p class="prev-next-subtitle">next</p>
+<p class="prev-next-title">FX Forwards Fundamentals</p>
+</div>
+<i class="fa-solid fa-angle-right"></i>
+</a>
+</div>
+</footer>
+</div>
+<dialog id="pst-secondary-sidebar-modal"></dialog>
+<div class="bd-sidebar-secondary bd-toc" id="pst-secondary-sidebar"><div class="sidebar-secondary-items sidebar-secondary__inner">
+<div class="sidebar-secondary-item"><div class="page-toc tocsection onthispage" id="pst-page-navigation-heading-2">
+<i class="fa-solid fa-list"></i> Contents
+  </div>
+<nav aria-labelledby="pst-page-navigation-heading-2" class="page-toc" id="pst-page-toc-nav">
+<ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Imports">Imports</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Constructors">Constructors</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Definition">Definition</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Description">Description</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Builders">Builders</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Create-FxForwardCurve-from-scratch.">Create FxForwardCurve from scratch.</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Create-definition-from-FXForwards">Create definition from FXForwards</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Create-definition-from-deposits">Create definition from deposits</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Save">Save</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Clone">Clone</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Location">Location</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Resource-ID">Resource ID</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Load">Load</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#By-name">By name</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#By-ID">By ID</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Search">Search</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Search-for-all-curves">Search for all curves</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Search-for-curves-by-names">Search for curves by names</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Search-for-curves-by-spaces">Search for curves by spaces</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Search-for-curves-by-tags">Search for curves by tags</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Combine-search-criteria">Combine search criteria</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Data-access">Data access</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Curves-functions">Curves functions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Calculate">Calculate</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Delete">Delete</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#By-ID:">By ID:</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#By-name-and-space-unique-pair:">By name and space unique pair:</a></li>
+</ul>
+</li>
+</ul>
+</nav></div>
+</div></div>
+</div>
+<footer class="bd-footer-content">
+<div class="bd-footer-content__inner container">
+<div class="footer-item">
+<p class="component-author">
+By LSEG
+</p>
+</div>
+<div class="footer-item">
+<p class="copyright">
+    
+      © Copyright 2026, London Stock Exchange Group.
+      <br/>
+</p>
+</div>
+<div class="footer-item">
+</div>
+<div class="footer-item">
+</div>
+</div>
+</footer>
+</main>
+</div>
+</div>
+<!-- Scripts loaded after <body> so the DOM is not blocked -->
+<script defer="" src="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer="" src="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+<footer class="bd-footer">
+</footer>
+</body>
+</html>

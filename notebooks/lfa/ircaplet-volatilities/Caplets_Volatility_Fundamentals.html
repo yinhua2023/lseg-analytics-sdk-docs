@@ -1,0 +1,1327 @@
+
+<!DOCTYPE html>
+
+<html data-content_root="../../../" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>IR Caplets Volatility Fundamentals — lseg-analytics-pricing 3.0.0b1 documentation</title>
+<script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+<!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+<noscript>
+<style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+</noscript>
+<!-- Loaded before other Sphinx assets -->
+<link href="../../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet"/>
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet"/>
+<link href="../../../_static/pygments.css?v=8f2a1f02" rel="stylesheet" type="text/css"/>
+<link href="../../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" rel="stylesheet" type="text/css"/>
+<link href="../../../_static/sphinx-codeautolink.css?v=b2176991" rel="stylesheet" type="text/css"/>
+<link href="../../../_static/copybutton.css?v=76b2166b" rel="stylesheet" type="text/css"/>
+<link href="../../../_static/nbsphinx-code-cells.css?v=2aa19091" rel="stylesheet" type="text/css"/>
+<link href="../../../_static/custom.css?v=d43f83be" rel="stylesheet" type="text/css"/>
+<!-- So that users can add custom icons -->
+<script src="../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+<!-- Pre-loaded scripts that we'll load fully later -->
+<link as="script" href="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" rel="preload"/>
+<link as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" rel="preload"/>
+<script src="../../../_static/documentation_options.js?v=dc3f8073"></script>
+<script src="../../../_static/doctools.js?v=9bcbadda"></script>
+<script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+<script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../../../_static/copybutton.js?v=f281be69"></script>
+<script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+<script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+<script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+<script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/lfa/ircaplet-volatilities/Caplets_Volatility_Fundamentals';</script>
+<link href="../../../genindex.html" rel="index" title="Index"/>
+<link href="../../../search.html" rel="search" title="Search"/>
+<link href="../irswaption-volatilities/Swaption_Volatility_Fundamentals.html" rel="next" title="Swaption Volatility Fundamentals"/>
+<link href="../ir-swaps/IR_Swaps_Fundamentals.html" rel="prev" title="Interest Rate Swaps Fundamentals"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="en" name="docsearch:language"/>
+<meta content="" name="docsearch:version"/>
+</head>
+<body data-bs-root-margin="0px 0px -60%" data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-default-mode="" data-offset="180">
+<div class="skip-link d-print-none" id="pst-skip-link"><a href="#main-content">Skip to main content</a></div>
+<div id="pst-scroll-pixel-helper"></div>
+<button class="btn rounded-pill" id="pst-back-to-top" type="button">
+<i class="fa-solid fa-arrow-up"></i>Back to top</button>
+<dialog id="pst-search-dialog">
+<form action="../../../search.html" class="bd-search d-flex align-items-center" method="get">
+<i class="fa-solid fa-magnifying-glass"></i>
+<input aria-label="Search..." autocapitalize="off" autocomplete="off" autocorrect="off" class="form-control" name="q" placeholder="Search..." spellcheck="false" type="search"/>
+<span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+</dialog>
+<div class="pst-async-banner-revealer d-none">
+<aside aria-label="Version warning" class="d-none d-print-none" id="bd-header-version-warning"></aside>
+</div>
+<header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+</header>
+<div class="bd-container">
+<div class="bd-container__inner bd-page-width">
+<dialog id="pst-primary-sidebar-modal"></dialog>
+<div class="bd-sidebar-primary bd-sidebar" id="pst-primary-sidebar">
+<div class="sidebar-header-items sidebar-primary__section">
+</div>
+<div class="sidebar-primary-items__start sidebar-primary__section">
+<div class="sidebar-primary-item">
+<a class="navbar-brand logo" href="../../../index.html">
+<img alt="lseg-analytics-pricing 3.0.0b1 documentation - Home" class="logo__image only-light" src="../../../_static/lseg-logo.webp"/>
+<img alt="lseg-analytics-pricing 3.0.0b1 documentation - Home" class="logo__image only-dark pst-js-only" src="../../../_static/lseg-logo.webp"/>
+</a></div>
+<div class="sidebar-primary-item">
+<button aria-label="Search" class="btn search-button-field search-button__button pst-js-only" data-bs-placement="bottom" data-bs-toggle="tooltip" title="Search">
+<i class="fa-solid fa-magnifying-glass"></i>
+<span class="search-button__default-text">Search</span>
+<span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+<div class="sidebar-primary-item"><nav aria-label="Main" class="bd-links bd-docs-nav">
+<div class="bd-toc-item navbar-nav active">
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../config.html">Configuration</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../api.html">API Reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.async_handler.html">lseg_analytics.pricing.async_handler package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.common.html">lseg_analytics.pricing.common package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.delivery.html">lseg_analytics.pricing.delivery package</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.priceit.html">lseg_analytics.pricing.priceit package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.priceit.pit_constants.html">lseg_analytics.pricing.priceit.pit_constants module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.priceit.pit_enums.html">lseg_analytics.pricing.priceit.pit_enums module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.priceit.pit_formula.html">lseg_analytics.pricing.priceit.pit_formula module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.priceit.pit_formula_base.html">lseg_analytics.pricing.priceit.pit_formula_base module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.priceit.pit_keywords.html">lseg_analytics.pricing.priceit.pit_keywords module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.priceit.pit_payoff.html">lseg_analytics.pricing.priceit.pit_payoff module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.html">lseg_analytics.pricing.reference_data package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html">lseg_analytics.pricing.reference_data.calendars package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.floating_rate_indices.html">lseg_analytics.pricing.reference_data.floating_rate_indices package</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.market_data.html">lseg_analytics.pricing.market_data package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.market_data.commodities_curves.html">lseg_analytics.pricing.market_data.commodities_curves package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html">lseg_analytics.pricing.market_data.credit_curves package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.market_data.eq_volatility.html">lseg_analytics.pricing.market_data.eq_volatility package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html">lseg_analytics.pricing.market_data.fx_forward_curves package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_volatility.html">lseg_analytics.pricing.market_data.fx_volatility package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.market_data.inflation_curves.html">lseg_analytics.pricing.market_data.inflation_curves package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.market_data.interest_rate_curves.html">lseg_analytics.pricing.market_data.interest_rate_curves package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.market_data.ipa_interest_rate_curves.html">lseg_analytics.pricing.market_data.ipa_interest_rate_curves package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.market_data.ircaplet_volatility.html">lseg_analytics.pricing.market_data.ircaplet_volatility package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.market_data.irswaption_volatility.html">lseg_analytics.pricing.market_data.irswaption_volatility package</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.html">lseg_analytics.pricing.instruments package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.bond.html">lseg_analytics.pricing.instruments.bond package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.bond_future.html">lseg_analytics.pricing.instruments.bond_future package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.cap_floor.html">lseg_analytics.pricing.instruments.cap_floor package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.cds.html">lseg_analytics.pricing.instruments.cds package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.forward_rate_agreement.html">lseg_analytics.pricing.instruments.forward_rate_agreement package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.fx_forwards.html">lseg_analytics.pricing.instruments.fx_forwards package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.fx_spots.html">lseg_analytics.pricing.instruments.fx_spots package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.ir_swaps.html">lseg_analytics.pricing.instruments.ir_swaps package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.loans.html">lseg_analytics.pricing.instruments.loans package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.options.html">lseg_analytics.pricing.instruments.options package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.repo.html">lseg_analytics.pricing.instruments.repo package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.structured_notes.html">lseg_analytics.pricing.instruments.structured_notes package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.structured_products.html">lseg_analytics.pricing.instruments.structured_products package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.swaption.html">lseg_analytics.pricing.instruments.swaption package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.term_deposit.html">lseg_analytics.pricing.instruments.term_deposit package</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.job_manager.html">lseg_analytics.pricing.job_manager package</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.templates.html">lseg_analytics.pricing.templates package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.templates.instrument_templates.html">lseg_analytics.pricing.templates.instrument_templates package</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.yield_book_rest.html">lseg_analytics.pricing.yield_book_rest package</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../helpers.html">Helpers</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../../../examples.html">Examples and Demos</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../bond-futures/Bond_Future_Fundamentals.html">Bond Future Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../bonds/Bonds_Fundamentals.html">Bond Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../calendars/cal0_calendars-fundamentals.html">Calendars Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cap-floors/CapFloor_Fundamentals.html">CapFloor Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cds/CDS_Fundamentals.html">Credit Default Swaps (CDS) Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../commodities-curves/Commodity_Curves_Fundamentals.html">Commodity Curves Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../credit-curves/Credit_Curves_Fundamentals.html">Credit Curves Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../eq-volatilities/Equity_Volatility_Fundamentals.html">Equity Volatility Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../floating-rate-indices/Floating_Rate_Indices_Fundamentals.html">Floating Rate Indices Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../forward-rate-agreements/FRA_Fundamentals.html">Forward Rate Agreements Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fx-forward-curves/fx1_fx-forward-fundamentals.html">FX Forward Curves Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fx-forwards/Fx_Forwards_Fundamentals.html">FX Forwards Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fx-volatilities/FX_Volatility_Fundamentals.html">FX Volatility Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../inflation-curves/Inflation_Curves_Fundamentals.html">Inflation Curves Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../instrument-templates/Instrument_Templates_Fundamentals.html">Instrument Templates Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../interest-rate-curves/IR_Curves_Fundamentals.html">Interest Rate Curves Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ir-swaps/IR_Swaps_Fundamentals.html">Interest Rate Swaps Fundamentals</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">IR Caplets Volatility Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../irswaption-volatilities/Swaption_Volatility_Fundamentals.html">Swaption Volatility Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../loans/Loans_Fundamentals.html">Loans Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../options/Equity_Options_Fundamentals.html">Equity Options Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../options/FX_Options_Fundamentals.html">FX Options Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../repos/Bond_Repo_Fundamentals.html">Bond Repo Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structured-products/TARF_Fundamentals.html">Target Accrual Redemption Forward (TARF) Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structured-products/Tutorial_PriceIt_Fundamentals.html">Build Structured Product Definitions with PriceIt</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../swaptions/Swaption_Fundamentals.html">Swaption Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../term-deposits/Term_Deposits_Fundamentals.html">Term Deposits Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../yieldbook-rest/YieldBook-Rest-Fundamentals.html">Yield Book Fundamentals</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../bond_futures_workflows.html">Bond Futures Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../bond-futures/workflows/Bond_Future_Parametrization.html">Bond Future Parametrization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../bond_workflows.html">Bonds Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../bonds/workflows/Bonds_Cashflows.html">Bond Cashflows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bonds/workflows/Bonds_FRN.html">Bond FRN Analytics and Cashflows</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../calendars_workflows.html">Calendars Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../calendars/workflows/1_generating_public_holidays_using_an_LSEG-defined_calendar.html">Generate public holidays using an LSEG-defined calendar</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../calendars/workflows/2_adding_a_period_to_a_date_taking_holidays_into_account.html">Adding periods to a date, taking holidays into account</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../calendars/workflows/3_counting_days_and_periods_between_two_dates_taking_holidays_into_account.html">Counting days and periods between two dates, taking holidays into account</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../calendars/workflows/4_generating_a_date_schedule_taking_holidays_into_account.html">Generate a date schedule, taking holidays into account</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../calendars/workflows/5_manipulate_user-defined_calendars.html">Manipulate user-defined calendars</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../cap_floors_workflows.html">CapFloor Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../cap-floors/workflows/CapFloor_Cashflows.html">CapFloor Cashflows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../cap-floors/workflows/CapFloor_Sensitivities.html">CapFloor Sensitivities</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../cds_workflows.html">Credit Default Swaps Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../cds/workflows/CDS_Advanced_User_Defined_with_2_Legs.html">Credit Default Swaps (CDS) Advanced User Defined 2 Legs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../cds/workflows/CDS_Cashflows_And_Survival_Probabilities.html">Credit Default Swaps (CDS) Cashflows &amp; Survival Probabilities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../cds/workflows/CDS_with_Index_RIC.html">Credit Default Swaps (CDS) with Index RIC</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../credit_curves_workflows.html">Credit Curves Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../credit-curves/workflows/Credit_Curves_Calibration_Methods.html">Credit Curves Calibration Methods</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../credit-curves/workflows/Credit_Curves_Comparison_Between_Issuers.html">Credit Curves Comparison between Issuers</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../eq_volatilities_workflows.html">ETI Volatility Surfaces Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../eq-volatilities/workflows/Equity_Volatility_Layouts.html">Equity Volatility Layouts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../eq-volatilities/workflows/Equity_Volatility_Model_Comparison.html">Equity Volatility Model Comparison</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../eq-volatilities/workflows/Equity_Volatility_Parameterization.html">Equity Volatility Parameterization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../forward_rate_agreement_workflows.html">Forward Rate Agreements Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../forward-rate-agreements/workflows/FRA_cash_settlement.html">Forward Rate Agreements Cash Settlement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../forward-rate-agreements/workflows/FRA_pricing_broken_date.html">Forward Rate Agreements Pricing on Broken Date</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../fx_forward_curve_workflows.html">FX Forward Curve Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../fx-forward-curves/workflows/1_calculate_an_FX_forward_curve_defined_by_LSEG.html">Calculate an FX Forward curve defined by LSEG</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../fx-forward-curves/workflows/2_create_an_FX_forward_curve_from_FX_forward_constituents.html">Create an FX Forward curve using FX Forward constituents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../fx-forward-curves/workflows/3_create_an_FX_forward_curve_from_deposit_constituents.html">Create and save an FX Forward curve from deposit constituents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../fx-forward-curves/workflows/4_create_an_FX_forward_curve_from_sources.html">Create and save an FX Forward curve from sources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../fx-forward-curves/workflows/5_create_an_FX_forward_curve_from_cbs_and_IR_curves.html">Create and Save an FX Forward Curve from Currency Basis Swaps</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../fx_forward_workflows.html">FX Forwards Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../fx-forwards/workflows/1_price_an_FX_forward_on_broken_dates.html">Price an FX Forward on broken dates or non standard tenors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../fx-forwards/workflows/2_price_an_FX_forward_using_an_LSEG-defined_curve.html">Price an FX Forward using an LSEG-defined curve</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../fx-forwards/workflows/3_value_an_FX_forward_using_an_LSEG-defined_curve.html">Value an FX Forward using an LSEG-defined curve</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../fx_volatilities_workflows.html">FX Volatility Surfaces Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../fx-volatilities/workflows/Fx_Volatility_Layouts.html">FX Volatility Layouts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../fx-volatilities/workflows/Fx_Volatility_Model_Comparison.html">FX Volatility Model Comparison</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../fx-volatilities/workflows/Fx_Volatility_Parameterization.html">FX Volatility Parameterization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../inflation_curves_workflows.html">Inflation Curves Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../inflation-curves/workflows/Inflation_Curves_Override_CPIs_Parameterization.html">Inflation Curves Override CPIs &amp; Parameterization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../inflation-curves/workflows/Inflation_Curves_Seasonality.html">Inflation Curves Seasonality Adjustment</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../ir_swaps_workflows.html">IR Swaps Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../ir-swaps/workflows/10_capped_floored_swaps_valuation.html">Capped Floored Swaps Valuation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ir-swaps/workflows/1_interest_rate_swaps_templates.html">Interest Rate Swaps Templates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ir-swaps/workflows/2_interest_rate_indices.html">Interest Rate Indices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ir-swaps/workflows/3_interest_rate_swaps_valuation.html">Valuing Interest Rate Swaps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ir-swaps/workflows/4_cross_currency_basis_swap_valuation.html">Valuing Cross Currency Basis Swaps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ir-swaps/workflows/5_cross_currency_swap_valuation.html">Valuing Cross Currency Basis Swaps (fixed to float)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ir-swaps/workflows/6_non_deliverable_swap_valuation.html">Valuing NDCCS (Non deliverable cross currency swaps)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ir-swaps/workflows/7_IR_Vanilla_Swaps_OTC.html">Interest Rate Vanilla Swaps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ir-swaps/workflows/8_Cross_Currency_Swaps_OTC.html">Cross Currency Swaps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ir-swaps/workflows/9_inflation_swaps_valuation.html">Inflation Swaps Valuation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../ircaplet_volatilities_workflows.html">Interest Rate Caplets Volatility Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="workflows/Caplets_Volatility_Layout.html">IR Caplets Volatility Layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="workflows/Caplets_Volatility_Parametrization.html">IR Caplets Volatility Parametrization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../irswaption_volatilities_workflows.html">Swaption Volatility Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../irswaption-volatilities/workflows/Swaption_Volatility_Parametrisation.html">Swaption Volatility Parametrisation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../options_workflows.html">Options Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../options/workflows/1_Vanilla_OTC_Option.html">Vanilla OTC Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../options/workflows/2_Asian_OTC_Option.html">Asian OTC Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../options/workflows/4_DoubleBarrier_OTC_Option.html">Double Barrier OTC Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../options/workflows/5_FX_Vanilla_OTC_Option.html">FX Vanilla OTC Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../options/workflows/6_FX_Asian_OTC_Option.html">FX Asian OTC Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../options/workflows/8_FX_BarrierDown_OTC_Option.html">FX Barrier Down OTC Options</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../repos_workflows.html">Bond Repo Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../repos/workflows/Bond_Repo_Cashflows.html">Bond Repo Cashflows</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../structured_notes_workflows.html">Structured Notes Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../structured-notes/workflows/Structured_Notes.html">Structured Notes</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../structured_products_workflows.html">Structured Products Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/CMS_Swap_Capped_Price-It_Payoff_Builder.html">CMS Swap Capped - Price-It Payoff Builder with Python</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/ELN_Autocallable_Athena_basket.html">Equity Linked Notes - Autocallable Athena (basket)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/ELN_Autocallable_Athena_single.html">Equity Linked Notes - Autocallable Athena (single)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/ELN_Autocallable_PhoenixMemory_basket.html">Equity Linked Notes - Autocallable Phoenix Memory (basket)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/ELN_Autocallable_PhoenixMemory_basket_Price-It_Payoff_Builder.html">Equity Linked Notes - Autocallable Phoenix Memory (basket) - Price-It Payoff Builder with Python</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/ELN_Autocallable_PhoenixMemory_single.html">Equity Linked Notes - Autocallable Phoenix Memory (single)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/ELN_Autocallable_Phoenix_basket.html">Equity Linked Notes - Autocallable Phoenix (basket)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/ELN_Autocallable_Phoenix_single.html">Equity Linked Notes - Autocallable Phoenix (single)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/ELN_ReverseConvertible_basket.html">Equity Linked Notes - Reverse Convertible (basket)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/ELN_ReverseConvertible_single.html">Equity Linked Notes - Reverse Convertible (single)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/ELN_ReverseConvertible_single_Price-It_Payoff_Builder.html">Equity Linked Notes - Reverse Convertible (single) - Price-It Payoff Builder with Python</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/Range_Accrual_Basics.html">Range Accrual Basics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/Range_Accrual_Basics_Price-It_Payoff_Builder.html">Range Accrual Basics - Price-It Payoff Builder with Python</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/Range_Accrual_Fixed_Funding_Leg_Callable.html">Callable Range Accrual with Fixed Funding Leg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/TARF_Barrier.html">Target Accrual Redemption Forward (TARF) Barrier</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/TARF_Dual_Strike.html">Target Accrual Redemption Forward (TARF) Dual Strike</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/TARF_Global_KO.html">Target Accrual Redemption Forward (TARF) Global KO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/TARF_Leveraged_KO.html">Target Accrual Redemption Forward (TARF) Leveraged KO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/TARF_Pivot.html">Target Accrual Redemption Forward (TARF) Pivot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/TARF_Target_KO.html">Target Accrual Redemption Forward (TARF) Target KO</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../swaption_workflows.html">Swaption Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../swaptions/workflows/Swaption_BERM.html">Swaption Bermudan swaption pricing and sensitivities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../swaptions/workflows/Swaption_EURO.html">Swaption European swaption pricing and sensitivities</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../term_deposits_workflows.html">Term Deposits Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../term-deposits/workflows/Term_Deposits_Cashflows.html">Term Deposits Cashflows</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../yieldbook_rest_workflows.html">Yield Book Rest Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../yieldbook-rest/workflows/Bulk_Functions.html">Bulk Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../yieldbook-rest/workflows/Complex_Cash_Flow.html">Complex Cash Flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../yieldbook-rest/workflows/Complex_Price_Yield.html">Complex Price Yield</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../yieldbook-rest/workflows/Complex_Scenario_Analysis.html">Complex Scenario Analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../yieldbook-rest/workflows/Multi_Scenario_Scenario_Analysis.html">Multi-Scenario Scenario Analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../yieldbook-rest/workflows/Multiple_Instruments_fetch.html">Multiple Instrument Reference Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../yieldbook-rest/workflows/Simple_Cash_Flow.html">Simple Cash Flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../yieldbook-rest/workflows/Simple_Price_Yield.html">Simple Price Yield</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../yieldbook-rest/workflows/Simple_Scenario_Analysis.html">Simple Scenario Analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../yieldbook-rest/workflows/Single_Instrument_fetch.html">Single Instrument Reference Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../yieldbook-rest/workflows/User_Defined_Instrument_Creation.html">User Defined Instrument Creation</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../changelog.html">Changelog</a></li>
+</ul>
+</div>
+</nav></div>
+</div>
+<div class="sidebar-primary-items__end sidebar-primary__section">
+<div class="sidebar-primary-item">
+<div class="flat" data-ea-manual="true" data-ea-publisher="readthedocs" data-ea-type="readthedocs-sidebar" id="ethical-ad-placement">
+</div></div>
+</div>
+</div>
+<main class="bd-main" id="main-content" role="main">
+<div class="sbt-scroll-pixel-helper"></div>
+<div class="bd-content">
+<div class="bd-article-container">
+<div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+<div class="header-article-items__start">
+<div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" data-bs-placement="bottom" data-bs-toggle="tooltip" title="Toggle primary sidebar">
+<span class="fa-solid fa-bars"></span>
+</button></div>
+</div>
+<div class="header-article-items__end">
+<div class="header-article-item">
+<div class="article-header-buttons">
+<div class="dropdown dropdown-download-buttons">
+<button aria-expanded="false" aria-label="Download this page" class="btn dropdown-toggle" data-bs-toggle="dropdown" type="button">
+<i class="fas fa-download"></i>
+</button>
+<ul class="dropdown-menu">
+<li><a class="btn btn-sm btn-download-source-button dropdown-item" data-bs-placement="left" data-bs-toggle="tooltip" href="../../../_sources/notebooks/lfa/ircaplet-volatilities/Caplets_Volatility_Fundamentals.ipynb" target="_blank" title="Download source file">
+<span class="btn__icon-container">
+<i class="fas fa-file"></i>
+</span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+<li>
+<button class="btn btn-sm btn-download-pdf-button dropdown-item" data-bs-placement="left" data-bs-toggle="tooltip" onclick="window.print()" title="Print to PDF">
+<span class="btn__icon-container">
+<i class="fas fa-file-pdf"></i>
+</span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+</ul>
+</div>
+<button class="btn btn-sm btn-fullscreen-button pst-navbar-icon" data-bs-placement="bottom" data-bs-toggle="tooltip" onclick="toggleFullScreen()" title="Fullscreen mode">
+<span class="btn__icon-container">
+<i class="fas fa-expand"></i>
+</span>
+</button>
+<button aria-label="Color mode" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" data-bs-placement="bottom" data-bs-title="Color mode" data-bs-toggle="tooltip">
+<i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+<i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+<i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+</button>
+<button aria-label="Search" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" data-bs-placement="bottom" data-bs-toggle="tooltip" title="Search">
+<i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" data-bs-placement="bottom" data-bs-toggle="tooltip" title="Toggle secondary sidebar">
+<span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+</div>
+</div>
+</div>
+<div class="onlyprint" id="jb-print-docs-body">
+<h1>IR Caplets Volatility Fundamentals</h1>
+<!-- Table of contents -->
+<div id="print-main-content">
+<div id="jb-print-toc">
+<div>
+<h2> Contents </h2>
+</div>
+<nav aria-label="Page">
+<ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Imports">Imports</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Data-Preparation">Data Preparation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Request-Execution">Request Execution</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Results-Display">Results Display</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Caplets-Normal-Volatility-Matrix-(bp)">Caplets Normal Volatility Matrix (bp)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Caplets-Volatility-Smiles-by-Tenor">Caplets Volatility Smiles by Tenor</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#3D-Caplets-Volatility-Surface-Plot">3D Caplets Volatility Surface Plot</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Save-and-Export">Save and Export</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Appendix:-Complete-Function-Reference">Appendix: Complete Function Reference</a></li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div id="searchbox"></div>
+<article class="bd-article">
+<section id="IR-Caplets-Volatility-Fundamentals">
+<h1>IR Caplets Volatility Fundamentals<a class="headerlink" href="#IR-Caplets-Volatility-Fundamentals" title="Link to this heading">#</a></h1>
+<p>This notebook demonstrates how to access and use the functionalities of <strong>IR Caplets Volatility Surfaces</strong> within the <strong>LSEG Financial Analytics SDK</strong>.</p>
+<p>IR Caplets volatility surface provide implied volatility data across different strikes and maturities for interest rate <strong>caps, floors, and collars.</strong> This enables quantitative analysis, risk management, and derivatives pricing for interest rate markets.</p>
+<p><strong>You will be able to:</strong></p>
+<ul class="simple">
+<li><p>Configure and request caplets volatility surface data</p></li>
+<li><p>Visualize caplets volatility surfaces with interactive plots (2D, 3D)</p></li>
+<li><p>Save and export API response in Excel and json</p></li>
+</ul>
+<section id="Imports">
+<h2>Imports<a class="headerlink" href="#Imports" title="Link to this heading">#</a></h2>
+<p>Import the following necessary modules:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ircaplet_volatility</span></code> - for IR Caplet Volatility surface construction</p></li>
+</ul>
+<p>This notebook uses external libraries <strong>pandas, numpy, Ipython, matplotlib</strong>; please ensure they are installed in your Python environment (e.g. ‘pip install pandas’) before running the code.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.html#module-lseg_analytics.pricing.market_data" title="lseg_analytics.pricing.market_data"><span class="nn">lseg_analytics.pricing.market_data</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.ircaplet_volatility.html#module-lseg_analytics.pricing.market_data.ircaplet_volatility" title="lseg_analytics.pricing.market_data.ircaplet_volatility"><span class="n">ircaplet_volatility</span></a> <span class="k">as</span> <span class="n">cv</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">IPython.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">display</span>
+<br/></pre></div>
+</div>
+</div>
+</section>
+<section id="Data-Preparation">
+<h2>Data Preparation<a class="headerlink" href="#Data-Preparation" title="Link to this heading">#</a></h2>
+<p>Volatility surface preparation follows a structured 3-step process:</p>
+<p><strong>Process Overview:</strong></p>
+<ol class="arabic simple">
+<li><p><strong>Surface Definition</strong> - Specify the underlying instrument (currency, index, tenor)</p></li>
+<li><p><strong>Surface Parameters</strong> - Configure volatility model and calculation settings</p></li>
+<li><p><strong>Request Creation</strong> - Combine definition and parameters into a request object</p></li>
+</ol>
+<p>Each step builds upon the previous, creating a complete request specification for the volatility surface engine.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"Step 1: Creating Surface Definition..."</span><span class="p">)</span>
+<span class="c1"># Select currency and reference rate for caplets</span>
+<span class="n">currency</span> <span class="o">=</span> <span class="s2">"USD"</span>
+<span class="n">index_name</span> <span class="o">=</span> <span class="s2">"SOFR"</span>
+
+<span class="c1"># Create surface definition object</span>
+<a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.ircaplet_volatility.html#lseg_analytics.pricing.market_data.ircaplet_volatility.CapletsStrippingDefinition" title="lseg_analytics.pricing._basic_client.models._models.CapletsStrippingDefinition"><span class="n">surface_definition</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.ircaplet_volatility.html#lseg_analytics.pricing.market_data.ircaplet_volatility.CapletsStrippingDefinition" title="lseg_analytics.pricing._basic_client.models._models.CapletsStrippingDefinition"><span class="n">cv</span><span class="o">.</span><span class="n">CapletsStrippingDefinition</span></a><span class="p">(</span>
+        <span class="n">instrument_code</span> <span class="o">=</span> <span class="n">currency</span><span class="p">,</span>
+        <span class="n">index_name</span> <span class="o">=</span> <span class="n">index_name</span><span class="p">,</span>
+        <span class="n">reference_caplet_tenor</span> <span class="o">=</span> <span class="s2">"ON"</span>
+        <span class="c1"># discounting_type = cv.DiscountingTypeEnum.OisDiscounting  # Options: LiborDiscounting, OisDiscounting</span>
+        <span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   Instrument: </span><span class="si">{</span><span class="n">surface_definition</span><span class="o">.</span><span class="n">instrument_code</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Step 2: Configuring Surface Parameters..."</span><span class="p">)</span>
+<a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.ircaplet_volatility.html#lseg_analytics.pricing.market_data.ircaplet_volatility.CapletsStrippingSurfaceParameters" title="lseg_analytics.pricing._basic_client.models._models.CapletsStrippingSurfaceParameters"><span class="n">surface_parameters</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.ircaplet_volatility.html#lseg_analytics.pricing.market_data.ircaplet_volatility.CapletsStrippingSurfaceParameters" title="lseg_analytics.pricing._basic_client.models._models.CapletsStrippingSurfaceParameters"><span class="n">cv</span><span class="o">.</span><span class="n">CapletsStrippingSurfaceParameters</span></a><span class="p">(</span>
+        <span class="n">calculation_date</span> <span class="o">=</span> <span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="o">.</span><span class="n">strptime</span><span class="p">(</span><span class="s2">"2025-01-18"</span><span class="p">,</span> <span class="s2">"%Y-%m-</span><span class="si">%d</span><span class="s2">"</span><span class="p">),</span>
+        <span class="n">x_axis</span> <span class="o">=</span> <span class="n">cv</span><span class="o">.</span><span class="n">XAxisEnum</span><span class="o">.</span><span class="n">STRIKE</span><span class="p">,</span>                                    <span class="c1"># Options: DATE, DELTA, EXPIRY, MONEYNESS, STRIKE, TENOR</span>
+        <span class="n">y_axis</span> <span class="o">=</span> <span class="n">cv</span><span class="o">.</span><span class="n">YAxisEnum</span><span class="o">.</span><span class="n">TENOR</span>                                      <span class="c1"># Options: same as X-axis</span>
+    <span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   Surface Parameters: </span><span class="si">{</span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.ircaplet_volatility.html#lseg_analytics.pricing.market_data.ircaplet_volatility.CapletsStrippingSurfaceParameters" title="lseg_analytics.pricing._basic_client.models._models.CapletsStrippingSurfaceParameters"><span class="n">surface_parameters</span></a><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Step 3: Create request item..."</span><span class="p">)</span>
+<span class="c1"># Create the main request object with basic configuration</span>
+<a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.ircaplet_volatility.html#lseg_analytics.pricing.market_data.ircaplet_volatility.CapletsStrippingSurfaceRequestItem" title="lseg_analytics.pricing._basic_client.models._models.CapletsStrippingSurfaceRequestItem"><span class="n">request_item</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.ircaplet_volatility.html#lseg_analytics.pricing.market_data.ircaplet_volatility.CapletsStrippingSurfaceRequestItem" title="lseg_analytics.pricing._basic_client.models._models.CapletsStrippingSurfaceRequestItem"><span class="n">cv</span><span class="o">.</span><span class="n">CapletsStrippingSurfaceRequestItem</span></a><span class="p">(</span>
+        <span class="n">surface_tag</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">currency</span><span class="si">}</span><span class="s2">_CAPLET_VOLSURFACE"</span><span class="p">,</span>
+        <span class="n">underlying_definition</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.ircaplet_volatility.html#lseg_analytics.pricing.market_data.ircaplet_volatility.CapletsStrippingDefinition" title="lseg_analytics.pricing._basic_client.models._models.CapletsStrippingDefinition"><span class="n">surface_definition</span></a><span class="p">,</span>
+        <span class="n">surface_parameters</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.ircaplet_volatility.html#lseg_analytics.pricing.market_data.ircaplet_volatility.CapletsStrippingSurfaceParameters" title="lseg_analytics.pricing._basic_client.models._models.CapletsStrippingSurfaceParameters"><span class="n">surface_parameters</span></a><span class="p">,</span>
+        <span class="n">underlying_type</span> <span class="o">=</span> <span class="n">cv</span><span class="o">.</span><span class="n">CurvesAndSurfacesUnderlyingTypeEnum</span><span class="o">.</span><span class="n">Cap</span><span class="p">,</span>
+        <span class="n">surface_layout</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.irswaption_volatility.html#lseg_analytics.pricing.market_data.irswaption_volatility.SurfaceOutput" title="lseg_analytics.pricing._basic_client.models._models.SurfaceOutput"><span class="n">cv</span><span class="o">.</span><span class="n">SurfaceOutput</span></a><span class="p">(</span>
+            <span class="nb">format</span> <span class="o">=</span> <span class="n">cv</span><span class="o">.</span><span class="n">FormatEnum</span><span class="o">.</span><span class="n">Matrix</span><span class="p">,</span>  <span class="c1"># Options: List, Matrix</span>
+        <span class="p">)</span>
+    <span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   Request Item: </span><span class="si">{</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">request_item</span><span class="o">.</span><span class="n">as_dict</span><span class="p">(),</span><span class="w"> </span><span class="n">indent</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Step 1: Creating Surface Definition...
+   Instrument: USD
+Step 2: Configuring Surface Parameters...
+   Surface Parameters: {'calculationDate': '2025-01-18T00:00:00Z', 'xAxis': 'Strike', 'yAxis': 'Tenor'}
+Step 3: Create request item...
+   Request Item: {
+    "surfaceTag": "USD_CAPLET_VOLSURFACE",
+    "underlyingDefinition": {
+        "instrumentCode": "USD",
+        "indexName": "SOFR",
+        "referenceCapletTenor": "ON"
+    },
+    "surfaceParameters": {
+        "calculationDate": "2025-01-18T00:00:00Z",
+        "xAxis": "Strike",
+        "yAxis": "Tenor"
+    },
+    "underlyingType": "Cap",
+    "surfaceLayout": {
+        "format": "Matrix"
+    }
+}
+</pre></div></div>
+</div>
+</section>
+<section id="Request-Execution">
+<h2>Request Execution<a class="headerlink" href="#Request-Execution" title="Link to this heading">#</a></h2>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Execute the calculation using the calculate function</span>
+<span class="c1"># The 'universe' parameter accepts a list of request items for batch processing</span>
+<span class="k">try</span><span class="p">:</span>
+    <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.irswaption_volatility.html#lseg_analytics.pricing.market_data.irswaption_volatility.VolatilitySurfaceResponse" title="lseg_analytics.pricing._basic_client.models._models.VolatilitySurfaceResponse"><span class="n">response</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.ircaplet_volatility.html#lseg_analytics.pricing.market_data.ircaplet_volatility.calculate" title="lseg_analytics.pricing.market_data.ircaplet_volatility.calculate"><span class="n">cv</span><span class="o">.</span><span class="n">calculate</span></a><span class="p">(</span><span class="n">universe</span><span class="o">=</span><span class="p">[</span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.ircaplet_volatility.html#lseg_analytics.pricing.market_data.ircaplet_volatility.CapletsStrippingSurfaceRequestItem" title="lseg_analytics.pricing._basic_client.models._models.CapletsStrippingSurfaceRequestItem"><span class="n">request_item</span></a><span class="p">])</span>
+
+    <span class="c1"># Display response structure information</span>
+    <span class="n">surface_data</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.irswaption_volatility.html#lseg_analytics.pricing.market_data.irswaption_volatility.VolatilitySurfaceResponse" title="lseg_analytics.pricing._basic_client.models._models.VolatilitySurfaceResponse"><span class="n">response</span></a><span class="p">[</span><span class="s1">'data'</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">if</span> <span class="s1">'surface'</span> <span class="ow">in</span> <span class="n">surface_data</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   Surface Calculation successful!"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   Surface data points available: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">surface_data</span><span class="p">[</span><span class="s1">'surface'</span><span class="p">])</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2"> x </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">surface_data</span><span class="p">[</span><span class="s1">'surface'</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"   No surface data found in response"</span><span class="p">)</span>
+
+<span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   Surface Calculation failed: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">raise</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+   Surface Calculation successful!
+   Surface data points available: 14 x 25
+</pre></div></div>
+</div>
+</section>
+<section id="Results-Display">
+<h2>Results Display<a class="headerlink" href="#Results-Display" title="Link to this heading">#</a></h2>
+<p>Once the volatility surface calculation is computed, we can visualize the results using multiple chart types to gain different insights:</p>
+<p><strong>Visualization Options:</strong></p>
+<ul class="simple">
+<li><p><strong>Matrix</strong> - showing volatility values across strikes and tenors <code class="docutils literal notranslate"><span class="pre">NormalVolatility</span></code> (bp),</p></li>
+<li><p><strong>Volatility Smiles By Tenor</strong> - Traditional 2D plots showing volatility curves by tenor</p></li>
+<li><p><strong>3D Surface Plot</strong> - Interactive 3D visualization of the complete volatility surface</p></li>
+</ul>
+<p>The plotting functions automatically convert the API response into pandas DataFrames and generate interactive Plotly visualizations.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Extract surface data directly from API response using built-in SDK structure</span>
+<span class="c1"># Access surface matrix data from the response</span>
+<span class="n">surface_data</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.irswaption_volatility.html#lseg_analytics.pricing.market_data.irswaption_volatility.VolatilitySurfaceResponse" title="lseg_analytics.pricing._basic_client.models._models.VolatilitySurfaceResponse"><span class="n">response</span></a><span class="p">[</span><span class="s1">'data'</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s1">'surface'</span><span class="p">]</span>
+
+<span class="c1"># Extract strikes (column headers) and tenors (row headers)</span>
+<span class="n">strikes</span> <span class="o">=</span> <span class="n">surface_data</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">:]</span>  <span class="c1"># First row, excluding first element</span>
+<span class="n">tenors</span> <span class="o">=</span> <span class="p">[</span><span class="n">row</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">surface_data</span><span class="p">[</span><span class="mi">1</span><span class="p">:]]</span>  <span class="c1"># First column, excluding header row</span>
+<span class="n">volatility_matrix</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="nb">float</span><span class="p">(</span><span class="n">val</span><span class="p">)</span> <span class="k">for</span> <span class="n">val</span> <span class="ow">in</span> <span class="n">row</span><span class="p">[</span><span class="mi">1</span><span class="p">:]]</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">surface_data</span><span class="p">[</span><span class="mi">1</span><span class="p">:]])</span>
+
+<span class="c1"># Create DataFrame for easier manipulation and display</span>
+<span class="n">surface_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">volatility_matrix</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">tenors</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">strikes</span><span class="p">)</span>
+
+<span class="c1"># Extract axis names for labeling plots</span>
+<span class="n">x_axis</span> <span class="o">=</span> <span class="n">surface_parameters</span><span class="o">.</span><span class="n">x_axis</span><span class="o">.</span><span class="n">name</span>
+<span class="n">y_axis</span> <span class="o">=</span> <span class="n">surface_parameters</span><span class="o">.</span><span class="n">y_axis</span><span class="o">.</span><span class="n">name</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Surface DataFrame Info:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   Shape: </span><span class="si">{</span><span class="n">surface_df</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2"> (rows × columns)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   x_axis: </span><span class="si">{</span><span class="n">x_axis</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   y_axis: </span><span class="si">{</span><span class="n">y_axis</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Surface DataFrame Info:
+   Shape: (14, 25) (rows × columns)
+   x_axis: STRIKE
+   y_axis: TENOR
+</pre></div></div>
+</div>
+<section id="Caplets-Normal-Volatility-Matrix-(bp)">
+<h3>Caplets Normal Volatility Matrix (bp)<a class="headerlink" href="#Caplets-Normal-Volatility-Matrix-(bp)" title="Link to this heading">#</a></h3>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Display all columns using context manager (temporary setting)</span>
+<span class="k">with</span> <span class="n">pd</span><span class="o">.</span><span class="n">option_context</span><span class="p">(</span><span class="s1">'display.max_columns'</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="s1">'display.width'</span><span class="p">,</span> <span class="kc">None</span><span class="p">):</span>
+    <span class="n">display</span><span class="p">(</span><span class="n">surface_df</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area rendered_html docutils container">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>0.250000</th>
+<th>0.500000</th>
+<th>0.750000</th>
+<th>1.000000</th>
+<th>1.500000</th>
+<th>2.000000</th>
+<th>2.500000</th>
+<th>3.000000</th>
+<th>4.000000</th>
+<th>4.009199</th>
+<th>4.009324</th>
+<th>4.010736</th>
+<th>4.012121</th>
+<th>4.012322</th>
+<th>4.015504</th>
+<th>4.019531</th>
+<th>4.027613</th>
+<th>4.028712</th>
+<th>4.032534</th>
+<th>4.045894</th>
+<th>4.066390</th>
+<th>4.112150</th>
+<th>5.000000</th>
+<th>6.000000</th>
+<th>7.000000</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>3D</th>
+<td>167.90</td>
+<td>163.20</td>
+<td>158.10</td>
+<td>152.70</td>
+<td>141.30</td>
+<td>128.80</td>
+<td>115.40</td>
+<td>100.70</td>
+<td>66.70</td>
+<td>66.28</td>
+<td>66.28</td>
+<td>66.21</td>
+<td>66.15</td>
+<td>66.14</td>
+<td>65.99</td>
+<td>65.81</td>
+<td>65.44</td>
+<td>65.39</td>
+<td>65.22</td>
+<td>64.61</td>
+<td>63.68</td>
+<td>61.60</td>
+<td>73.50</td>
+<td>99.70</td>
+<td>124.60</td>
+</tr>
+<tr>
+<th>9M</th>
+<td>167.90</td>
+<td>163.20</td>
+<td>158.10</td>
+<td>152.70</td>
+<td>141.30</td>
+<td>128.80</td>
+<td>115.40</td>
+<td>100.70</td>
+<td>66.70</td>
+<td>66.28</td>
+<td>66.28</td>
+<td>66.21</td>
+<td>66.15</td>
+<td>66.14</td>
+<td>65.99</td>
+<td>65.81</td>
+<td>65.44</td>
+<td>65.39</td>
+<td>65.22</td>
+<td>64.61</td>
+<td>63.68</td>
+<td>61.60</td>
+<td>73.50</td>
+<td>99.70</td>
+<td>124.60</td>
+</tr>
+<tr>
+<th>1Y9M</th>
+<td>129.69</td>
+<td>128.45</td>
+<td>127.02</td>
+<td>125.68</td>
+<td>122.82</td>
+<td>120.42</td>
+<td>118.79</td>
+<td>118.52</td>
+<td>126.27</td>
+<td>126.08</td>
+<td>126.08</td>
+<td>126.05</td>
+<td>126.02</td>
+<td>126.02</td>
+<td>125.95</td>
+<td>125.87</td>
+<td>125.71</td>
+<td>125.69</td>
+<td>125.68</td>
+<td>125.64</td>
+<td>125.59</td>
+<td>125.46</td>
+<td>122.98</td>
+<td>125.57</td>
+<td>137.41</td>
+</tr>
+<tr>
+<th>2Y9M</th>
+<td>128.16</td>
+<td>126.64</td>
+<td>125.04</td>
+<td>123.05</td>
+<td>119.08</td>
+<td>115.24</td>
+<td>111.36</td>
+<td>108.25</td>
+<td>103.10</td>
+<td>102.56</td>
+<td>102.56</td>
+<td>102.48</td>
+<td>102.40</td>
+<td>102.40</td>
+<td>102.44</td>
+<td>102.49</td>
+<td>102.59</td>
+<td>102.61</td>
+<td>102.65</td>
+<td>102.82</td>
+<td>103.08</td>
+<td>103.66</td>
+<td>114.92</td>
+<td>131.43</td>
+<td>146.50</td>
+</tr>
+<tr>
+<th>3Y9M</th>
+<td>115.36</td>
+<td>114.45</td>
+<td>113.65</td>
+<td>112.81</td>
+<td>111.18</td>
+<td>109.90</td>
+<td>109.09</td>
+<td>109.53</td>
+<td>115.16</td>
+<td>115.75</td>
+<td>115.76</td>
+<td>115.76</td>
+<td>115.76</td>
+<td>115.77</td>
+<td>115.78</td>
+<td>115.79</td>
+<td>115.82</td>
+<td>115.82</td>
+<td>115.84</td>
+<td>115.88</td>
+<td>115.96</td>
+<td>116.12</td>
+<td>119.25</td>
+<td>126.83</td>
+<td>137.98</td>
+</tr>
+<tr>
+<th>4Y9M</th>
+<td>110.43</td>
+<td>109.69</td>
+<td>108.35</td>
+<td>107.61</td>
+<td>105.96</td>
+<td>104.26</td>
+<td>103.43</td>
+<td>103.27</td>
+<td>104.39</td>
+<td>104.32</td>
+<td>104.32</td>
+<td>104.34</td>
+<td>104.35</td>
+<td>104.35</td>
+<td>104.38</td>
+<td>104.41</td>
+<td>104.48</td>
+<td>104.49</td>
+<td>104.53</td>
+<td>104.64</td>
+<td>104.82</td>
+<td>105.23</td>
+<td>113.02</td>
+<td>123.96</td>
+<td>135.43</td>
+</tr>
+<tr>
+<th>5Y9M</th>
+<td>103.62</td>
+<td>103.00</td>
+<td>102.45</td>
+<td>101.56</td>
+<td>100.24</td>
+<td>99.61</td>
+<td>99.49</td>
+<td>99.89</td>
+<td>104.91</td>
+<td>104.97</td>
+<td>104.97</td>
+<td>104.98</td>
+<td>104.98</td>
+<td>104.98</td>
+<td>105.00</td>
+<td>105.02</td>
+<td>105.06</td>
+<td>105.06</td>
+<td>105.08</td>
+<td>105.14</td>
+<td>105.24</td>
+<td>105.46</td>
+<td>109.67</td>
+<td>118.38</td>
+<td>128.56</td>
+</tr>
+<tr>
+<th>6Y9M</th>
+<td>102.36</td>
+<td>101.64</td>
+<td>101.19</td>
+<td>100.33</td>
+<td>99.58</td>
+<td>97.94</td>
+<td>97.90</td>
+<td>98.39</td>
+<td>100.27</td>
+<td>100.89</td>
+<td>100.90</td>
+<td>100.99</td>
+<td>101.09</td>
+<td>101.10</td>
+<td>101.13</td>
+<td>101.16</td>
+<td>101.22</td>
+<td>101.23</td>
+<td>101.26</td>
+<td>101.37</td>
+<td>101.53</td>
+<td>101.89</td>
+<td>108.91</td>
+<td>117.83</td>
+<td>128.16</td>
+</tr>
+<tr>
+<th>7Y9M</th>
+<td>97.86</td>
+<td>97.46</td>
+<td>96.75</td>
+<td>96.15</td>
+<td>94.57</td>
+<td>95.13</td>
+<td>94.71</td>
+<td>95.63</td>
+<td>100.55</td>
+<td>100.29</td>
+<td>100.28</td>
+<td>100.24</td>
+<td>100.20</td>
+<td>100.20</td>
+<td>100.11</td>
+<td>100.13</td>
+<td>100.18</td>
+<td>100.18</td>
+<td>100.21</td>
+<td>100.28</td>
+<td>100.40</td>
+<td>100.66</td>
+<td>105.78</td>
+<td>114.26</td>
+<td>124.25</td>
+</tr>
+<tr>
+<th>8Y9M</th>
+<td>96.29</td>
+<td>95.18</td>
+<td>94.91</td>
+<td>94.44</td>
+<td>93.93</td>
+<td>92.47</td>
+<td>93.12</td>
+<td>92.83</td>
+<td>96.23</td>
+<td>96.89</td>
+<td>96.90</td>
+<td>97.00</td>
+<td>97.10</td>
+<td>97.11</td>
+<td>97.34</td>
+<td>97.63</td>
+<td>97.69</td>
+<td>97.70</td>
+<td>97.72</td>
+<td>97.81</td>
+<td>97.95</td>
+<td>98.26</td>
+<td>104.22</td>
+<td>112.46</td>
+<td>122.28</td>
+</tr>
+<tr>
+<th>9Y9M</th>
+<td>92.71</td>
+<td>92.02</td>
+<td>91.77</td>
+<td>91.52</td>
+<td>89.95</td>
+<td>90.26</td>
+<td>90.06</td>
+<td>91.10</td>
+<td>95.17</td>
+<td>95.36</td>
+<td>95.37</td>
+<td>95.40</td>
+<td>95.43</td>
+<td>95.43</td>
+<td>95.50</td>
+<td>95.58</td>
+<td>95.75</td>
+<td>95.76</td>
+<td>95.78</td>
+<td>95.86</td>
+<td>95.97</td>
+<td>96.23</td>
+<td>101.22</td>
+<td>109.35</td>
+<td>118.26</td>
+</tr>
+<tr>
+<th>11Y9M</th>
+<td>91.43</td>
+<td>91.21</td>
+<td>90.16</td>
+<td>89.61</td>
+<td>89.36</td>
+<td>88.12</td>
+<td>87.99</td>
+<td>89.24</td>
+<td>92.01</td>
+<td>92.10</td>
+<td>92.10</td>
+<td>92.11</td>
+<td>92.13</td>
+<td>92.13</td>
+<td>92.16</td>
+<td>92.20</td>
+<td>92.28</td>
+<td>92.29</td>
+<td>92.32</td>
+<td>92.45</td>
+<td>92.58</td>
+<td>92.85</td>
+<td>98.13</td>
+<td>106.88</td>
+<td>115.26</td>
+</tr>
+<tr>
+<th>14Y9M</th>
+<td>85.88</td>
+<td>85.40</td>
+<td>84.99</td>
+<td>84.14</td>
+<td>82.34</td>
+<td>82.46</td>
+<td>82.37</td>
+<td>82.13</td>
+<td>86.16</td>
+<td>86.23</td>
+<td>86.23</td>
+<td>86.24</td>
+<td>86.25</td>
+<td>86.25</td>
+<td>86.28</td>
+<td>86.31</td>
+<td>86.37</td>
+<td>86.38</td>
+<td>86.41</td>
+<td>86.51</td>
+<td>86.66</td>
+<td>86.90</td>
+<td>91.39</td>
+<td>98.75</td>
+<td>108.38</td>
+</tr>
+<tr>
+<th>19Y9M</th>
+<td>79.10</td>
+<td>77.78</td>
+<td>77.19</td>
+<td>77.00</td>
+<td>76.90</td>
+<td>75.67</td>
+<td>75.96</td>
+<td>77.50</td>
+<td>80.29</td>
+<td>80.84</td>
+<td>80.85</td>
+<td>80.94</td>
+<td>81.02</td>
+<td>81.03</td>
+<td>81.23</td>
+<td>81.47</td>
+<td>81.96</td>
+<td>82.03</td>
+<td>82.26</td>
+<td>82.34</td>
+<td>82.48</td>
+<td>82.77</td>
+<td>88.48</td>
+<td>96.83</td>
+<td>104.55</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+</div>
+</section>
+<section id="Caplets-Volatility-Smiles-by-Tenor">
+<h3>Caplets Volatility Smiles by Tenor<a class="headerlink" href="#Caplets-Volatility-Smiles-by-Tenor" title="Link to this heading">#</a></h3>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Plot caplet volatility smiles per tenor: Extract strike, tenors and volatility values</span>
+<span class="n">surface</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">surface</span>
+<span class="n">strikes</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">float</span><span class="p">,</span> <span class="n">surface</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">:]))</span>
+<span class="n">tenors</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">surface</span><span class="p">[</span><span class="mi">1</span><span class="p">:]]</span>
+<span class="n">vols</span> <span class="o">=</span> <span class="p">[[</span><span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">r</span><span class="p">[</span><span class="mi">1</span><span class="p">:]]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">surface</span><span class="p">[</span><span class="mi">1</span><span class="p">:]]</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="o">-</span><span class="p">(</span><span class="o">-</span><span class="nb">len</span><span class="p">(</span><span class="n">tenors</span><span class="p">)</span><span class="o">//</span><span class="mi">2</span><span class="p">),</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mf">3.5</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">tenors</span><span class="p">)</span><span class="o">//</span><span class="mi">2</span><span class="p">),</span> <span class="n">constrained_layout</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="c1"># Plot each tenor's volatility smile</span>
+<span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="n">tenor</span><span class="p">,</span> <span class="n">vol</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="o">.</span><span class="n">flat</span><span class="p">,</span> <span class="n">tenors</span><span class="p">,</span> <span class="n">vols</span><span class="p">):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">strikes</span><span class="p">,</span> <span class="n">vol</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">'o'</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="sa">f</span><span class="s1">'Tenor: </span><span class="si">{</span><span class="n">tenor</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="s1">'Strike'</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s1">'Volatility (bps)'</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">'--'</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">tick_params</span><span class="p">(</span><span class="n">labelsize</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+
+<span class="c1"># Remove unused subplot axes if the number of tenors is odd</span>
+<span class="k">for</span> <span class="n">ax</span> <span class="ow">in</span> <span class="n">axes</span><span class="o">.</span><span class="n">flat</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">tenors</span><span class="p">):]:</span> <span class="n">fig</span><span class="o">.</span><span class="n">delaxes</span><span class="p">(</span><span class="n">ax</span><span class="p">)</span>
+
+<span class="c1"># Add a main title to the figure</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="s1">'Caplet Volatility Smile for Each Tenor'</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">'bold'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/notebooks_lfa_ircaplet-volatilities_Caplets_Volatility_Fundamentals_16_0.png" src="../../../_images/notebooks_lfa_ircaplet-volatilities_Caplets_Volatility_Fundamentals_16_0.png"/>
+</div>
+</div>
+<section id="3D-Caplets-Volatility-Surface-Plot">
+<h4>3D Caplets Volatility Surface Plot<a class="headerlink" href="#3D-Caplets-Volatility-Surface-Plot" title="Link to this heading">#</a></h4>
+<p>An interactive 3D visualization allows you to explore the volatility surface from different angles and understand the relationship between strikes, tenors, and volatility levels.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Create 3D surface plot using matplotlib</span>
+<span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">add_subplot</span><span class="p">(</span><span class="mi">111</span><span class="p">,</span> <span class="n">projection</span><span class="o">=</span><span class="s1">'3d'</span><span class="p">)</span>
+
+<span class="c1"># Create coordinate matrices for 3D plotting</span>
+<span class="n">X</span><span class="p">,</span> <span class="n">Y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">strikes</span><span class="p">)),</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">tenors</span><span class="p">)))</span>
+
+<span class="c1"># Create the 3D surface plot with rainbow colors</span>
+<span class="n">surf</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">plot_surface</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">volatility_matrix</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'rainbow'</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.9</span><span class="p">,</span>
+                      <span class="n">edgecolor</span><span class="o">=</span><span class="s1">'none'</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">antialiased</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="c1"># Customize the plot with proper spacing</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'Strike'</span><span class="p">,</span> <span class="n">labelpad</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'Tenor'</span><span class="p">,</span> <span class="n">labelpad</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_zlabel</span><span class="p">(</span><span class="s1">'Volatility (bps)'</span><span class="p">,</span> <span class="n">labelpad</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'3D Caplet Volatility Surface'</span><span class="p">)</span>
+
+<span class="c1"># Set tick labels with rounded strikes to 2 decimal places</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">strikes</span><span class="p">)))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xticklabels</span><span class="p">([</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="n">strike</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">strike</span> <span class="ow">in</span> <span class="n">strikes</span><span class="p">],</span> <span class="n">rotation</span><span class="o">=</span><span class="mi">45</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">tenors</span><span class="p">)))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_yticklabels</span><span class="p">(</span><span class="n">tenors</span><span class="p">)</span>
+
+<span class="c1"># Add colorbar with nice styling</span>
+<span class="n">cbar</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">surf</span><span class="p">,</span> <span class="n">shrink</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">aspect</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">pad</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">subplots_adjust</span><span class="p">(</span><span class="n">right</span><span class="o">=</span><span class="mf">0.85</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/notebooks_lfa_ircaplet-volatilities_Caplets_Volatility_Fundamentals_18_0.png" src="../../../_images/notebooks_lfa_ircaplet-volatilities_Caplets_Volatility_Fundamentals_18_0.png"/>
+</div>
+</div>
+</section>
+</section>
+</section>
+<section id="Save-and-Export">
+<h2>Save and Export<a class="headerlink" href="#Save-and-Export" title="Link to this heading">#</a></h2>
+<p><strong>Export Options:</strong></p>
+<ul class="simple">
+<li><p><strong>Excel Format</strong> - Save the structured DataFrame for spreadsheet analysis and sharing</p></li>
+<li><p><strong>JSON Format</strong> - Export the complete API response for integration with other applications</p></li>
+</ul>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Create filenames with timestamp</span>
+<span class="n">timestamp</span> <span class="o">=</span> <span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%Y%m</span><span class="si">%d</span><span class="s2">_%H%M%S"</span><span class="p">)</span>
+<span class="n">excel_filename</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"caplets_volatility_surface_</span><span class="si">{</span><span class="n">timestamp</span><span class="si">}</span><span class="s2">.xlsx"</span>
+<span class="n">json_filename</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"response_</span><span class="si">{</span><span class="n">timestamp</span><span class="si">}</span><span class="s2">.json"</span>
+
+<span class="c1"># Save DataFrame to Excel</span>
+<span class="n">surface_df</span><span class="o">.</span><span class="n">to_excel</span><span class="p">(</span><span class="n">excel_filename</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="c1"># Save response to JSON with proper formatting (double quotes, beautiful display)</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">json_filename</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s1">'utf-8'</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">([</span><span class="nb">dict</span><span class="p">(</span><span class="n">item</span><span class="p">)</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">response</span><span class="o">.</span><span class="n">data</span><span class="p">],</span> <span class="n">f</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">sort_keys</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">separators</span><span class="o">=</span><span class="p">(</span><span class="s1">','</span><span class="p">,</span> <span class="s1">': '</span><span class="p">))</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Files saved: </span><span class="si">{</span><span class="n">excel_filename</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">json_filename</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Files saved: caplets_volatility_surface_20260506_074814.xlsx, response_20260506_074814.json
+</pre></div></div>
+</div>
+</section>
+<section id="Appendix:-Complete-Function-Reference">
+<h2>Appendix: Complete Function Reference<a class="headerlink" href="#Appendix:-Complete-Function-Reference" title="Link to this heading">#</a></h2>
+<p>The following is a complete list of all classes, enums, and functions available after importing from <code class="docutils literal notranslate"><span class="pre">lseg_analytics.pricing.market_data.ir_caplet_volatility</span></code>:</p>
+<p><strong>Core Classes:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">CapletsStrippingDefinition</span></code> - Define underlying instrument specifications</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CapletsStrippingSurfaceParameters</span></code> - Configure volatility model parameters and settings</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CapletsStrippingSurfaceRequestItem</span></code> - Main request object for surface calculation</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">SurfaceFilters</span></code> - Apply filters to surface data (staleness, etc.)</p></li>
+</ul>
+<p><strong>Response Classes:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">VolatilitySurfaceResponse</span></code> - Main response container</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">VolatilitySurfaceResponseItem</span></code> - Individual surface response</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">VolatilitySurfacePoint</span></code> - Individual volatility data point</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">SurfaceOutput</span></code> - Output configuration and formatting</p></li>
+</ul>
+<p><strong>Configuration Enums:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">DiscountingTypeEnum</span></code> - Discounting methods (LIBOR_DISCOUNTING, OIS_DISCOUNTING)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">InputVolatilityTypeEnum</span></code> - Type of volatility used for calibration (IMPLIED, LOG_NORMAL_VOLATILITY, NORMAL_VOLATILITY, QUOTED, SETTLE)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CurvesAndSurfacesUnderlyingTypeEnum</span></code> - Underlying types (CAP, ETI, FX, SWAPTION)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CurvesAndSurfacesPriceSideEnum</span></code> - Price side of market data (BID, ASK, MID, LAST)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CurvesAndSurfacesTimeStampEnum</span></code> - Time stamp of market data (OPEN, CLOSE, SETTLE, DEFAULT)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">VolatilityAdjustmentTypeEnum</span></code> - Volatility adjustment method applied to caplets surface before stripping (CONSTANT_CAP, CONSTANT_CAPLET, NORMALIZED_CAP, NORMALIZED_CAPLET, SHIFTED_CAP)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">XAxisEnum</span></code>, <code class="docutils literal notranslate"><span class="pre">YAxisEnum</span></code> (<code class="docutils literal notranslate"><span class="pre">ZAxisEnum</span></code> available but not applicable here) - Surface layout axis configuration (DATE, TENOR, STRIKE, DELTA, MONEYNESS, EXPIRY)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">FormatEnum</span></code> - Output format options (MATRIX, LIST, NDIMENSIONAL_ARRAY)</p></li>
+</ul>
+<p><strong>Filter Classes:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">MaturityFilter</span></code> - Filter by caplet maturity</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">StrikeFilter</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">StrikeFilterRange</span></code> - Filter by strike prices</p></li>
+</ul>
+<p><strong>Main Functions:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">calculate()</span></code> - Execute volatility surface calculations</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">functions_all</span></code> - List all available functions</p></li>
+</ul>
+</section>
+</section>
+</article>
+<footer class="prev-next-footer d-print-none">
+<div class="prev-next-area">
+<a class="left-prev" href="../ir-swaps/IR_Swaps_Fundamentals.html" title="previous page">
+<i class="fa-solid fa-angle-left"></i>
+<div class="prev-next-info">
+<p class="prev-next-subtitle">previous</p>
+<p class="prev-next-title">Interest Rate Swaps Fundamentals</p>
+</div>
+</a>
+<a class="right-next" href="../irswaption-volatilities/Swaption_Volatility_Fundamentals.html" title="next page">
+<div class="prev-next-info">
+<p class="prev-next-subtitle">next</p>
+<p class="prev-next-title">Swaption Volatility Fundamentals</p>
+</div>
+<i class="fa-solid fa-angle-right"></i>
+</a>
+</div>
+</footer>
+</div>
+<dialog id="pst-secondary-sidebar-modal"></dialog>
+<div class="bd-sidebar-secondary bd-toc" id="pst-secondary-sidebar"><div class="sidebar-secondary-items sidebar-secondary__inner">
+<div class="sidebar-secondary-item"><div class="page-toc tocsection onthispage" id="pst-page-navigation-heading-2">
+<i class="fa-solid fa-list"></i> Contents
+  </div>
+<nav aria-labelledby="pst-page-navigation-heading-2" class="page-toc" id="pst-page-toc-nav">
+<ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Imports">Imports</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Data-Preparation">Data Preparation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Request-Execution">Request Execution</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Results-Display">Results Display</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Caplets-Normal-Volatility-Matrix-(bp)">Caplets Normal Volatility Matrix (bp)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Caplets-Volatility-Smiles-by-Tenor">Caplets Volatility Smiles by Tenor</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#3D-Caplets-Volatility-Surface-Plot">3D Caplets Volatility Surface Plot</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Save-and-Export">Save and Export</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Appendix:-Complete-Function-Reference">Appendix: Complete Function Reference</a></li>
+</ul>
+</nav></div>
+</div></div>
+</div>
+<footer class="bd-footer-content">
+<div class="bd-footer-content__inner container">
+<div class="footer-item">
+<p class="component-author">
+By LSEG
+</p>
+</div>
+<div class="footer-item">
+<p class="copyright">
+    
+      © Copyright 2026, London Stock Exchange Group.
+      <br/>
+</p>
+</div>
+<div class="footer-item">
+</div>
+<div class="footer-item">
+</div>
+</div>
+</footer>
+</main>
+</div>
+</div>
+<!-- Scripts loaded after <body> so the DOM is not blocked -->
+<script defer="" src="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer="" src="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+<footer class="bd-footer">
+</footer>
+</body>
+</html>

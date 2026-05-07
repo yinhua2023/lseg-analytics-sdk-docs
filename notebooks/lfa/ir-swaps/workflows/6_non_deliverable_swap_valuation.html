@@ -1,0 +1,3071 @@
+
+<!DOCTYPE html>
+
+<html data-content_root="../../../../" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Valuing NDCCS (Non deliverable cross currency swaps) — lseg-analytics-pricing 3.0.0b1 documentation</title>
+<script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+<!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+<noscript>
+<style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+</noscript>
+<!-- Loaded before other Sphinx assets -->
+<link href="../../../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet"/>
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet"/>
+<link href="../../../../_static/pygments.css?v=8f2a1f02" rel="stylesheet" type="text/css"/>
+<link href="../../../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" rel="stylesheet" type="text/css"/>
+<link href="../../../../_static/sphinx-codeautolink.css?v=b2176991" rel="stylesheet" type="text/css"/>
+<link href="../../../../_static/copybutton.css?v=76b2166b" rel="stylesheet" type="text/css"/>
+<link href="../../../../_static/nbsphinx-code-cells.css?v=2aa19091" rel="stylesheet" type="text/css"/>
+<link href="../../../../_static/custom.css?v=d43f83be" rel="stylesheet" type="text/css"/>
+<!-- So that users can add custom icons -->
+<script src="../../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+<!-- Pre-loaded scripts that we'll load fully later -->
+<link as="script" href="../../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" rel="preload"/>
+<link as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" rel="preload"/>
+<script src="../../../../_static/documentation_options.js?v=dc3f8073"></script>
+<script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+<script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+<script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../../../../_static/copybutton.js?v=f281be69"></script>
+<script src="../../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+<script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+<script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+<script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/lfa/ir-swaps/workflows/6_non_deliverable_swap_valuation';</script>
+<link href="../../../../genindex.html" rel="index" title="Index"/>
+<link href="../../../../search.html" rel="search" title="Search"/>
+<link href="7_IR_Vanilla_Swaps_OTC.html" rel="next" title="Interest Rate Vanilla Swaps"/>
+<link href="5_cross_currency_swap_valuation.html" rel="prev" title="Valuing Cross Currency Basis Swaps (fixed to float)"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="en" name="docsearch:language"/>
+<meta content="" name="docsearch:version"/>
+</head>
+<body data-bs-root-margin="0px 0px -60%" data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-default-mode="" data-offset="180">
+<div class="skip-link d-print-none" id="pst-skip-link"><a href="#main-content">Skip to main content</a></div>
+<div id="pst-scroll-pixel-helper"></div>
+<button class="btn rounded-pill" id="pst-back-to-top" type="button">
+<i class="fa-solid fa-arrow-up"></i>Back to top</button>
+<dialog id="pst-search-dialog">
+<form action="../../../../search.html" class="bd-search d-flex align-items-center" method="get">
+<i class="fa-solid fa-magnifying-glass"></i>
+<input aria-label="Search..." autocapitalize="off" autocomplete="off" autocorrect="off" class="form-control" name="q" placeholder="Search..." spellcheck="false" type="search"/>
+<span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+</dialog>
+<div class="pst-async-banner-revealer d-none">
+<aside aria-label="Version warning" class="d-none d-print-none" id="bd-header-version-warning"></aside>
+</div>
+<header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+</header>
+<div class="bd-container">
+<div class="bd-container__inner bd-page-width">
+<dialog id="pst-primary-sidebar-modal"></dialog>
+<div class="bd-sidebar-primary bd-sidebar" id="pst-primary-sidebar">
+<div class="sidebar-header-items sidebar-primary__section">
+</div>
+<div class="sidebar-primary-items__start sidebar-primary__section">
+<div class="sidebar-primary-item">
+<a class="navbar-brand logo" href="../../../../index.html">
+<img alt="lseg-analytics-pricing 3.0.0b1 documentation - Home" class="logo__image only-light" src="../../../../_static/lseg-logo.webp"/>
+<img alt="lseg-analytics-pricing 3.0.0b1 documentation - Home" class="logo__image only-dark pst-js-only" src="../../../../_static/lseg-logo.webp"/>
+</a></div>
+<div class="sidebar-primary-item">
+<button aria-label="Search" class="btn search-button-field search-button__button pst-js-only" data-bs-placement="bottom" data-bs-toggle="tooltip" title="Search">
+<i class="fa-solid fa-magnifying-glass"></i>
+<span class="search-button__default-text">Search</span>
+<span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+<div class="sidebar-primary-item"><nav aria-label="Main" class="bd-links bd-docs-nav">
+<div class="bd-toc-item navbar-nav active">
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../config.html">Configuration</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../api.html">API Reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.async_handler.html">lseg_analytics.pricing.async_handler package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.common.html">lseg_analytics.pricing.common package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.delivery.html">lseg_analytics.pricing.delivery package</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.priceit.html">lseg_analytics.pricing.priceit package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.priceit.pit_constants.html">lseg_analytics.pricing.priceit.pit_constants module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.priceit.pit_enums.html">lseg_analytics.pricing.priceit.pit_enums module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.priceit.pit_formula.html">lseg_analytics.pricing.priceit.pit_formula module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.priceit.pit_formula_base.html">lseg_analytics.pricing.priceit.pit_formula_base module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.priceit.pit_keywords.html">lseg_analytics.pricing.priceit.pit_keywords module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.priceit.pit_payoff.html">lseg_analytics.pricing.priceit.pit_payoff module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.reference_data.html">lseg_analytics.pricing.reference_data package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html">lseg_analytics.pricing.reference_data.calendars package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.reference_data.floating_rate_indices.html">lseg_analytics.pricing.reference_data.floating_rate_indices package</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.market_data.html">lseg_analytics.pricing.market_data package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.market_data.commodities_curves.html">lseg_analytics.pricing.market_data.commodities_curves package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html">lseg_analytics.pricing.market_data.credit_curves package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.market_data.eq_volatility.html">lseg_analytics.pricing.market_data.eq_volatility package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html">lseg_analytics.pricing.market_data.fx_forward_curves package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.market_data.fx_volatility.html">lseg_analytics.pricing.market_data.fx_volatility package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.market_data.inflation_curves.html">lseg_analytics.pricing.market_data.inflation_curves package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.market_data.interest_rate_curves.html">lseg_analytics.pricing.market_data.interest_rate_curves package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.market_data.ipa_interest_rate_curves.html">lseg_analytics.pricing.market_data.ipa_interest_rate_curves package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.market_data.ircaplet_volatility.html">lseg_analytics.pricing.market_data.ircaplet_volatility package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.market_data.irswaption_volatility.html">lseg_analytics.pricing.market_data.irswaption_volatility package</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.html">lseg_analytics.pricing.instruments package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.bond.html">lseg_analytics.pricing.instruments.bond package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.bond_future.html">lseg_analytics.pricing.instruments.bond_future package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.cap_floor.html">lseg_analytics.pricing.instruments.cap_floor package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.cds.html">lseg_analytics.pricing.instruments.cds package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.forward_rate_agreement.html">lseg_analytics.pricing.instruments.forward_rate_agreement package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.fx_forwards.html">lseg_analytics.pricing.instruments.fx_forwards package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.fx_spots.html">lseg_analytics.pricing.instruments.fx_spots package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.ir_swaps.html">lseg_analytics.pricing.instruments.ir_swaps package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.loans.html">lseg_analytics.pricing.instruments.loans package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.options.html">lseg_analytics.pricing.instruments.options package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.repo.html">lseg_analytics.pricing.instruments.repo package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.structured_notes.html">lseg_analytics.pricing.instruments.structured_notes package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.structured_products.html">lseg_analytics.pricing.instruments.structured_products package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.swaption.html">lseg_analytics.pricing.instruments.swaption package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.term_deposit.html">lseg_analytics.pricing.instruments.term_deposit package</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.job_manager.html">lseg_analytics.pricing.job_manager package</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.templates.html">lseg_analytics.pricing.templates package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.templates.instrument_templates.html">lseg_analytics.pricing.templates.instrument_templates package</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.yield_book_rest.html">lseg_analytics.pricing.yield_book_rest package</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../helpers.html">Helpers</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../../../../examples.html">Examples and Demos</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../bond-futures/Bond_Future_Fundamentals.html">Bond Future Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../bonds/Bonds_Fundamentals.html">Bond Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../calendars/cal0_calendars-fundamentals.html">Calendars Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cap-floors/CapFloor_Fundamentals.html">CapFloor Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cds/CDS_Fundamentals.html">Credit Default Swaps (CDS) Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../commodities-curves/Commodity_Curves_Fundamentals.html">Commodity Curves Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../credit-curves/Credit_Curves_Fundamentals.html">Credit Curves Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../eq-volatilities/Equity_Volatility_Fundamentals.html">Equity Volatility Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../floating-rate-indices/Floating_Rate_Indices_Fundamentals.html">Floating Rate Indices Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../forward-rate-agreements/FRA_Fundamentals.html">Forward Rate Agreements Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../fx-forward-curves/fx1_fx-forward-fundamentals.html">FX Forward Curves Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../fx-forwards/Fx_Forwards_Fundamentals.html">FX Forwards Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../fx-volatilities/FX_Volatility_Fundamentals.html">FX Volatility Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../inflation-curves/Inflation_Curves_Fundamentals.html">Inflation Curves Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../instrument-templates/Instrument_Templates_Fundamentals.html">Instrument Templates Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../interest-rate-curves/IR_Curves_Fundamentals.html">Interest Rate Curves Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../IR_Swaps_Fundamentals.html">Interest Rate Swaps Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../ircaplet-volatilities/Caplets_Volatility_Fundamentals.html">IR Caplets Volatility Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../irswaption-volatilities/Swaption_Volatility_Fundamentals.html">Swaption Volatility Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../loans/Loans_Fundamentals.html">Loans Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../options/Equity_Options_Fundamentals.html">Equity Options Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../options/FX_Options_Fundamentals.html">FX Options Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../repos/Bond_Repo_Fundamentals.html">Bond Repo Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../structured-products/TARF_Fundamentals.html">Target Accrual Redemption Forward (TARF) Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../structured-products/Tutorial_PriceIt_Fundamentals.html">Build Structured Product Definitions with PriceIt</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../swaptions/Swaption_Fundamentals.html">Swaption Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../term-deposits/Term_Deposits_Fundamentals.html">Term Deposits Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../yieldbook-rest/YieldBook-Rest-Fundamentals.html">Yield Book Fundamentals</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../bond_futures_workflows.html">Bond Futures Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../bond-futures/workflows/Bond_Future_Parametrization.html">Bond Future Parametrization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../bond_workflows.html">Bonds Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../bonds/workflows/Bonds_Cashflows.html">Bond Cashflows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../bonds/workflows/Bonds_FRN.html">Bond FRN Analytics and Cashflows</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../calendars_workflows.html">Calendars Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../calendars/workflows/1_generating_public_holidays_using_an_LSEG-defined_calendar.html">Generate public holidays using an LSEG-defined calendar</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../calendars/workflows/2_adding_a_period_to_a_date_taking_holidays_into_account.html">Adding periods to a date, taking holidays into account</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../calendars/workflows/3_counting_days_and_periods_between_two_dates_taking_holidays_into_account.html">Counting days and periods between two dates, taking holidays into account</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../calendars/workflows/4_generating_a_date_schedule_taking_holidays_into_account.html">Generate a date schedule, taking holidays into account</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../calendars/workflows/5_manipulate_user-defined_calendars.html">Manipulate user-defined calendars</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../cap_floors_workflows.html">CapFloor Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../cap-floors/workflows/CapFloor_Cashflows.html">CapFloor Cashflows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../cap-floors/workflows/CapFloor_Sensitivities.html">CapFloor Sensitivities</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../cds_workflows.html">Credit Default Swaps Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../cds/workflows/CDS_Advanced_User_Defined_with_2_Legs.html">Credit Default Swaps (CDS) Advanced User Defined 2 Legs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../cds/workflows/CDS_Cashflows_And_Survival_Probabilities.html">Credit Default Swaps (CDS) Cashflows &amp; Survival Probabilities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../cds/workflows/CDS_with_Index_RIC.html">Credit Default Swaps (CDS) with Index RIC</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../credit_curves_workflows.html">Credit Curves Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../credit-curves/workflows/Credit_Curves_Calibration_Methods.html">Credit Curves Calibration Methods</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../credit-curves/workflows/Credit_Curves_Comparison_Between_Issuers.html">Credit Curves Comparison between Issuers</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../eq_volatilities_workflows.html">ETI Volatility Surfaces Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../eq-volatilities/workflows/Equity_Volatility_Layouts.html">Equity Volatility Layouts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../eq-volatilities/workflows/Equity_Volatility_Model_Comparison.html">Equity Volatility Model Comparison</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../eq-volatilities/workflows/Equity_Volatility_Parameterization.html">Equity Volatility Parameterization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../forward_rate_agreement_workflows.html">Forward Rate Agreements Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../forward-rate-agreements/workflows/FRA_cash_settlement.html">Forward Rate Agreements Cash Settlement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../forward-rate-agreements/workflows/FRA_pricing_broken_date.html">Forward Rate Agreements Pricing on Broken Date</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../fx_forward_curve_workflows.html">FX Forward Curve Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../fx-forward-curves/workflows/1_calculate_an_FX_forward_curve_defined_by_LSEG.html">Calculate an FX Forward curve defined by LSEG</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../fx-forward-curves/workflows/2_create_an_FX_forward_curve_from_FX_forward_constituents.html">Create an FX Forward curve using FX Forward constituents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../fx-forward-curves/workflows/3_create_an_FX_forward_curve_from_deposit_constituents.html">Create and save an FX Forward curve from deposit constituents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../fx-forward-curves/workflows/4_create_an_FX_forward_curve_from_sources.html">Create and save an FX Forward curve from sources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../fx-forward-curves/workflows/5_create_an_FX_forward_curve_from_cbs_and_IR_curves.html">Create and Save an FX Forward Curve from Currency Basis Swaps</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../fx_forward_workflows.html">FX Forwards Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../fx-forwards/workflows/1_price_an_FX_forward_on_broken_dates.html">Price an FX Forward on broken dates or non standard tenors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../fx-forwards/workflows/2_price_an_FX_forward_using_an_LSEG-defined_curve.html">Price an FX Forward using an LSEG-defined curve</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../fx-forwards/workflows/3_value_an_FX_forward_using_an_LSEG-defined_curve.html">Value an FX Forward using an LSEG-defined curve</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../fx_volatilities_workflows.html">FX Volatility Surfaces Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../fx-volatilities/workflows/Fx_Volatility_Layouts.html">FX Volatility Layouts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../fx-volatilities/workflows/Fx_Volatility_Model_Comparison.html">FX Volatility Model Comparison</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../fx-volatilities/workflows/Fx_Volatility_Parameterization.html">FX Volatility Parameterization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../inflation_curves_workflows.html">Inflation Curves Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../inflation-curves/workflows/Inflation_Curves_Override_CPIs_Parameterization.html">Inflation Curves Override CPIs &amp; Parameterization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../inflation-curves/workflows/Inflation_Curves_Seasonality.html">Inflation Curves Seasonality Adjustment</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="../../../../ir_swaps_workflows.html">IR Swaps Workflows</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="10_capped_floored_swaps_valuation.html">Capped Floored Swaps Valuation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="1_interest_rate_swaps_templates.html">Interest Rate Swaps Templates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="2_interest_rate_indices.html">Interest Rate Indices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="3_interest_rate_swaps_valuation.html">Valuing Interest Rate Swaps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="4_cross_currency_basis_swap_valuation.html">Valuing Cross Currency Basis Swaps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="5_cross_currency_swap_valuation.html">Valuing Cross Currency Basis Swaps (fixed to float)</a></li>
+<li class="toctree-l3 current active"><a class="current reference internal" href="#">Valuing NDCCS (Non deliverable cross currency swaps)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="7_IR_Vanilla_Swaps_OTC.html">Interest Rate Vanilla Swaps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="8_Cross_Currency_Swaps_OTC.html">Cross Currency Swaps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="9_inflation_swaps_valuation.html">Inflation Swaps Valuation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../ircaplet_volatilities_workflows.html">Interest Rate Caplets Volatility Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../ircaplet-volatilities/workflows/Caplets_Volatility_Layout.html">IR Caplets Volatility Layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../ircaplet-volatilities/workflows/Caplets_Volatility_Parametrization.html">IR Caplets Volatility Parametrization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../irswaption_volatilities_workflows.html">Swaption Volatility Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../irswaption-volatilities/workflows/Swaption_Volatility_Parametrisation.html">Swaption Volatility Parametrisation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../options_workflows.html">Options Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../options/workflows/1_Vanilla_OTC_Option.html">Vanilla OTC Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../options/workflows/2_Asian_OTC_Option.html">Asian OTC Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../options/workflows/4_DoubleBarrier_OTC_Option.html">Double Barrier OTC Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../options/workflows/5_FX_Vanilla_OTC_Option.html">FX Vanilla OTC Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../options/workflows/6_FX_Asian_OTC_Option.html">FX Asian OTC Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../options/workflows/8_FX_BarrierDown_OTC_Option.html">FX Barrier Down OTC Options</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../repos_workflows.html">Bond Repo Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../repos/workflows/Bond_Repo_Cashflows.html">Bond Repo Cashflows</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../structured_notes_workflows.html">Structured Notes Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-notes/workflows/Structured_Notes.html">Structured Notes</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../structured_products_workflows.html">Structured Products Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/CMS_Swap_Capped_Price-It_Payoff_Builder.html">CMS Swap Capped - Price-It Payoff Builder with Python</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/ELN_Autocallable_Athena_basket.html">Equity Linked Notes - Autocallable Athena (basket)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/ELN_Autocallable_Athena_single.html">Equity Linked Notes - Autocallable Athena (single)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/ELN_Autocallable_PhoenixMemory_basket.html">Equity Linked Notes - Autocallable Phoenix Memory (basket)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/ELN_Autocallable_PhoenixMemory_basket_Price-It_Payoff_Builder.html">Equity Linked Notes - Autocallable Phoenix Memory (basket) - Price-It Payoff Builder with Python</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/ELN_Autocallable_PhoenixMemory_single.html">Equity Linked Notes - Autocallable Phoenix Memory (single)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/ELN_Autocallable_Phoenix_basket.html">Equity Linked Notes - Autocallable Phoenix (basket)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/ELN_Autocallable_Phoenix_single.html">Equity Linked Notes - Autocallable Phoenix (single)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/ELN_ReverseConvertible_basket.html">Equity Linked Notes - Reverse Convertible (basket)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/ELN_ReverseConvertible_single.html">Equity Linked Notes - Reverse Convertible (single)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/ELN_ReverseConvertible_single_Price-It_Payoff_Builder.html">Equity Linked Notes - Reverse Convertible (single) - Price-It Payoff Builder with Python</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/Range_Accrual_Basics.html">Range Accrual Basics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/Range_Accrual_Basics_Price-It_Payoff_Builder.html">Range Accrual Basics - Price-It Payoff Builder with Python</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/Range_Accrual_Fixed_Funding_Leg_Callable.html">Callable Range Accrual with Fixed Funding Leg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/TARF_Barrier.html">Target Accrual Redemption Forward (TARF) Barrier</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/TARF_Dual_Strike.html">Target Accrual Redemption Forward (TARF) Dual Strike</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/TARF_Global_KO.html">Target Accrual Redemption Forward (TARF) Global KO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/TARF_Leveraged_KO.html">Target Accrual Redemption Forward (TARF) Leveraged KO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/TARF_Pivot.html">Target Accrual Redemption Forward (TARF) Pivot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/TARF_Target_KO.html">Target Accrual Redemption Forward (TARF) Target KO</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../swaption_workflows.html">Swaption Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../swaptions/workflows/Swaption_BERM.html">Swaption Bermudan swaption pricing and sensitivities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../swaptions/workflows/Swaption_EURO.html">Swaption European swaption pricing and sensitivities</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../term_deposits_workflows.html">Term Deposits Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../term-deposits/workflows/Term_Deposits_Cashflows.html">Term Deposits Cashflows</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../yieldbook_rest_workflows.html">Yield Book Rest Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../yieldbook-rest/workflows/Bulk_Functions.html">Bulk Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../yieldbook-rest/workflows/Complex_Cash_Flow.html">Complex Cash Flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../yieldbook-rest/workflows/Complex_Price_Yield.html">Complex Price Yield</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../yieldbook-rest/workflows/Complex_Scenario_Analysis.html">Complex Scenario Analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../yieldbook-rest/workflows/Multi_Scenario_Scenario_Analysis.html">Multi-Scenario Scenario Analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../yieldbook-rest/workflows/Multiple_Instruments_fetch.html">Multiple Instrument Reference Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../yieldbook-rest/workflows/Simple_Cash_Flow.html">Simple Cash Flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../yieldbook-rest/workflows/Simple_Price_Yield.html">Simple Price Yield</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../yieldbook-rest/workflows/Simple_Scenario_Analysis.html">Simple Scenario Analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../yieldbook-rest/workflows/Single_Instrument_fetch.html">Single Instrument Reference Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../yieldbook-rest/workflows/User_Defined_Instrument_Creation.html">User Defined Instrument Creation</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../changelog.html">Changelog</a></li>
+</ul>
+</div>
+</nav></div>
+</div>
+<div class="sidebar-primary-items__end sidebar-primary__section">
+<div class="sidebar-primary-item">
+<div class="flat" data-ea-manual="true" data-ea-publisher="readthedocs" data-ea-type="readthedocs-sidebar" id="ethical-ad-placement">
+</div></div>
+</div>
+</div>
+<main class="bd-main" id="main-content" role="main">
+<div class="sbt-scroll-pixel-helper"></div>
+<div class="bd-content">
+<div class="bd-article-container">
+<div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+<div class="header-article-items__start">
+<div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" data-bs-placement="bottom" data-bs-toggle="tooltip" title="Toggle primary sidebar">
+<span class="fa-solid fa-bars"></span>
+</button></div>
+</div>
+<div class="header-article-items__end">
+<div class="header-article-item">
+<div class="article-header-buttons">
+<div class="dropdown dropdown-download-buttons">
+<button aria-expanded="false" aria-label="Download this page" class="btn dropdown-toggle" data-bs-toggle="dropdown" type="button">
+<i class="fas fa-download"></i>
+</button>
+<ul class="dropdown-menu">
+<li><a class="btn btn-sm btn-download-source-button dropdown-item" data-bs-placement="left" data-bs-toggle="tooltip" href="../../../../_sources/notebooks/lfa/ir-swaps/workflows/6_non_deliverable_swap_valuation.ipynb" target="_blank" title="Download source file">
+<span class="btn__icon-container">
+<i class="fas fa-file"></i>
+</span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+<li>
+<button class="btn btn-sm btn-download-pdf-button dropdown-item" data-bs-placement="left" data-bs-toggle="tooltip" onclick="window.print()" title="Print to PDF">
+<span class="btn__icon-container">
+<i class="fas fa-file-pdf"></i>
+</span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+</ul>
+</div>
+<button class="btn btn-sm btn-fullscreen-button pst-navbar-icon" data-bs-placement="bottom" data-bs-toggle="tooltip" onclick="toggleFullScreen()" title="Fullscreen mode">
+<span class="btn__icon-container">
+<i class="fas fa-expand"></i>
+</span>
+</button>
+<button aria-label="Color mode" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" data-bs-placement="bottom" data-bs-title="Color mode" data-bs-toggle="tooltip">
+<i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+<i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+<i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+</button>
+<button aria-label="Search" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" data-bs-placement="bottom" data-bs-toggle="tooltip" title="Search">
+<i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" data-bs-placement="bottom" data-bs-toggle="tooltip" title="Toggle secondary sidebar">
+<span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+</div>
+</div>
+</div>
+<div class="onlyprint" id="jb-print-docs-body">
+<h1>Valuing NDCCS (Non deliverable cross currency swaps)</h1>
+<!-- Table of contents -->
+<div id="print-main-content">
+<div id="jb-print-toc">
+<div>
+<h2> Contents </h2>
+</div>
+<nav aria-label="Page">
+<ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Imports">Imports</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Template-based-setup-for-swap-valuation">Template-based setup for swap valuation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Editing-the-swap-template-to-fit-our-requirements">Editing the swap template to fit our requirements</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Solving-for-the-NDCCS-fixed-rate">Solving for the NDCCS fixed rate</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Visualize-NDCCS-valuation-response">Visualize NDCCS valuation response</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Display-NDCCS-IR-curves">Display NDCCS IR curves</a></li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div id="searchbox"></div>
+<article class="bd-article">
+<section id="Valuing-NDCCS-(Non-deliverable-cross-currency-swaps)">
+<h1>Valuing NDCCS (Non deliverable cross currency swaps)<a class="headerlink" href="#Valuing-NDCCS-(Non-deliverable-cross-currency-swaps)" title="Link to this heading">#</a></h1>
+<p>This notebook demonstrates how to perform NDCCS pricing within LSEG Financial Analytics SDK, and visualize zero coupon curves used for the pricing.</p>
+<section id="Imports">
+<h2>Imports<a class="headerlink" href="#Imports" title="Link to this heading">#</a></h2>
+<p>This notebook uses external libraries <strong>pandas, IPython</strong>; please ensure they are installed in your Python environment (e.g. ‘pip install pandas’) before running the code.</p>
+<p>The following modules will be required in this notebook:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.templates.instrument_templates.html#module-lseg_analytics.pricing.templates.instrument_templates" title="lseg_analytics.pricing.templates.instrument_templates"><span class="nn">lseg_analytics.pricing.templates.instrument_templates</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.templates.instrument_templates.html#lseg_analytics.pricing.templates.instrument_templates.search" title="lseg_analytics.pricing.templates.instrument_templates.search"><span class="n">search</span></a><span class="p">,</span> <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.templates.instrument_templates.html#lseg_analytics.pricing.templates.instrument_templates.load" title="lseg_analytics.pricing.templates.instrument_templates.load"><span class="n">load</span></a>
+<span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.ir_swaps.html#module-lseg_analytics.pricing.instruments.ir_swaps" title="lseg_analytics.pricing.instruments.ir_swaps"><span class="nn">lseg_analytics.pricing.instruments.ir_swaps</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.ir_swaps.html#lseg_analytics.pricing.instruments.ir_swaps.load" title="lseg_analytics.pricing.instruments.ir_swaps.load"><span class="n">load</span></a><span class="p">,</span> <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.market_data.interest_rate_curves.html#lseg_analytics.pricing.market_data.interest_rate_curves.Rate" title="lseg_analytics.pricing._basic_client.models._models.Rate"><span class="n">Rate</span></a><span class="p">,</span> <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.market_data.interest_rate_curves.html#lseg_analytics.pricing.market_data.interest_rate_curves.UnitEnum" title="lseg_analytics.pricing._basic_client.models._enums.UnitEnum"><span class="n">UnitEnum</span></a>
+<span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.ir_swaps.html#module-lseg_analytics.pricing.instruments.ir_swaps" title="lseg_analytics.pricing.instruments.ir_swaps"><span class="nn">lseg_analytics.pricing.instruments.ir_swaps</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.ir_swaps.html#lseg_analytics.pricing.instruments.ir_swaps.value" title="lseg_analytics.pricing.instruments.ir_swaps.value"><span class="n">value</span></a><span class="p">,</span> <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.structured_notes.html#lseg_analytics.pricing.instruments.structured_notes.IrPricingParameters" title="lseg_analytics.pricing._basic_client.models._models.IrPricingParameters"><span class="n">IrPricingParameters</span></a><span class="p">,</span> <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.ir_swaps.html#lseg_analytics.pricing.instruments.ir_swaps.IrSwapDefinitionInstrument" title="lseg_analytics.pricing._basic_client.models._models.IrSwapDefinitionInstrument"><span class="n">IrSwapDefinitionInstrument</span></a>
+<span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.ir_swaps.html#module-lseg_analytics.pricing.instruments.ir_swaps" title="lseg_analytics.pricing.instruments.ir_swaps"><span class="nn">lseg_analytics.pricing.instruments.ir_swaps</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.ir_swaps.html#lseg_analytics.pricing.instruments.ir_swaps.solve" title="lseg_analytics.pricing.instruments.ir_swaps.solve"><span class="n">solve</span></a><span class="p">,</span> <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.structured_notes.html#lseg_analytics.pricing.instruments.structured_notes.IrPricingParameters" title="lseg_analytics.pricing._basic_client.models._models.IrPricingParameters"><span class="n">IrPricingParameters</span></a><span class="p">,</span> <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.structured_notes.html#lseg_analytics.pricing.instruments.structured_notes.IrSwapSolvingParameters" title="lseg_analytics.pricing._basic_client.models._models.IrSwapSolvingParameters"><span class="n">IrSwapSolvingParameters</span></a><span class="p">,</span> <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.structured_notes.html#lseg_analytics.pricing.instruments.structured_notes.IrSwapSolvingTarget" title="lseg_analytics.pricing._basic_client.models._models.IrSwapSolvingTarget"><span class="n">IrSwapSolvingTarget</span></a><span class="p">,</span> <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.structured_notes.html#lseg_analytics.pricing.instruments.structured_notes.IrSwapSolvingVariable" title="lseg_analytics.pricing._basic_client.models._models.IrSwapSolvingVariable"><span class="n">IrSwapSolvingVariable</span></a><span class="p">,</span> <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.structured_notes.html#lseg_analytics.pricing.instruments.structured_notes.IrMeasure" title="lseg_analytics.pricing._basic_client.models._models.IrMeasure"><span class="n">IrMeasure</span></a><span class="p">,</span> <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.ir_swaps.html#lseg_analytics.pricing.instruments.ir_swaps.IrSwapDefinitionInstrument" title="lseg_analytics.pricing._basic_client.models._models.IrSwapDefinitionInstrument"><span class="n">IrSwapDefinitionInstrument</span></a>
+<span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.ir_swaps.html#module-lseg_analytics.pricing.instruments.ir_swaps" title="lseg_analytics.pricing.instruments.ir_swaps"><span class="nn">lseg_analytics.pricing.instruments.ir_swaps</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.ir_swaps.html#lseg_analytics.pricing.instruments.ir_swaps.create_from_ccs_template" title="lseg_analytics.pricing.instruments.ir_swaps.create_from_ccs_template"><span class="n">create_from_ccs_template</span></a><span class="p">,</span> <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.ir_swaps.html#lseg_analytics.pricing.instruments.ir_swaps.CrossCurencySwapOverride" title="lseg_analytics.pricing._basic_client.models._models.CrossCurencySwapOverride"><span class="n">CrossCurencySwapOverride</span></a>
+<span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.common.html#module-lseg_analytics.pricing.common" title="lseg_analytics.pricing.common"><span class="nn">lseg_analytics.pricing.common</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.common.html#lseg_analytics.pricing.common.PaidLegEnum" title="lseg_analytics.pricing._basic_client.models._enums.PaidLegEnum"><span class="n">PaidLegEnum</span></a><span class="p">,</span> <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.common.html#lseg_analytics.pricing.common.ReferenceDate" title="lseg_analytics.pricing._basic_client.models._enums.ReferenceDate"><span class="n">ReferenceDate</span></a><span class="p">,</span> <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.common.html#lseg_analytics.pricing.common.RelativeAdjustableDate" title="lseg_analytics.pricing._basic_client.models._models.RelativeAdjustableDate"><span class="n">RelativeAdjustableDate</span></a>
+<span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.helpers.html#module-lseg_analytics.pricing.helpers" title="lseg_analytics.pricing.helpers"><span class="nn">lseg_analytics.pricing.helpers</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.helpers.html#lseg_analytics.pricing.helpers.templates_to_df" title="lseg_analytics.pricing.helpers.templates_to_df"><span class="n">templates_to_df</span></a><span class="p">,</span> <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.helpers.html#lseg_analytics.pricing.helpers.valuation_to_df" title="lseg_analytics.pricing.helpers.valuation_to_df"><span class="n">valuation_to_df</span></a>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">date</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">IPython.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">display</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Template-based-setup-for-swap-valuation">
+<h2>Template-based setup for swap valuation<a class="headerlink" href="#Template-based-setup-for-swap-valuation" title="Link to this heading">#</a></h2>
+<p>Using an existing swap template to build a swap, user can adjust it with his own settings.</p>
+<ul class="simple">
+<li><p>Swap conventions provide a standardized set of market-accepted terms, such as leg frequencies and interest calculation methods.</p></li>
+<li><p>By referencing a swap convention, you ensure alignment with market standards while streamlining the setup process.</p></li>
+</ul>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#search function to find NDCCS templates</span>
+<span class="n">ndccs_templates</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.templates.instrument_templates.html#lseg_analytics.pricing.templates.instrument_templates.search" title="lseg_analytics.pricing.templates.instrument_templates.search"><span class="n">search</span></a><span class="p">(</span>
+    <span class="n">item_per_page</span><span class="o">=</span> <span class="mi">5</span><span class="p">,</span>
+    <span class="n">tags</span><span class="o">=</span><span class="p">[</span><span class="s2">"instrumentType:CrossCurrencySwap"</span><span class="p">,</span><span class="s2">"isNonDeliverable:true"</span><span class="p">],</span>
+    <span class="n">spaces</span><span class="o">=</span><span class="p">[</span><span class="s2">"LSEG"</span><span class="p">])</span>
+
+<span class="n">display</span><span class="p">(</span><a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.helpers.html#lseg_analytics.pricing.helpers.templates_to_df" title="lseg_analytics.pricing.helpers.templates_to_df"><span class="n">templates_to_df</span></a><span class="p">(</span><span class="n">ndccs_templates</span><span class="p">))</span>
+<br/></pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area rendered_html docutils container">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>Space</th>
+<th>Id</th>
+<th>Name</th>
+<th>Summary</th>
+<th>instrumentType</th>
+<th>currency</th>
+<th>isNonDeliverable</th>
+<th>index</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>LSEG</td>
+<td>0b9641da-3148-4849-affa-d72b62aa9dd8</td>
+<td>CNUSQMSRBS</td>
+<td>US Dollar OIS SOFR vs Chinese 3-Month Shibor B...</td>
+<td>CrossCurrencySwap</td>
+<td>CNY, USD</td>
+<td>true</td>
+<td>USD_SOFR_ON</td>
+</tr>
+<tr>
+<th>1</th>
+<td>LSEG</td>
+<td>0c17d474-fb8a-4fe1-8daf-33ff8889f033</td>
+<td>NDCCS_TWD_USDSOFR</td>
+<td></td>
+<td>CrossCurrencySwap</td>
+<td>TWD, USD</td>
+<td>true</td>
+<td>USD_SOFR_ON</td>
+</tr>
+<tr>
+<th>2</th>
+<td>LSEG</td>
+<td>ac6b402c-5922-4b52-b5e3-cb57bf6ce4ce</td>
+<td>TWUSNDSBS</td>
+<td>US dollar 6-Month Libor vs New Taiwan dollar f...</td>
+<td>CrossCurrencySwap</td>
+<td>TWD, USD</td>
+<td>true</td>
+<td>USD_LIBOR_6M</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+</div>
+</section>
+<section id="Editing-the-swap-template-to-fit-our-requirements">
+<h2>Editing the swap template to fit our requirements<a class="headerlink" href="#Editing-the-swap-template-to-fit-our-requirements" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>When pricing a specific swap, user often needs to tailor certain parameters—like start date, end date, or fixed rate to suit requirements.</p></li>
+<li><p>The framework allows user to override only the necessary terms, combining efficiency with full customization for transaction.</p></li>
+</ul>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">swap_template</span> <span class="o">=</span> <span class="p">[</span><span class="n">item</span><span class="p">[</span><span class="s2">"location"</span><span class="p">][</span><span class="s2">"name"</span><span class="p">]</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">ndccs_templates</span> <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="s2">"SOFR"</span> <span class="ow">in</span> <span class="n">tag</span> <span class="k">for</span> <span class="n">tag</span> <span class="ow">in</span> <span class="n">item</span><span class="p">[</span><span class="s2">"description"</span><span class="p">][</span><span class="s2">"tags"</span><span class="p">])][</span><span class="mi">0</span><span class="p">]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">swap_template</span><span class="p">)</span>
+
+<span class="c1"># define a spot starting NDCCS</span>
+<a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.common.html#lseg_analytics.pricing.common.RelativeAdjustableDate" title="lseg_analytics.pricing._basic_client.models._models.RelativeAdjustableDate"><span class="n">start_date</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.common.html#lseg_analytics.pricing.common.RelativeAdjustableDate" title="lseg_analytics.pricing._basic_client.models._models.RelativeAdjustableDate"><span class="n">RelativeAdjustableDate</span></a><span class="p">(</span><span class="n">tenor</span> <span class="o">=</span> <span class="s2">"0D"</span><span class="p">,</span> <span class="n">reference_date</span><span class="o">=</span> <span class="n">ReferenceDate</span><span class="o">.</span><span class="n">VALUATION_DATE</span><span class="p">)</span>
+
+<span class="c1"># setup a 2Y swap maturity from the start date</span>
+<a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.common.html#lseg_analytics.pricing.common.RelativeAdjustableDate" title="lseg_analytics.pricing._basic_client.models._models.RelativeAdjustableDate"><span class="n">end_date</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.common.html#lseg_analytics.pricing.common.RelativeAdjustableDate" title="lseg_analytics.pricing._basic_client.models._models.RelativeAdjustableDate"><span class="n">RelativeAdjustableDate</span></a><span class="p">(</span><span class="n">tenor</span> <span class="o">=</span> <span class="s2">"2Y"</span><span class="p">,</span> <span class="n">reference_date</span><span class="o">=</span> <span class="n">ReferenceDate</span><span class="o">.</span><span class="n">START_DATE</span><span class="p">)</span>
+
+<span class="c1"># override the NDCCS template with a 10M notional on first leg, 1.409M notional on the second leg, the previous start_date and end_date, and a 0bp spread on the float leg</span>
+<a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.ir_swaps.html#lseg_analytics.pricing.instruments.ir_swaps.CrossCurencySwapOverride" title="lseg_analytics.pricing._basic_client.models._models.CrossCurencySwapOverride"><span class="n">par_overrides</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.ir_swaps.html#lseg_analytics.pricing.instruments.ir_swaps.CrossCurencySwapOverride" title="lseg_analytics.pricing._basic_client.models._models.CrossCurencySwapOverride"><span class="n">CrossCurencySwapOverride</span></a><span class="p">(</span>
+    <span class="n">start_date</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.common.html#lseg_analytics.pricing.common.RelativeAdjustableDate" title="lseg_analytics.pricing._basic_client.models._models.RelativeAdjustableDate"><span class="n">start_date</span></a><span class="p">,</span>
+    <span class="n">end_date</span><span class="o">=</span><a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.common.html#lseg_analytics.pricing.common.RelativeAdjustableDate" title="lseg_analytics.pricing._basic_client.models._models.RelativeAdjustableDate"><span class="n">end_date</span></a><span class="p">,</span>
+    <span class="n">amount</span><span class="o">=</span><span class="mi">10000000</span><span class="p">,</span>
+    <span class="n">contra_amount</span><span class="o">=</span><span class="mi">1409000</span><span class="p">,</span>
+    <span class="n">spread</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.market_data.interest_rate_curves.html#lseg_analytics.pricing.market_data.interest_rate_curves.Rate" title="lseg_analytics.pricing._basic_client.models._models.Rate"><span class="n">Rate</span></a><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">unit</span> <span class="o">=</span> <span class="n">UnitEnum</span><span class="o">.</span><span class="n">BASIS_POINT</span><span class="p">),</span>
+    <span class="n">paid_leg</span><span class="o">=</span> <span class="n">PaidLegEnum</span><span class="o">.</span><span class="n">FIRST_LEG</span><span class="p">)</span>
+
+<span class="c1"># build the swap from selected template and previously defined overrides</span>
+<a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.ir_swaps.html#lseg_analytics.pricing.instruments.ir_swaps.IrSwap" title="lseg_analytics.pricing.instruments.ir_swaps._ir_swap.IrSwap"><span class="n">fwd_start_ccs</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.ir_swaps.html#lseg_analytics.pricing.instruments.ir_swaps.create_from_ccs_template" title="lseg_analytics.pricing.instruments.ir_swaps.create_from_ccs_template"><span class="n">create_from_ccs_template</span></a><span class="p">(</span><span class="n">template_reference</span> <span class="o">=</span> <span class="n">swap_template</span><span class="p">,</span> <span class="n">overrides</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.ir_swaps.html#lseg_analytics.pricing.instruments.ir_swaps.CrossCurencySwapOverride" title="lseg_analytics.pricing._basic_client.models._models.CrossCurencySwapOverride"><span class="n">par_overrides</span></a><span class="p">)</span>
+
+<a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.ir_swaps.html#lseg_analytics.pricing.instruments.ir_swaps.IrSwapDefinitionInstrument" title="lseg_analytics.pricing._basic_client.models._models.IrSwapDefinitionInstrument"><span class="n">fwd_start_ccs_def</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.ir_swaps.html#lseg_analytics.pricing.instruments.ir_swaps.IrSwapDefinitionInstrument" title="lseg_analytics.pricing._basic_client.models._models.IrSwapDefinitionInstrument"><span class="n">IrSwapDefinitionInstrument</span></a><span class="p">(</span><span class="n">definition</span> <span class="o">=</span> <span class="n">fwd_start_ccs</span><span class="o">.</span><span class="n">definition</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+CNUSQMSRBS
+</pre></div></div>
+</div>
+<p>Output of the created cross currency swap definition can be presented as follows:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">fwd_start_ccs</span><span class="o">.</span><span class="n">definition</span><span class="o">.</span><span class="n">as_dict</span><span class="p">(),</span> <span class="n">indent</span><span class="o">=</span><span class="mi">4</span><span class="p">))</span>
+
+<span class="c1"># As expected on NDCCS, you should see:</span>
+<span class="c1">#  - on both legs the properties 'initialPrincipalExchange': 'false', and 'finalPrincipalExchange': 'true'</span>
+<span class="c1">#  - settlement is set to USD on both legs</span>
+<span class="c1"># For NDIRS pricing you set 'finalPrincipalExchange' to 'false'</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+{
+    "firstLeg": {
+        "rate": {
+            "interestRateType": "FixedRate",
+            "rate": {
+                "value": 0.0,
+                "unit": "Percentage"
+            }
+        },
+        "interestPeriods": {
+            "startDate": {
+                "dateType": "RelativeAdjustableDate",
+                "tenor": "0D",
+                "referenceDate": "ValuationDate"
+            },
+            "endDate": {
+                "dateType": "RelativeAdjustableDate",
+                "tenor": "2Y",
+                "referenceDate": "StartDate"
+            },
+            "frequency": "Quarterly",
+            "businessDayAdjustment": {
+                "calendars": [
+                    "CHN",
+                    "USA"
+                ],
+                "convention": "ModifiedFollowing"
+            },
+            "rollConvention": "Same"
+        },
+        "paymentOffset": {
+            "tenor": "2D",
+            "businessDayAdjustment": {
+                "calendars": [
+                    "CHN",
+                    "USA"
+                ],
+                "convention": "ModifiedFollowing"
+            },
+            "referenceDate": "PeriodEndDate",
+            "direction": "Forward"
+        },
+        "couponDayCount": "Dcb_Actual_360",
+        "accrualDayCount": "Dcb_Actual_360",
+        "principal": {
+            "currency": "CNY",
+            "amount": 10000000.0,
+            "initialPrincipalExchange": false,
+            "finalPrincipalExchange": true,
+            "interimPrincipalExchange": false,
+            "repaymentCurrency": "CNY"
+        },
+        "settlement": {
+            "currency": "USD"
+        },
+        "payer": "Party1",
+        "receiver": "Party2"
+    },
+    "secondLeg": {
+        "rate": {
+            "interestRateType": "FloatingRate",
+            "index": "LSEG/USD_SOFR_ON",
+            "spreadSchedule": [
+                {
+                    "rate": {
+                        "value": 0.0,
+                        "unit": "BasisPoint"
+                    }
+                }
+            ],
+            "resetDates": {
+                "offset": {
+                    "tenor": "0D",
+                    "businessDayAdjustment": {
+                        "calendars": [],
+                        "convention": "ModifiedFollowing"
+                    },
+                    "referenceDate": "PeriodEndDate",
+                    "direction": "Backward"
+                }
+            },
+            "leverage": 1.0
+        },
+        "interestPeriods": {
+            "startDate": {
+                "dateType": "RelativeAdjustableDate",
+                "tenor": "0D",
+                "referenceDate": "ValuationDate"
+            },
+            "endDate": {
+                "dateType": "RelativeAdjustableDate",
+                "tenor": "2Y",
+                "referenceDate": "StartDate"
+            },
+            "frequency": "Quarterly",
+            "businessDayAdjustment": {
+                "calendars": [
+                    "CHN",
+                    "USA"
+                ],
+                "convention": "ModifiedFollowing"
+            },
+            "rollConvention": "Same"
+        },
+        "paymentOffset": {
+            "tenor": "2D",
+            "businessDayAdjustment": {
+                "calendars": [
+                    "CHN",
+                    "USA"
+                ],
+                "convention": "ModifiedFollowing"
+            },
+            "referenceDate": "PeriodEndDate",
+            "direction": "Forward"
+        },
+        "couponDayCount": "Dcb_Actual_360",
+        "accrualDayCount": "Dcb_Actual_360",
+        "principal": {
+            "currency": "USD",
+            "amount": 1409000.0,
+            "initialPrincipalExchange": false,
+            "finalPrincipalExchange": true,
+            "interimPrincipalExchange": false,
+            "repaymentCurrency": "USD"
+        },
+        "settlement": {
+            "currency": "USD"
+        },
+        "payer": "Party2",
+        "receiver": "Party1"
+    }
+}
+</pre></div></div>
+</div>
+</section>
+<section id="Solving-for-the-NDCCS-fixed-rate">
+<h2>Solving for the NDCCS fixed rate<a class="headerlink" href="#Solving-for-the-NDCCS-fixed-rate" title="Link to this heading">#</a></h2>
+<p>The par swap rate for prepared forward starting cross currency swap.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># define solving parameters in order to compute the par fixed rate</span>
+<a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.structured_notes.html#lseg_analytics.pricing.instruments.structured_notes.IrSwapSolvingParameters" title="lseg_analytics.pricing._basic_client.models._models.IrSwapSolvingParameters"><span class="n">solving_params</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.structured_notes.html#lseg_analytics.pricing.instruments.structured_notes.IrSwapSolvingParameters" title="lseg_analytics.pricing._basic_client.models._models.IrSwapSolvingParameters"><span class="n">IrSwapSolvingParameters</span></a><span class="p">(</span>
+    <span class="n">target</span><span class="o">=</span><a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.structured_notes.html#lseg_analytics.pricing.instruments.structured_notes.IrSwapSolvingTarget" title="lseg_analytics.pricing._basic_client.models._models.IrSwapSolvingTarget"><span class="n">IrSwapSolvingTarget</span></a><span class="p">(</span><span class="n">market_value</span><span class="o">=</span><a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.structured_notes.html#lseg_analytics.pricing.instruments.structured_notes.IrMeasure" title="lseg_analytics.pricing._basic_client.models._models.IrMeasure"><span class="n">IrMeasure</span></a><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)),</span>
+    <span class="n">variable</span><span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.structured_notes.html#lseg_analytics.pricing.instruments.structured_notes.IrSwapSolvingVariable" title="lseg_analytics.pricing._basic_client.models._models.IrSwapSolvingVariable"><span class="n">IrSwapSolvingVariable</span></a><span class="p">(</span><span class="n">leg</span> <span class="o">=</span> <span class="s2">"FirstLeg"</span><span class="p">,</span> <span class="n">name</span> <span class="o">=</span> <span class="s2">"FixedRate"</span><span class="p">))</span>
+
+<span class="c1"># define a solving date</span>
+<span class="n">solving_date</span> <span class="o">=</span> <span class="n">date</span><span class="p">(</span><span class="mi">2025</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">13</span><span class="p">)</span>
+
+<span class="c1"># solve the swap fixed rate</span>
+<span class="n">valuation_response</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.ir_swaps.html#lseg_analytics.pricing.instruments.ir_swaps.solve" title="lseg_analytics.pricing.instruments.ir_swaps.solve"><span class="n">solve</span></a><span class="p">(</span>
+    <span class="n">definitions</span><span class="o">=</span><span class="p">[</span><a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.ir_swaps.html#lseg_analytics.pricing.instruments.ir_swaps.IrSwapDefinitionInstrument" title="lseg_analytics.pricing._basic_client.models._models.IrSwapDefinitionInstrument"><span class="n">fwd_start_ccs_def</span></a><span class="p">],</span>
+    <span class="n">pricing_preferences</span><span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.structured_notes.html#lseg_analytics.pricing.instruments.structured_notes.IrPricingParameters" title="lseg_analytics.pricing._basic_client.models._models.IrPricingParameters"><span class="n">IrPricingParameters</span></a><span class="p">(</span>
+        <span class="n">solving_parameters</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.structured_notes.html#lseg_analytics.pricing.instruments.structured_notes.IrSwapSolvingParameters" title="lseg_analytics.pricing._basic_client.models._models.IrSwapSolvingParameters"><span class="n">solving_params</span></a><span class="p">,</span>
+        <span class="n">valuation_date</span><span class="o">=</span><span class="n">solving_date</span>
+    <span class="p">),</span>
+    <span class="n">return_market_data</span><span class="o">=</span><span class="kc">True</span>
+<span class="p">)</span>
+
+<span class="c1"># print the solved spread</span>
+<span class="n">solved_rate</span> <span class="o">=</span> <span class="n">valuation_response</span><span class="o">.</span><span class="n">analytics</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">solving</span><span class="o">.</span><span class="n">result</span>
+
+<span class="nb">print</span><span class="p">(</span>
+    <span class="s2">"</span><span class="se">\t</span><span class="s2"> Solved fixed rate, in %:"</span><span class="p">,</span> <span class="n">solved_rate</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1"># build dataframe to show both legs in comparison</span>
+<span class="n">fields</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"Description"</span><span class="p">:</span> <span class="s2">"description.leg_description"</span><span class="p">,</span>
+    <span class="s2">"Market Value"</span><span class="p">:</span> <span class="s2">"valuation.market_value.deal_currency.value"</span><span class="p">,</span>
+    <span class="s2">"DV01"</span><span class="p">:</span> <span class="s2">"risk.dv01.value"</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="n">first_leg</span> <span class="o">=</span> <span class="n">valuation_response</span><span class="o">.</span><span class="n">analytics</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">first_leg</span>
+<span class="n">second_leg</span> <span class="o">=</span> <span class="n">valuation_response</span><span class="o">.</span><span class="n">analytics</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">second_leg</span>
+
+<span class="n">df1</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.helpers.html#lseg_analytics.pricing.helpers.valuation_to_df" title="lseg_analytics.pricing.helpers.valuation_to_df"><span class="n">valuation_to_df</span></a><span class="p">(</span><span class="n">first_leg</span><span class="p">,</span> <span class="n">custom_extractors</span><span class="o">=</span><span class="n">fields</span><span class="p">)</span><span class="o">.</span><span class="n">T</span>
+<span class="n">df2</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.helpers.html#lseg_analytics.pricing.helpers.valuation_to_df" title="lseg_analytics.pricing.helpers.valuation_to_df"><span class="n">valuation_to_df</span></a><span class="p">(</span><span class="n">second_leg</span><span class="p">,</span> <span class="n">custom_extractors</span><span class="o">=</span><span class="n">fields</span><span class="p">)</span><span class="o">.</span><span class="n">T</span>
+
+<span class="n">combined</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">df1</span><span class="p">,</span> <span class="n">df2</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">combined</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"First Leg"</span><span class="p">,</span> <span class="s2">"Second Leg"</span><span class="p">]</span>
+
+<span class="n">display</span><span class="p">(</span><span class="n">combined</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+         Solved fixed rate, in %: 1.6642970964170452
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area rendered_html docutils container">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>First Leg</th>
+<th>Second Leg</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>Description</th>
+<td>Pay CNY Quarterly 1.66%</td>
+<td>Receive USD Quarterly +0bp SOFR</td>
+</tr>
+<tr>
+<th>Market Value</th>
+<td>1408848.188513</td>
+<td>1408848.188513</td>
+</tr>
+<tr>
+<th>DV01</th>
+<td>273.818638</td>
+<td>0.527147</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+</div>
+</section>
+<section id="Visualize-NDCCS-valuation-response">
+<h2>Visualize NDCCS valuation response<a class="headerlink" href="#Visualize-NDCCS-valuation-response" title="Link to this heading">#</a></h2>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">valuation_response</span><span class="o">.</span><span class="n">as_dict</span><span class="p">(),</span> <span class="n">indent</span><span class="o">=</span><span class="mi">4</span><span class="p">))</span>
+<br/></pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+{
+    "pricingPreferences": {
+        "valuationDate": "2025-11-13",
+        "reportCurrency": "USD"
+    },
+    "analytics": [
+        {
+            "solving": {
+                "result": 1.6642970964170452
+            },
+            "description": {
+                "instrumentTag": "",
+                "instrumentDescription": "Pay CNY Quarterly 1.66% vs Receive USD Quarterly +0bp SOFR 2027-11-15",
+                "startDate": "2025-11-13",
+                "endDate": "2027-11-15",
+                "tenor": "2Y"
+            },
+            "valuation": {
+                "accrued": {
+                    "value": 0.0,
+                    "percent": 0.0,
+                    "dealCurrency": {
+                        "value": 0.0,
+                        "currency": "USD"
+                    },
+                    "reportCurrency": {
+                        "value": 0.0,
+                        "currency": "USD"
+                    }
+                },
+                "marketValue": {
+                    "value": 2.3283064365387e-10,
+                    "dealCurrency": {
+                        "value": 2.3283064365387e-10,
+                        "currency": "USD"
+                    },
+                    "reportCurrency": {
+                        "value": 2.3283064365387e-10,
+                        "currency": "USD"
+                    }
+                },
+                "cleanMarketValue": {
+                    "value": 2.3283064365387e-10,
+                    "dealCurrency": {
+                        "value": 2.3283064365387e-10,
+                        "currency": "USD"
+                    },
+                    "reportCurrency": {
+                        "value": 2.3283064365387e-10,
+                        "currency": "USD"
+                    }
+                }
+            },
+            "risk": {
+                "duration": {
+                    "value": -1.69419308613898
+                },
+                "modifiedDuration": {
+                    "value": -1.93982213804043
+                },
+                "benchmarkHedgeNotional": {
+                    "value": 0.0,
+                    "currency": "USD"
+                },
+                "annuity": {
+                    "value": -281.489959013648,
+                    "dealCurrency": {
+                        "value": -281.489959013648,
+                        "currency": "USD"
+                    },
+                    "reportCurrency": {
+                        "value": -281.489959013648,
+                        "currency": "USD"
+                    }
+                },
+                "dv01": {
+                    "value": -273.291490521515,
+                    "bp": -1.93475755512224,
+                    "dealCurrency": {
+                        "value": -273.291490521515,
+                        "currency": "USD"
+                    },
+                    "reportCurrency": {
+                        "value": -273.291490521515,
+                        "currency": "USD"
+                    }
+                },
+                "pv01": {
+                    "value": -273.291490521515,
+                    "bp": 0.0,
+                    "dealCurrency": {
+                        "value": -273.291490521515,
+                        "currency": "USD"
+                    },
+                    "reportCurrency": {
+                        "value": -273.291490521515,
+                        "currency": "USD"
+                    }
+                },
+                "br01": {
+                    "value": 3400.35807699198,
+                    "dealCurrency": {
+                        "value": 3400.35807699198,
+                        "currency": "USD"
+                    },
+                    "reportCurrency": {
+                        "value": 3400.35807699198,
+                        "currency": "USD"
+                    }
+                }
+            },
+            "firstLeg": {
+                "description": {
+                    "legTag": "PaidLeg",
+                    "legDescription": "Pay CNY Quarterly 1.66%",
+                    "interestType": "Fixed",
+                    "currency": "CNY",
+                    "startDate": "2025-11-13",
+                    "endDate": "2027-11-15",
+                    "index": ""
+                },
+                "valuation": {
+                    "accrued": {
+                        "value": 0.0,
+                        "percent": 0.0,
+                        "dealCurrency": {
+                            "value": 0.0,
+                            "currency": "USD"
+                        },
+                        "reportCurrency": {
+                            "value": 0.0,
+                            "currency": "USD"
+                        }
+                    },
+                    "marketValue": {
+                        "value": 1408848.1885127318,
+                        "dealCurrency": {
+                            "value": 1408848.1885127318,
+                            "currency": "USD"
+                        },
+                        "reportCurrency": {
+                            "value": 1408848.1885127318,
+                            "currency": "USD"
+                        }
+                    },
+                    "cleanMarketValue": {
+                        "value": 1408848.1885127318,
+                        "dealCurrency": {
+                            "value": 1408848.1885127318,
+                            "currency": "USD"
+                        },
+                        "reportCurrency": {
+                            "value": 1408848.1885127318,
+                            "currency": "USD"
+                        }
+                    }
+                },
+                "risk": {
+                    "duration": {
+                        "value": 1.979124592988295
+                    },
+                    "modifiedDuration": {
+                        "value": 1.943563828742249
+                    },
+                    "benchmarkHedgeNotional": {
+                        "value": 0.0,
+                        "currency": "USD"
+                    },
+                    "annuity": {
+                        "value": 281.48995901364833,
+                        "dealCurrency": {
+                            "value": 281.48995901364833,
+                            "currency": "USD"
+                        },
+                        "reportCurrency": {
+                            "value": 281.48995901364833,
+                            "currency": "USD"
+                        }
+                    },
+                    "dv01": {
+                        "value": 273.8186379382387,
+                        "bp": 1.9384988426788319,
+                        "dealCurrency": {
+                            "value": 273.8186379382387,
+                            "currency": "USD"
+                        },
+                        "reportCurrency": {
+                            "value": 273.8186379382387,
+                            "currency": "USD"
+                        }
+                    },
+                    "pv01": {
+                        "value": 273.8186379382387,
+                        "bp": 1.9384988426788319,
+                        "dealCurrency": {
+                            "value": 273.8186379382387,
+                            "currency": "USD"
+                        },
+                        "reportCurrency": {
+                            "value": 273.8186379382387,
+                            "currency": "USD"
+                        }
+                    },
+                    "br01": {
+                        "value": -3400.358076991979,
+                        "dealCurrency": {
+                            "value": -3400.358076991979,
+                            "currency": "USD"
+                        },
+                        "reportCurrency": {
+                            "value": -3400.358076991979,
+                            "currency": "USD"
+                        }
+                    }
+                },
+                "cashflows": [
+                    {
+                        "paymentType": "Interest",
+                        "annualRate": {
+                            "value": 1.6642970964170452,
+                            "unit": "Percentage"
+                        },
+                        "discountFactor": 0.9958921951698521,
+                        "startDate": "2025-11-13",
+                        "endDate": "2026-02-13",
+                        "remainingNotional": 10000000.0,
+                        "interestRateType": "FixedRate",
+                        "zeroRate": {
+                            "value": 3.9860121804932147,
+                            "unit": "Percentage"
+                        },
+                        "date": {
+                            "dateType": "AdjustableDate",
+                            "date": "2026-02-25"
+                        },
+                        "amount": {
+                            "value": -42532.0369084356,
+                            "currency": "CNY"
+                        },
+                        "payer": "Party1",
+                        "receiver": "Party2",
+                        "occurrence": "Future"
+                    },
+                    {
+                        "paymentType": "Interest",
+                        "annualRate": {
+                            "value": 1.6642970964170452,
+                            "unit": "Percentage"
+                        },
+                        "discountFactor": 0.9906941313652193,
+                        "startDate": "2026-02-13",
+                        "endDate": "2026-05-13",
+                        "remainingNotional": 10000000.0,
+                        "interestRateType": "FixedRate",
+                        "zeroRate": {
+                            "value": 3.879616331029778,
+                            "unit": "Percentage"
+                        },
+                        "date": {
+                            "dateType": "AdjustableDate",
+                            "date": "2026-05-15"
+                        },
+                        "amount": {
+                            "value": -41145.122661421396,
+                            "currency": "CNY"
+                        },
+                        "payer": "Party1",
+                        "receiver": "Party2",
+                        "occurrence": "Future"
+                    },
+                    {
+                        "paymentType": "Interest",
+                        "annualRate": {
+                            "value": 1.6642970964170452,
+                            "unit": "Percentage"
+                        },
+                        "discountFactor": 0.9862794391389565,
+                        "startDate": "2026-05-13",
+                        "endDate": "2026-08-13",
+                        "remainingNotional": 10000000.0,
+                        "interestRateType": "FixedRate",
+                        "zeroRate": {
+                            "value": 3.7619344217103112,
+                            "unit": "Percentage"
+                        },
+                        "date": {
+                            "dateType": "AdjustableDate",
+                            "date": "2026-08-17"
+                        },
+                        "amount": {
+                            "value": -42532.0369084356,
+                            "currency": "CNY"
+                        },
+                        "payer": "Party1",
+                        "receiver": "Party2",
+                        "occurrence": "Future"
+                    },
+                    {
+                        "paymentType": "Interest",
+                        "annualRate": {
+                            "value": 1.6642970964170452,
+                            "unit": "Percentage"
+                        },
+                        "discountFactor": 0.9820971223037155,
+                        "startDate": "2026-08-13",
+                        "endDate": "2026-11-13",
+                        "remainingNotional": 10000000.0,
+                        "interestRateType": "FixedRate",
+                        "zeroRate": {
+                            "value": 3.6515448854283594,
+                            "unit": "Percentage"
+                        },
+                        "date": {
+                            "dateType": "AdjustableDate",
+                            "date": "2026-11-17"
+                        },
+                        "amount": {
+                            "value": -42532.0369084356,
+                            "currency": "CNY"
+                        },
+                        "payer": "Party1",
+                        "receiver": "Party2",
+                        "occurrence": "Future"
+                    },
+                    {
+                        "paymentType": "Interest",
+                        "annualRate": {
+                            "value": 1.6642970964170452,
+                            "unit": "Percentage"
+                        },
+                        "discountFactor": 0.9780178944584826,
+                        "startDate": "2026-11-13",
+                        "endDate": "2027-02-16",
+                        "remainingNotional": 10000000.0,
+                        "interestRateType": "FixedRate",
+                        "zeroRate": {
+                            "value": 3.5663682549031517,
+                            "unit": "Percentage"
+                        },
+                        "date": {
+                            "dateType": "AdjustableDate",
+                            "date": "2027-02-17"
+                        },
+                        "amount": {
+                            "value": -43918.9511554498,
+                            "currency": "CNY"
+                        },
+                        "payer": "Party1",
+                        "receiver": "Party2",
+                        "occurrence": "Future"
+                    },
+                    {
+                        "paymentType": "Interest",
+                        "annualRate": {
+                            "value": 1.6642970964170452,
+                            "unit": "Percentage"
+                        },
+                        "discountFactor": 0.9741057658431467,
+                        "startDate": "2027-02-16",
+                        "endDate": "2027-05-13",
+                        "remainingNotional": 10000000.0,
+                        "interestRateType": "FixedRate",
+                        "zeroRate": {
+                            "value": 3.5019559406044065,
+                            "unit": "Percentage"
+                        },
+                        "date": {
+                            "dateType": "AdjustableDate",
+                            "date": "2027-05-17"
+                        },
+                        "amount": {
+                            "value": -39758.20841440719,
+                            "currency": "CNY"
+                        },
+                        "payer": "Party1",
+                        "receiver": "Party2",
+                        "occurrence": "Future"
+                    },
+                    {
+                        "paymentType": "Interest",
+                        "annualRate": {
+                            "value": 1.6642970964170452,
+                            "unit": "Percentage"
+                        },
+                        "discountFactor": 0.9696104168149897,
+                        "startDate": "2027-05-13",
+                        "endDate": "2027-08-13",
+                        "remainingNotional": 10000000.0,
+                        "interestRateType": "FixedRate",
+                        "zeroRate": {
+                            "value": 3.455925460249465,
+                            "unit": "Percentage"
+                        },
+                        "date": {
+                            "dateType": "AdjustableDate",
+                            "date": "2027-08-17"
+                        },
+                        "amount": {
+                            "value": -42532.0369084356,
+                            "currency": "CNY"
+                        },
+                        "payer": "Party1",
+                        "receiver": "Party2",
+                        "occurrence": "Future"
+                    },
+                    {
+                        "paymentType": "Interest",
+                        "annualRate": {
+                            "value": 1.6642970964170452,
+                            "unit": "Percentage"
+                        },
+                        "discountFactor": 0.9642277248606176,
+                        "startDate": "2027-08-13",
+                        "endDate": "2027-11-15",
+                        "remainingNotional": 0.0,
+                        "interestRateType": "FixedRate",
+                        "zeroRate": {
+                            "value": 3.425691175143175,
+                            "unit": "Percentage"
+                        },
+                        "date": {
+                            "dateType": "AdjustableDate",
+                            "date": "2027-11-16"
+                        },
+                        "amount": {
+                            "value": -43456.64640644507,
+                            "currency": "CNY"
+                        },
+                        "payer": "Party1",
+                        "receiver": "Party2",
+                        "occurrence": "Future"
+                    },
+                    {
+                        "paymentType": "Principal",
+                        "annualRate": {
+                            "value": 0.0,
+                            "unit": "Percentage"
+                        },
+                        "startDate": "2025-11-13",
+                        "endDate": "2027-11-15",
+                        "remainingNotional": 0.0,
+                        "date": {
+                            "dateType": "AdjustableDate",
+                            "date": "2027-11-16"
+                        },
+                        "amount": {
+                            "value": -10000000.0,
+                            "currency": "CNY"
+                        },
+                        "payer": "Party1",
+                        "receiver": "Party2",
+                        "occurrence": "Future"
+                    }
+                ]
+            },
+            "secondLeg": {
+                "description": {
+                    "legTag": "ReceivedLeg",
+                    "legDescription": "Receive USD Quarterly +0bp SOFR",
+                    "interestType": "Float",
+                    "currency": "USD",
+                    "startDate": "2025-11-13",
+                    "endDate": "2027-11-15",
+                    "index": "SOFR"
+                },
+                "valuation": {
+                    "accrued": {
+                        "value": 0.0,
+                        "percent": 0.0,
+                        "dealCurrency": {
+                            "value": 0.0,
+                            "currency": "USD"
+                        },
+                        "reportCurrency": {
+                            "value": 0.0,
+                            "currency": "USD"
+                        }
+                    },
+                    "marketValue": {
+                        "value": 1408848.188512732,
+                        "dealCurrency": {
+                            "value": 1408848.188512732,
+                            "currency": "USD"
+                        },
+                        "reportCurrency": {
+                            "value": 1408848.188512732,
+                            "currency": "USD"
+                        }
+                    },
+                    "cleanMarketValue": {
+                        "value": 1408848.188512732,
+                        "dealCurrency": {
+                            "value": 1408848.188512732,
+                            "currency": "USD"
+                        },
+                        "reportCurrency": {
+                            "value": 1408848.188512732,
+                            "currency": "USD"
+                        }
+                    }
+                },
+                "risk": {
+                    "duration": {
+                        "value": 0.28493150684931506
+                    },
+                    "modifiedDuration": {
+                        "value": 0.0037416907018234646
+                    },
+                    "benchmarkHedgeNotional": {
+                        "value": 0.0,
+                        "currency": "USD"
+                    },
+                    "annuity": {
+                        "value": 0.0,
+                        "dealCurrency": {
+                            "value": 0.0,
+                            "currency": "USD"
+                        },
+                        "reportCurrency": {
+                            "value": 0.0,
+                            "currency": "USD"
+                        }
+                    },
+                    "dv01": {
+                        "value": 0.5271474167238921,
+                        "bp": 0.0037412875565925627,
+                        "dealCurrency": {
+                            "value": 0.5271474167238921,
+                            "currency": "USD"
+                        },
+                        "reportCurrency": {
+                            "value": 0.5271474167238921,
+                            "currency": "USD"
+                        }
+                    },
+                    "pv01": {
+                        "value": 0.5271474167238921,
+                        "bp": 0.0037412875565925627,
+                        "dealCurrency": {
+                            "value": 0.5271474167238921,
+                            "currency": "USD"
+                        },
+                        "reportCurrency": {
+                            "value": 0.5271474167238921,
+                            "currency": "USD"
+                        }
+                    },
+                    "br01": {
+                        "value": 0.0,
+                        "dealCurrency": {
+                            "value": 0.0,
+                            "currency": "USD"
+                        },
+                        "reportCurrency": {
+                            "value": 0.0,
+                            "currency": "USD"
+                        }
+                    }
+                },
+                "cashflows": [
+                    {
+                        "paymentType": "Interest",
+                        "annualRate": {
+                            "value": 3.8887580560096002,
+                            "unit": "Percentage"
+                        },
+                        "discountFactor": 0.9889248940693487,
+                        "startDate": "2025-11-13",
+                        "endDate": "2026-02-13",
+                        "remainingNotional": 1409000.0,
+                        "interestRateType": "FloatingRate",
+                        "zeroRate": {
+                            "value": 3.9860121804932147,
+                            "unit": "Percentage"
+                        },
+                        "indexFixings": [
+                            {
+                                "accrualEndDate": "2025-11-14",
+                                "accrualStartDate": "2025-11-13",
+                                "couponRate": {
+                                    "value": 4.0,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2025-11-13",
+                                "forwardSource": "Fixing",
+                                "referenceRate": {
+                                    "value": 4.0,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2025-11-17",
+                                "accrualStartDate": "2025-11-14",
+                                "couponRate": {
+                                    "value": 3.9735575,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2025-11-14",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.9735575,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2025-11-18",
+                                "accrualStartDate": "2025-11-17",
+                                "couponRate": {
+                                    "value": 3.9544263,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2025-11-17",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.9544263,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2025-11-19",
+                                "accrualStartDate": "2025-11-18",
+                                "couponRate": {
+                                    "value": 3.950976,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2025-11-18",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.950976,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2025-11-20",
+                                "accrualStartDate": "2025-11-19",
+                                "couponRate": {
+                                    "value": 3.9510653,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2025-11-19",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.9510653,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2025-11-21",
+                                "accrualStartDate": "2025-11-20",
+                                "couponRate": {
+                                    "value": 3.9546962,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2025-11-20",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.9546962,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2025-11-24",
+                                "accrualStartDate": "2025-11-21",
+                                "couponRate": {
+                                    "value": 3.9742088,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2025-11-21",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.9742088,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2025-11-25",
+                                "accrualStartDate": "2025-11-24",
+                                "couponRate": {
+                                    "value": 4.0033135,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2025-11-24",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 4.0033135,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2025-11-26",
+                                "accrualStartDate": "2025-11-25",
+                                "couponRate": {
+                                    "value": 4.016566,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2025-11-25",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 4.016566,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2025-11-28",
+                                "accrualStartDate": "2025-11-26",
+                                "couponRate": {
+                                    "value": 4.027546,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2025-11-26",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 4.027546,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2025-12-01",
+                                "accrualStartDate": "2025-11-28",
+                                "couponRate": {
+                                    "value": 4.022868,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2025-11-28",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 4.022868,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2025-12-02",
+                                "accrualStartDate": "2025-12-01",
+                                "couponRate": {
+                                    "value": 4.0011177,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2025-12-01",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 4.0011177,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2025-12-03",
+                                "accrualStartDate": "2025-12-02",
+                                "couponRate": {
+                                    "value": 3.9877803,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2025-12-02",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.9877803,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2025-12-04",
+                                "accrualStartDate": "2025-12-03",
+                                "couponRate": {
+                                    "value": 3.9752522,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2025-12-03",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.9752522,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2025-12-05",
+                                "accrualStartDate": "2025-12-04",
+                                "couponRate": {
+                                    "value": 3.9635334,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2025-12-04",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.9635334,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2025-12-08",
+                                "accrualStartDate": "2025-12-05",
+                                "couponRate": {
+                                    "value": 3.943228,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2025-12-05",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.943228,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2025-12-09",
+                                "accrualStartDate": "2025-12-08",
+                                "couponRate": {
+                                    "value": 3.9247608,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2025-12-08",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.9247608,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2025-12-10",
+                                "accrualStartDate": "2025-12-09",
+                                "couponRate": {
+                                    "value": 3.917095,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2025-12-09",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.917095,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2025-12-11",
+                                "accrualStartDate": "2025-12-10",
+                                "couponRate": {
+                                    "value": 3.910241,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2025-12-10",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.910241,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2025-12-12",
+                                "accrualStartDate": "2025-12-11",
+                                "couponRate": {
+                                    "value": 3.9041986,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2025-12-11",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.9041986,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2025-12-15",
+                                "accrualStartDate": "2025-12-12",
+                                "couponRate": {
+                                    "value": 3.8952444,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2025-12-12",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.8952444,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2025-12-16",
+                                "accrualStartDate": "2025-12-15",
+                                "couponRate": {
+                                    "value": 3.8881576,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2025-12-15",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.8881576,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2025-12-17",
+                                "accrualStartDate": "2025-12-16",
+                                "couponRate": {
+                                    "value": 3.886181,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2025-12-16",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.886181,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2025-12-18",
+                                "accrualStartDate": "2025-12-17",
+                                "couponRate": {
+                                    "value": 3.88487,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2025-12-17",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.88487,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2025-12-19",
+                                "accrualStartDate": "2025-12-18",
+                                "couponRate": {
+                                    "value": 3.88363,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2025-12-18",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.88363,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2025-12-22",
+                                "accrualStartDate": "2025-12-19",
+                                "couponRate": {
+                                    "value": 3.881311,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2025-12-19",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.881311,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2025-12-23",
+                                "accrualStartDate": "2025-12-22",
+                                "couponRate": {
+                                    "value": 3.877897,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2025-12-22",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.877897,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2025-12-24",
+                                "accrualStartDate": "2025-12-23",
+                                "couponRate": {
+                                    "value": 3.8762703,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2025-12-23",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.8762703,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2025-12-26",
+                                "accrualStartDate": "2025-12-24",
+                                "couponRate": {
+                                    "value": 3.8738835,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2025-12-24",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.8738835,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2025-12-29",
+                                "accrualStartDate": "2025-12-26",
+                                "couponRate": {
+                                    "value": 3.8693776,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2025-12-26",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.8693776,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2025-12-30",
+                                "accrualStartDate": "2025-12-29",
+                                "couponRate": {
+                                    "value": 3.8648806,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2025-12-29",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.8648806,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2025-12-31",
+                                "accrualStartDate": "2025-12-30",
+                                "couponRate": {
+                                    "value": 3.8627105,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2025-12-30",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.8627105,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2026-01-05",
+                                "accrualStartDate": "2025-12-31",
+                                "couponRate": {
+                                    "value": 3.856482,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2025-12-31",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.856482,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2026-01-06",
+                                "accrualStartDate": "2026-01-05",
+                                "couponRate": {
+                                    "value": 3.848057,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2026-01-05",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.848057,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2026-01-07",
+                                "accrualStartDate": "2026-01-06",
+                                "couponRate": {
+                                    "value": 3.8453422,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2026-01-06",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.8453422,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2026-01-08",
+                                "accrualStartDate": "2026-01-07",
+                                "couponRate": {
+                                    "value": 3.8425493,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2026-01-07",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.8425493,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2026-01-09",
+                                "accrualStartDate": "2026-01-08",
+                                "couponRate": {
+                                    "value": 3.8396785,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2026-01-08",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.8396785,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2026-01-12",
+                                "accrualStartDate": "2026-01-09",
+                                "couponRate": {
+                                    "value": 3.834085,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2026-01-09",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.834085,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2026-01-13",
+                                "accrualStartDate": "2026-01-12",
+                                "couponRate": {
+                                    "value": 3.8274148,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2026-01-12",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.8274148,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2026-01-14",
+                                "accrualStartDate": "2026-01-13",
+                                "couponRate": {
+                                    "value": 3.8241537,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2026-01-13",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.8241537,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2026-01-15",
+                                "accrualStartDate": "2026-01-14",
+                                "couponRate": {
+                                    "value": 3.8208141,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2026-01-14",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.8208141,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2026-01-16",
+                                "accrualStartDate": "2026-01-15",
+                                "couponRate": {
+                                    "value": 3.8173966,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2026-01-15",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.8173966,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2026-01-20",
+                                "accrualStartDate": "2026-01-16",
+                                "couponRate": {
+                                    "value": 3.8090656,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2026-01-16",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.8090656,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2026-01-21",
+                                "accrualStartDate": "2026-01-20",
+                                "couponRate": {
+                                    "value": 3.7991688,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2026-01-20",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.7991688,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2026-01-22",
+                                "accrualStartDate": "2026-01-21",
+                                "couponRate": {
+                                    "value": 3.7954895,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2026-01-21",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.7954895,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2026-01-23",
+                                "accrualStartDate": "2026-01-22",
+                                "couponRate": {
+                                    "value": 3.7919405,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2026-01-22",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.7919405,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2026-01-26",
+                                "accrualStartDate": "2026-01-23",
+                                "couponRate": {
+                                    "value": 3.7856736,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2026-01-23",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.7856736,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2026-01-27",
+                                "accrualStartDate": "2026-01-26",
+                                "couponRate": {
+                                    "value": 3.7790449,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2026-01-26",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.7790449,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2026-01-28",
+                                "accrualStartDate": "2026-01-27",
+                                "couponRate": {
+                                    "value": 3.7761467,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2026-01-27",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.7761467,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2026-01-29",
+                                "accrualStartDate": "2026-01-28",
+                                "couponRate": {
+                                    "value": 3.7733786,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2026-01-28",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.7733786,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2026-01-30",
+                                "accrualStartDate": "2026-01-29",
+                                "couponRate": {
+                                    "value": 3.770741,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2026-01-29",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.770741,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2026-02-02",
+                                "accrualStartDate": "2026-01-30",
+                                "couponRate": {
+                                    "value": 3.766295,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2026-01-30",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.766295,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2026-02-03",
+                                "accrualStartDate": "2026-02-02",
+                                "couponRate": {
+                                    "value": 3.761496,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2026-02-02",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.761496,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2026-02-04",
+                                "accrualStartDate": "2026-02-03",
+                                "couponRate": {
+                                    "value": 3.7595115,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2026-02-03",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.7595115,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2026-02-05",
+                                "accrualStartDate": "2026-02-04",
+                                "couponRate": {
+                                    "value": 3.7576575,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2026-02-04",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.7576575,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2026-02-06",
+                                "accrualStartDate": "2026-02-05",
+                                "couponRate": {
+                                    "value": 3.7559345,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2026-02-05",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.7559345,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2026-02-09",
+                                "accrualStartDate": "2026-02-06",
+                                "couponRate": {
+                                    "value": 3.7533157,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2026-02-06",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.7533157,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2026-02-10",
+                                "accrualStartDate": "2026-02-09",
+                                "couponRate": {
+                                    "value": 3.750351,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2026-02-09",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.750351,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2026-02-11",
+                                "accrualStartDate": "2026-02-10",
+                                "couponRate": {
+                                    "value": 3.7492826,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2026-02-10",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.7492826,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2026-02-12",
+                                "accrualStartDate": "2026-02-11",
+                                "couponRate": {
+                                    "value": 3.7483454,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2026-02-11",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.7483454,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            },
+                            {
+                                "accrualEndDate": "2026-02-13",
+                                "accrualStartDate": "2026-02-12",
+                                "couponRate": {
+                                    "value": 3.7475393,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2026-02-12",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.7475393,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            }
+                        ],
+                        "date": {
+                            "dateType": "AdjustableDate",
+                            "date": "2026-02-25"
+                        },
+                        "amount": {
+                            "value": 14002.553591233678,
+                            "currency": "USD"
+                        },
+                        "payer": "Party2",
+                        "receiver": "Party1",
+                        "occurrence": "Projected"
+                    },
+                    {
+                        "paymentType": "Interest",
+                        "annualRate": {
+                            "value": 3.6556111167865,
+                            "unit": "Percentage"
+                        },
+                        "discountFactor": 0.9810975410574512,
+                        "startDate": "2026-02-13",
+                        "endDate": "2026-05-13",
+                        "remainingNotional": 1409000.0,
+                        "interestRateType": "FloatingRate",
+                        "zeroRate": {
+                            "value": 3.879616331029778,
+                            "unit": "Percentage"
+                        },
+                        "indexFixings": [
+                            {
+                                "accrualEndDate": "2026-05-13",
+                                "accrualStartDate": "2026-02-13",
+                                "couponRate": {
+                                    "value": 3.655611,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2026-02-13",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.655611,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            }
+                        ],
+                        "date": {
+                            "dateType": "AdjustableDate",
+                            "date": "2026-05-15"
+                        },
+                        "amount": {
+                            "value": 12733.813601559552,
+                            "currency": "USD"
+                        },
+                        "payer": "Party2",
+                        "receiver": "Party1",
+                        "occurrence": "Projected"
+                    },
+                    {
+                        "paymentType": "Interest",
+                        "annualRate": {
+                            "value": 3.4469940052623,
+                            "unit": "Percentage"
+                        },
+                        "discountFactor": 0.9723635054380918,
+                        "startDate": "2026-05-13",
+                        "endDate": "2026-08-13",
+                        "remainingNotional": 1409000.0,
+                        "interestRateType": "FloatingRate",
+                        "zeroRate": {
+                            "value": 3.7619344217103112,
+                            "unit": "Percentage"
+                        },
+                        "indexFixings": [
+                            {
+                                "accrualEndDate": "2026-08-13",
+                                "accrualStartDate": "2026-05-13",
+                                "couponRate": {
+                                    "value": 3.446994,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2026-05-13",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.446994,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            }
+                        ],
+                        "date": {
+                            "dateType": "AdjustableDate",
+                            "date": "2026-08-17"
+                        },
+                        "amount": {
+                            "value": 12411.859414281704,
+                            "currency": "USD"
+                        },
+                        "payer": "Party2",
+                        "receiver": "Party1",
+                        "occurrence": "Projected"
+                    },
+                    {
+                        "paymentType": "Interest",
+                        "annualRate": {
+                            "value": 3.2405580091219,
+                            "unit": "Percentage"
+                        },
+                        "discountFactor": 0.9643918400693005,
+                        "startDate": "2026-08-13",
+                        "endDate": "2026-11-13",
+                        "remainingNotional": 1409000.0,
+                        "interestRateType": "FloatingRate",
+                        "zeroRate": {
+                            "value": 3.6515448854283594,
+                            "unit": "Percentage"
+                        },
+                        "indexFixings": [
+                            {
+                                "accrualEndDate": "2026-11-13",
+                                "accrualStartDate": "2026-08-13",
+                                "couponRate": {
+                                    "value": 3.240558,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2026-08-13",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.240558,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            }
+                        ],
+                        "date": {
+                            "dateType": "AdjustableDate",
+                            "date": "2026-11-17"
+                        },
+                        "amount": {
+                            "value": 11668.529266845935,
+                            "currency": "USD"
+                        },
+                        "payer": "Party2",
+                        "receiver": "Party1",
+                        "occurrence": "Projected"
+                    },
+                    {
+                        "paymentType": "Interest",
+                        "annualRate": {
+                            "value": 3.1467890952525,
+                            "unit": "Percentage"
+                        },
+                        "discountFactor": 0.9567060356411288,
+                        "startDate": "2026-11-13",
+                        "endDate": "2027-02-16",
+                        "remainingNotional": 1409000.0,
+                        "interestRateType": "FloatingRate",
+                        "zeroRate": {
+                            "value": 3.5663682549031517,
+                            "unit": "Percentage"
+                        },
+                        "indexFixings": [
+                            {
+                                "accrualEndDate": "2027-02-16",
+                                "accrualStartDate": "2026-11-13",
+                                "couponRate": {
+                                    "value": 3.146789,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2026-11-13",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.146789,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            }
+                        ],
+                        "date": {
+                            "dateType": "AdjustableDate",
+                            "date": "2027-02-17"
+                        },
+                        "amount": {
+                            "value": 11700.373731806207,
+                            "currency": "USD"
+                        },
+                        "payer": "Party2",
+                        "receiver": "Party1",
+                        "occurrence": "Projected"
+                    },
+                    {
+                        "paymentType": "Interest",
+                        "annualRate": {
+                            "value": 3.0886254243118003,
+                            "unit": "Percentage"
+                        },
+                        "discountFactor": 0.9494558552666258,
+                        "startDate": "2027-02-16",
+                        "endDate": "2027-05-13",
+                        "remainingNotional": 1409000.0,
+                        "interestRateType": "FloatingRate",
+                        "zeroRate": {
+                            "value": 3.5019559406044065,
+                            "unit": "Percentage"
+                        },
+                        "indexFixings": [
+                            {
+                                "accrualEndDate": "2027-05-13",
+                                "accrualStartDate": "2027-02-16",
+                                "couponRate": {
+                                    "value": 3.0886254,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2027-02-16",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.0886254,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            }
+                        ],
+                        "date": {
+                            "dateType": "AdjustableDate",
+                            "date": "2027-05-17"
+                        },
+                        "amount": {
+                            "value": 10396.14158793217,
+                            "currency": "USD"
+                        },
+                        "payer": "Party2",
+                        "receiver": "Party1",
+                        "occurrence": "Projected"
+                    },
+                    {
+                        "paymentType": "Interest",
+                        "annualRate": {
+                            "value": 3.0997703670087002,
+                            "unit": "Percentage"
+                        },
+                        "discountFactor": 0.9419909253090666,
+                        "startDate": "2027-05-13",
+                        "endDate": "2027-08-13",
+                        "remainingNotional": 1409000.0,
+                        "interestRateType": "FloatingRate",
+                        "zeroRate": {
+                            "value": 3.455925460249465,
+                            "unit": "Percentage"
+                        },
+                        "indexFixings": [
+                            {
+                                "accrualEndDate": "2027-08-13",
+                                "accrualStartDate": "2027-05-13",
+                                "couponRate": {
+                                    "value": 3.0997703,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2027-05-13",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.0997703,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            }
+                        ],
+                        "date": {
+                            "dateType": "AdjustableDate",
+                            "date": "2027-08-17"
+                        },
+                        "amount": {
+                            "value": 11161.584253738994,
+                            "currency": "USD"
+                        },
+                        "payer": "Party2",
+                        "receiver": "Party1",
+                        "occurrence": "Projected"
+                    },
+                    {
+                        "paymentType": "Interest",
+                        "annualRate": {
+                            "value": 3.1306320969066,
+                            "unit": "Percentage"
+                        },
+                        "discountFactor": 0.9345938148565297,
+                        "startDate": "2027-08-13",
+                        "endDate": "2027-11-15",
+                        "remainingNotional": 0.0,
+                        "interestRateType": "FloatingRate",
+                        "zeroRate": {
+                            "value": 3.425691175143175,
+                            "unit": "Percentage"
+                        },
+                        "indexFixings": [
+                            {
+                                "accrualEndDate": "2027-11-15",
+                                "accrualStartDate": "2027-08-13",
+                                "couponRate": {
+                                    "value": 3.1306322,
+                                    "unit": "Percentage"
+                                },
+                                "fixingDate": "2027-08-13",
+                                "forwardSource": "ZcCurve",
+                                "referenceRate": {
+                                    "value": 3.1306322,
+                                    "unit": "Percentage"
+                                },
+                                "spreadBp": 0.0
+                            }
+                        ],
+                        "date": {
+                            "dateType": "AdjustableDate",
+                            "date": "2027-11-16"
+                        },
+                        "amount": {
+                            "value": 11517.769408524766,
+                            "currency": "USD"
+                        },
+                        "payer": "Party2",
+                        "receiver": "Party1",
+                        "occurrence": "Projected"
+                    },
+                    {
+                        "paymentType": "Principal",
+                        "annualRate": {
+                            "value": 0.0,
+                            "unit": "Percentage"
+                        },
+                        "startDate": "2025-11-13",
+                        "endDate": "2027-11-15",
+                        "remainingNotional": 0.0,
+                        "date": {
+                            "dateType": "AdjustableDate",
+                            "date": "2027-11-16"
+                        },
+                        "amount": {
+                            "value": 1409000.0,
+                            "currency": "USD"
+                        },
+                        "payer": "Party2",
+                        "receiver": "Party1",
+                        "occurrence": "Future"
+                    }
+                ]
+            }
+        }
+    ],
+    "marketData": {
+        "irCurves": [
+            {
+                "curve": {
+                    "zcType": "Rate",
+                    "zcUnit": "Percentage",
+                    "points": [
+                        {
+                            "date": "2025-11-13",
+                            "value": 1.1151245464758874
+                        },
+                        {
+                            "date": "2025-11-17",
+                            "value": 1.1151245464758874
+                        },
+                        {
+                            "date": "2025-11-24",
+                            "value": 0.7821231248155369
+                        },
+                        {
+                            "date": "2025-12-17",
+                            "value": 1.3809432896825236
+                        },
+                        {
+                            "date": "2026-01-20",
+                            "value": 1.6821056242691146
+                        },
+                        {
+                            "date": "2026-02-24",
+                            "value": 1.4562980032925665
+                        },
+                        {
+                            "date": "2026-05-18",
+                            "value": 1.8919089532739575
+                        },
+                        {
+                            "date": "2026-08-17",
+                            "value": 1.8371329873996922
+                        },
+                        {
+                            "date": "2026-11-17",
+                            "value": 1.8029855823647578
+                        },
+                        {
+                            "date": "2027-11-17",
+                            "value": 1.8314430836908313
+                        },
+                        {
+                            "date": "2028-11-17",
+                            "value": 2.322909183756394
+                        },
+                        {
+                            "date": "2029-11-19",
+                            "value": 2.6082030985476123
+                        },
+                        {
+                            "date": "2030-11-18",
+                            "value": 2.8096133138341806
+                        },
+                        {
+                            "date": "2031-11-17",
+                            "value": 2.972216018338769
+                        },
+                        {
+                            "date": "2032-11-17",
+                            "value": 3.1122437720206397
+                        },
+                        {
+                            "date": "2033-11-17",
+                            "value": 3.2332993483620953
+                        },
+                        {
+                            "date": "2034-11-17",
+                            "value": 3.340998203846568
+                        },
+                        {
+                            "date": "2035-11-19",
+                            "value": 3.4408794569666057
+                        },
+                        {
+                            "date": "2037-11-17",
+                            "value": 3.618967745210111
+                        },
+                        {
+                            "date": "2040-11-19",
+                            "value": 3.823377779410775
+                        },
+                        {
+                            "date": "2045-11-17",
+                            "value": 4.002104016475694
+                        },
+                        {
+                            "date": "2050-11-17",
+                            "value": 4.02808489410269
+                        },
+                        {
+                            "date": "2055-11-17",
+                            "value": 3.9774792787588
+                        },
+                        {
+                            "date": "2060-11-17",
+                            "value": 3.8897683780643177
+                        },
+                        {
+                            "date": "2065-11-17",
+                            "value": 3.7749447764227506
+                        },
+                        {
+                            "date": "2070-11-17",
+                            "value": 3.6466068575558674
+                        },
+                        {
+                            "date": "2075-11-18",
+                            "value": 3.533710740733609
+                        }
+                    ]
+                }
+            },
+            {
+                "curve": {
+                    "zcType": "Rate",
+                    "zcUnit": "Percentage",
+                    "points": [
+                        {
+                            "date": "2025-11-13",
+                            "value": 4.138681688564172
+                        },
+                        {
+                            "date": "2025-11-14",
+                            "value": 4.138681688564172
+                        },
+                        {
+                            "date": "2025-11-24",
+                            "value": 4.105271293263146
+                        },
+                        {
+                            "date": "2025-12-01",
+                            "value": 4.126577118497066
+                        },
+                        {
+                            "date": "2025-12-17",
+                            "value": 4.09723010599925
+                        },
+                        {
+                            "date": "2026-01-20",
+                            "value": 4.039218667015287
+                        },
+                        {
+                            "date": "2026-02-17",
+                            "value": 3.99585472960049
+                        },
+                        {
+                            "date": "2026-03-17",
+                            "value": 3.962091929118783
+                        },
+                        {
+                            "date": "2026-04-17",
+                            "value": 3.9172392402654355
+                        },
+                        {
+                            "date": "2026-05-18",
+                            "value": 3.876333394227238
+                        },
+                        {
+                            "date": "2026-06-17",
+                            "value": 3.845679311558392
+                        },
+                        {
+                            "date": "2026-07-17",
+                            "value": 3.8027836398169645
+                        },
+                        {
+                            "date": "2026-08-17",
+                            "value": 3.7619344217103112
+                        },
+                        {
+                            "date": "2026-09-17",
+                            "value": 3.724347847031617
+                        },
+                        {
+                            "date": "2026-10-19",
+                            "value": 3.682747791178609
+                        },
+                        {
+                            "date": "2026-11-17",
+                            "value": 3.6515448854283594
+                        },
+                        {
+                            "date": "2027-05-17",
+                            "value": 3.5019559406044065
+                        },
+                        {
+                            "date": "2027-11-17",
+                            "value": 3.4254254574565213
+                        },
+                        {
+                            "date": "2028-11-17",
+                            "value": 3.3898744961094573
+                        },
+                        {
+                            "date": "2029-11-19",
+                            "value": 3.4092509562105633
+                        },
+                        {
+                            "date": "2030-11-18",
+                            "value": 3.4520890191183318
+                        },
+                        {
+                            "date": "2031-11-17",
+                            "value": 3.50867048049035
+                        },
+                        {
+                            "date": "2032-11-17",
+                            "value": 3.5726363454522403
+                        },
+                        {
+                            "date": "2033-11-17",
+                            "value": 3.636582384491427
+                        },
+                        {
+                            "date": "2034-11-17",
+                            "value": 3.699822861601021
+                        },
+                        {
+                            "date": "2035-11-19",
+                            "value": 3.7639400009104484
+                        },
+                        {
+                            "date": "2037-11-17",
+                            "value": 3.8887753105109724
+                        },
+                        {
+                            "date": "2040-11-19",
+                            "value": 4.0395538885487525
+                        },
+                        {
+                            "date": "2045-11-17",
+                            "value": 4.164561955794577
+                        },
+                        {
+                            "date": "2050-11-17",
+                            "value": 4.158077665494941
+                        },
+                        {
+                            "date": "2055-11-17",
+                            "value": 4.085750532650856
+                        },
+                        {
+                            "date": "2065-11-17",
+                            "value": 3.8559869000427627
+                        },
+                        {
+                            "date": "2075-11-18",
+                            "value": 3.59838867818012
+                        }
+                    ],
+                    "indexReference": "LSEG/USD_SOFR_ON"
+                }
+            }
+        ]
+    }
+}
+</pre></div></div>
+</div>
+</section>
+<section id="Display-NDCCS-IR-curves">
+<h2>Display NDCCS IR curves<a class="headerlink" href="#Display-NDCCS-IR-curves" title="Link to this heading">#</a></h2>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Create figure</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+
+<span class="k">for</span> <span class="n">ir_curve</span> <span class="ow">in</span> <span class="n">valuation_response</span><span class="o">.</span><span class="n">market_data</span><span class="o">.</span><span class="n">ir_curves</span><span class="p">:</span>
+    <span class="n">dates</span> <span class="o">=</span> <span class="p">[</span><span class="n">point</span><span class="o">.</span><span class="n">date</span> <span class="k">for</span> <span class="n">point</span> <span class="ow">in</span> <span class="n">ir_curve</span><span class="o">.</span><span class="n">curve</span><span class="o">.</span><span class="n">points</span><span class="p">]</span>
+    <span class="n">rates</span> <span class="o">=</span> <span class="p">[</span><span class="n">point</span><span class="o">.</span><span class="n">value</span> <span class="k">for</span> <span class="n">point</span> <span class="ow">in</span> <span class="n">ir_curve</span><span class="o">.</span><span class="n">curve</span><span class="o">.</span><span class="n">points</span><span class="p">]</span>
+
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">dates</span><span class="p">,</span> <span class="n">rates</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">'o'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">ir_curve</span><span class="o">.</span><span class="n">curve</span><span class="o">.</span><span class="n">index_reference</span><span class="p">)</span>
+
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'Date'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'Rate (%)'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'IR Curves'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xticks</span><span class="p">(</span><span class="n">rotation</span><span class="o">=</span><span class="mi">45</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../../_images/notebooks_lfa_ir-swaps_workflows_6_non_deliverable_swap_valuation_19_0.png" src="../../../../_images/notebooks_lfa_ir-swaps_workflows_6_non_deliverable_swap_valuation_19_0.png"/>
+</div>
+</div>
+</section>
+</section>
+</article>
+<footer class="prev-next-footer d-print-none">
+<div class="prev-next-area">
+<a class="left-prev" href="5_cross_currency_swap_valuation.html" title="previous page">
+<i class="fa-solid fa-angle-left"></i>
+<div class="prev-next-info">
+<p class="prev-next-subtitle">previous</p>
+<p class="prev-next-title">Valuing Cross Currency Basis Swaps (fixed to float)</p>
+</div>
+</a>
+<a class="right-next" href="7_IR_Vanilla_Swaps_OTC.html" title="next page">
+<div class="prev-next-info">
+<p class="prev-next-subtitle">next</p>
+<p class="prev-next-title">Interest Rate Vanilla Swaps</p>
+</div>
+<i class="fa-solid fa-angle-right"></i>
+</a>
+</div>
+</footer>
+</div>
+<dialog id="pst-secondary-sidebar-modal"></dialog>
+<div class="bd-sidebar-secondary bd-toc" id="pst-secondary-sidebar"><div class="sidebar-secondary-items sidebar-secondary__inner">
+<div class="sidebar-secondary-item"><div class="page-toc tocsection onthispage" id="pst-page-navigation-heading-2">
+<i class="fa-solid fa-list"></i> Contents
+  </div>
+<nav aria-labelledby="pst-page-navigation-heading-2" class="page-toc" id="pst-page-toc-nav">
+<ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Imports">Imports</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Template-based-setup-for-swap-valuation">Template-based setup for swap valuation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Editing-the-swap-template-to-fit-our-requirements">Editing the swap template to fit our requirements</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Solving-for-the-NDCCS-fixed-rate">Solving for the NDCCS fixed rate</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Visualize-NDCCS-valuation-response">Visualize NDCCS valuation response</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Display-NDCCS-IR-curves">Display NDCCS IR curves</a></li>
+</ul>
+</nav></div>
+</div></div>
+</div>
+<footer class="bd-footer-content">
+<div class="bd-footer-content__inner container">
+<div class="footer-item">
+<p class="component-author">
+By LSEG
+</p>
+</div>
+<div class="footer-item">
+<p class="copyright">
+    
+      © Copyright 2026, London Stock Exchange Group.
+      <br/>
+</p>
+</div>
+<div class="footer-item">
+</div>
+<div class="footer-item">
+</div>
+</div>
+</footer>
+</main>
+</div>
+</div>
+<!-- Scripts loaded after <body> so the DOM is not blocked -->
+<script defer="" src="../../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer="" src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+<footer class="bd-footer">
+</footer>
+</body>
+</html>

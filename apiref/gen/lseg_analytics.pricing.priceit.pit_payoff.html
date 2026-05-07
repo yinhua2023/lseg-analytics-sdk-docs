@@ -1,0 +1,1880 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>lseg_analytics.pricing.priceit.pit_payoff module &#8212; lseg-analytics-pricing 3.0.0b1 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-codeautolink.css?v=b2176991" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=d43f83be" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../_static/documentation_options.js?v=dc3f8073"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'apiref/gen/lseg_analytics.pricing.priceit.pit_payoff';</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="lseg_analytics.pricing.reference_data package" href="lseg_analytics.pricing.reference_data.html" />
+    <link rel="prev" title="lseg_analytics.pricing.priceit.pit_keywords module" href="lseg_analytics.pricing.priceit.pit_keywords.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/lseg-logo.webp" class="logo__image only-light" alt="lseg-analytics-pricing 3.0.0b1 documentation - Home"/>
+    <img src="../../_static/lseg-logo.webp" class="logo__image only-dark pst-js-only" alt="lseg-analytics-pricing 3.0.0b1 documentation - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../config.html">Configuration</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../../api.html">API Reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="lseg_analytics.pricing.async_handler.html">lseg_analytics.pricing.async_handler package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lseg_analytics.pricing.common.html">lseg_analytics.pricing.common package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lseg_analytics.pricing.delivery.html">lseg_analytics.pricing.delivery package</a></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="lseg_analytics.pricing.priceit.html">lseg_analytics.pricing.priceit package</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="lseg_analytics.pricing.priceit.pit_constants.html">lseg_analytics.pricing.priceit.pit_constants module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lseg_analytics.pricing.priceit.pit_enums.html">lseg_analytics.pricing.priceit.pit_enums module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lseg_analytics.pricing.priceit.pit_formula.html">lseg_analytics.pricing.priceit.pit_formula module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lseg_analytics.pricing.priceit.pit_formula_base.html">lseg_analytics.pricing.priceit.pit_formula_base module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lseg_analytics.pricing.priceit.pit_keywords.html">lseg_analytics.pricing.priceit.pit_keywords module</a></li>
+<li class="toctree-l3 current active"><a class="current reference internal" href="#">lseg_analytics.pricing.priceit.pit_payoff module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="lseg_analytics.pricing.reference_data.html">lseg_analytics.pricing.reference_data package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="lseg_analytics.pricing.reference_data.calendars.html">lseg_analytics.pricing.reference_data.calendars package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lseg_analytics.pricing.reference_data.floating_rate_indices.html">lseg_analytics.pricing.reference_data.floating_rate_indices package</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="lseg_analytics.pricing.market_data.html">lseg_analytics.pricing.market_data package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="lseg_analytics.pricing.market_data.commodities_curves.html">lseg_analytics.pricing.market_data.commodities_curves package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lseg_analytics.pricing.market_data.credit_curves.html">lseg_analytics.pricing.market_data.credit_curves package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lseg_analytics.pricing.market_data.eq_volatility.html">lseg_analytics.pricing.market_data.eq_volatility package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lseg_analytics.pricing.market_data.fx_forward_curves.html">lseg_analytics.pricing.market_data.fx_forward_curves package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lseg_analytics.pricing.market_data.fx_volatility.html">lseg_analytics.pricing.market_data.fx_volatility package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lseg_analytics.pricing.market_data.inflation_curves.html">lseg_analytics.pricing.market_data.inflation_curves package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lseg_analytics.pricing.market_data.interest_rate_curves.html">lseg_analytics.pricing.market_data.interest_rate_curves package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lseg_analytics.pricing.market_data.ipa_interest_rate_curves.html">lseg_analytics.pricing.market_data.ipa_interest_rate_curves package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lseg_analytics.pricing.market_data.ircaplet_volatility.html">lseg_analytics.pricing.market_data.ircaplet_volatility package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lseg_analytics.pricing.market_data.irswaption_volatility.html">lseg_analytics.pricing.market_data.irswaption_volatility package</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="lseg_analytics.pricing.instruments.html">lseg_analytics.pricing.instruments package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="lseg_analytics.pricing.instruments.bond.html">lseg_analytics.pricing.instruments.bond package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lseg_analytics.pricing.instruments.bond_future.html">lseg_analytics.pricing.instruments.bond_future package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lseg_analytics.pricing.instruments.cap_floor.html">lseg_analytics.pricing.instruments.cap_floor package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lseg_analytics.pricing.instruments.cds.html">lseg_analytics.pricing.instruments.cds package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lseg_analytics.pricing.instruments.forward_rate_agreement.html">lseg_analytics.pricing.instruments.forward_rate_agreement package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lseg_analytics.pricing.instruments.fx_forwards.html">lseg_analytics.pricing.instruments.fx_forwards package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lseg_analytics.pricing.instruments.fx_spots.html">lseg_analytics.pricing.instruments.fx_spots package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lseg_analytics.pricing.instruments.ir_swaps.html">lseg_analytics.pricing.instruments.ir_swaps package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lseg_analytics.pricing.instruments.loans.html">lseg_analytics.pricing.instruments.loans package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lseg_analytics.pricing.instruments.options.html">lseg_analytics.pricing.instruments.options package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lseg_analytics.pricing.instruments.repo.html">lseg_analytics.pricing.instruments.repo package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lseg_analytics.pricing.instruments.structured_notes.html">lseg_analytics.pricing.instruments.structured_notes package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lseg_analytics.pricing.instruments.structured_products.html">lseg_analytics.pricing.instruments.structured_products package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lseg_analytics.pricing.instruments.swaption.html">lseg_analytics.pricing.instruments.swaption package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lseg_analytics.pricing.instruments.term_deposit.html">lseg_analytics.pricing.instruments.term_deposit package</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="lseg_analytics.pricing.job_manager.html">lseg_analytics.pricing.job_manager package</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="lseg_analytics.pricing.templates.html">lseg_analytics.pricing.templates package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="lseg_analytics.pricing.templates.instrument_templates.html">lseg_analytics.pricing.templates.instrument_templates package</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="lseg_analytics.pricing.yield_book_rest.html">lseg_analytics.pricing.yield_book_rest package</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../helpers.html">Helpers</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../examples.html">Examples and Demos</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/lfa/bond-futures/Bond_Future_Fundamentals.html">Bond Future Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/lfa/bonds/Bonds_Fundamentals.html">Bond Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/lfa/calendars/cal0_calendars-fundamentals.html">Calendars Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/lfa/cap-floors/CapFloor_Fundamentals.html">CapFloor Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/lfa/cds/CDS_Fundamentals.html">Credit Default Swaps (CDS) Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/lfa/commodities-curves/Commodity_Curves_Fundamentals.html">Commodity Curves Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/lfa/credit-curves/Credit_Curves_Fundamentals.html">Credit Curves Fundamentals</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/lfa/eq-volatilities/Equity_Volatility_Fundamentals.html">Equity Volatility Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/lfa/floating-rate-indices/Floating_Rate_Indices_Fundamentals.html">Floating Rate Indices Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/lfa/forward-rate-agreements/FRA_Fundamentals.html">Forward Rate Agreements Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/lfa/fx-forward-curves/fx1_fx-forward-fundamentals.html">FX Forward Curves Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/lfa/fx-forwards/Fx_Forwards_Fundamentals.html">FX Forwards Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/lfa/fx-volatilities/FX_Volatility_Fundamentals.html">FX Volatility Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/lfa/inflation-curves/Inflation_Curves_Fundamentals.html">Inflation Curves Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/lfa/instrument-templates/Instrument_Templates_Fundamentals.html">Instrument Templates Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/lfa/interest-rate-curves/IR_Curves_Fundamentals.html">Interest Rate Curves Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/lfa/ir-swaps/IR_Swaps_Fundamentals.html">Interest Rate Swaps Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/lfa/ircaplet-volatilities/Caplets_Volatility_Fundamentals.html">IR Caplets Volatility Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/lfa/irswaption-volatilities/Swaption_Volatility_Fundamentals.html">Swaption Volatility Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/lfa/loans/Loans_Fundamentals.html">Loans Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/lfa/options/Equity_Options_Fundamentals.html">Equity Options Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/lfa/options/FX_Options_Fundamentals.html">FX Options Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/lfa/repos/Bond_Repo_Fundamentals.html">Bond Repo Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/lfa/structured-products/TARF_Fundamentals.html">Target Accrual Redemption Forward (TARF) Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/lfa/structured-products/Tutorial_PriceIt_Fundamentals.html">Build Structured Product Definitions with PriceIt</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/lfa/swaptions/Swaption_Fundamentals.html">Swaption Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/lfa/term-deposits/Term_Deposits_Fundamentals.html">Term Deposits Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../notebooks/lfa/yieldbook-rest/YieldBook-Rest-Fundamentals.html">Yield Book Fundamentals</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../bond_futures_workflows.html">Bond Futures Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/bond-futures/workflows/Bond_Future_Parametrization.html">Bond Future Parametrization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../bond_workflows.html">Bonds Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/bonds/workflows/Bonds_Cashflows.html">Bond Cashflows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/bonds/workflows/Bonds_FRN.html">Bond FRN Analytics and Cashflows</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../calendars_workflows.html">Calendars Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/calendars/workflows/1_generating_public_holidays_using_an_LSEG-defined_calendar.html">Generate public holidays using an LSEG-defined calendar</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/calendars/workflows/2_adding_a_period_to_a_date_taking_holidays_into_account.html">Adding periods to a date, taking holidays into account</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/calendars/workflows/3_counting_days_and_periods_between_two_dates_taking_holidays_into_account.html">Counting days and periods between two dates, taking holidays into account</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/calendars/workflows/4_generating_a_date_schedule_taking_holidays_into_account.html">Generate a date schedule, taking holidays into account</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/calendars/workflows/5_manipulate_user-defined_calendars.html">Manipulate user-defined calendars</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../cap_floors_workflows.html">CapFloor Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/cap-floors/workflows/CapFloor_Cashflows.html">CapFloor Cashflows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/cap-floors/workflows/CapFloor_Sensitivities.html">CapFloor Sensitivities</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../cds_workflows.html">Credit Default Swaps Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/cds/workflows/CDS_Advanced_User_Defined_with_2_Legs.html">Credit Default Swaps (CDS) Advanced User Defined 2 Legs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/cds/workflows/CDS_Cashflows_And_Survival_Probabilities.html">Credit Default Swaps (CDS) Cashflows &amp; Survival Probabilities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/cds/workflows/CDS_with_Index_RIC.html">Credit Default Swaps (CDS) with Index RIC</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../credit_curves_workflows.html">Credit Curves Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/credit-curves/workflows/Credit_Curves_Calibration_Methods.html">Credit Curves Calibration Methods</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/credit-curves/workflows/Credit_Curves_Comparison_Between_Issuers.html">Credit Curves Comparison between Issuers</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../eq_volatilities_workflows.html">ETI Volatility Surfaces Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/eq-volatilities/workflows/Equity_Volatility_Layouts.html">Equity Volatility Layouts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/eq-volatilities/workflows/Equity_Volatility_Model_Comparison.html">Equity Volatility Model Comparison</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/eq-volatilities/workflows/Equity_Volatility_Parameterization.html">Equity Volatility Parameterization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../forward_rate_agreement_workflows.html">Forward Rate Agreements Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/forward-rate-agreements/workflows/FRA_cash_settlement.html">Forward Rate Agreements Cash Settlement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/forward-rate-agreements/workflows/FRA_pricing_broken_date.html">Forward Rate Agreements Pricing on Broken Date</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../fx_forward_curve_workflows.html">FX Forward Curve Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/fx-forward-curves/workflows/1_calculate_an_FX_forward_curve_defined_by_LSEG.html">Calculate an FX Forward curve defined by LSEG</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/fx-forward-curves/workflows/2_create_an_FX_forward_curve_from_FX_forward_constituents.html">Create an FX Forward curve using FX Forward constituents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/fx-forward-curves/workflows/3_create_an_FX_forward_curve_from_deposit_constituents.html">Create and save an FX Forward curve from deposit constituents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/fx-forward-curves/workflows/4_create_an_FX_forward_curve_from_sources.html">Create and save an FX Forward curve from sources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/fx-forward-curves/workflows/5_create_an_FX_forward_curve_from_cbs_and_IR_curves.html">Create and Save an FX Forward Curve from Currency Basis Swaps</a></li>
+
+
+
+
+
+
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../fx_forward_workflows.html">FX Forwards Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/fx-forwards/workflows/1_price_an_FX_forward_on_broken_dates.html">Price an FX Forward on broken dates or non standard tenors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/fx-forwards/workflows/2_price_an_FX_forward_using_an_LSEG-defined_curve.html">Price an FX Forward using an LSEG-defined curve</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/fx-forwards/workflows/3_value_an_FX_forward_using_an_LSEG-defined_curve.html">Value an FX Forward using an LSEG-defined curve</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../fx_volatilities_workflows.html">FX Volatility Surfaces Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/fx-volatilities/workflows/Fx_Volatility_Layouts.html">FX Volatility Layouts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/fx-volatilities/workflows/Fx_Volatility_Model_Comparison.html">FX Volatility Model Comparison</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/fx-volatilities/workflows/Fx_Volatility_Parameterization.html">FX Volatility Parameterization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../inflation_curves_workflows.html">Inflation Curves Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/inflation-curves/workflows/Inflation_Curves_Override_CPIs_Parameterization.html">Inflation Curves Override CPIs &amp; Parameterization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/inflation-curves/workflows/Inflation_Curves_Seasonality.html">Inflation Curves Seasonality Adjustment</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../ir_swaps_workflows.html">IR Swaps Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/ir-swaps/workflows/10_capped_floored_swaps_valuation.html">Capped Floored Swaps Valuation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/ir-swaps/workflows/1_interest_rate_swaps_templates.html">Interest Rate Swaps Templates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/ir-swaps/workflows/2_interest_rate_indices.html">Interest Rate Indices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/ir-swaps/workflows/3_interest_rate_swaps_valuation.html">Valuing Interest Rate Swaps</a></li>
+
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/ir-swaps/workflows/4_cross_currency_basis_swap_valuation.html">Valuing Cross Currency Basis Swaps</a></li>
+
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/ir-swaps/workflows/5_cross_currency_swap_valuation.html">Valuing Cross Currency Basis Swaps (fixed to float)</a></li>
+
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/ir-swaps/workflows/6_non_deliverable_swap_valuation.html">Valuing NDCCS (Non deliverable cross currency swaps)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/ir-swaps/workflows/7_IR_Vanilla_Swaps_OTC.html">Interest Rate Vanilla Swaps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/ir-swaps/workflows/8_Cross_Currency_Swaps_OTC.html">Cross Currency Swaps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/ir-swaps/workflows/9_inflation_swaps_valuation.html">Inflation Swaps Valuation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../ircaplet_volatilities_workflows.html">Interest Rate Caplets Volatility Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/ircaplet-volatilities/workflows/Caplets_Volatility_Layout.html">IR Caplets Volatility Layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/ircaplet-volatilities/workflows/Caplets_Volatility_Parametrization.html">IR Caplets Volatility Parametrization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../irswaption_volatilities_workflows.html">Swaption Volatility Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/irswaption-volatilities/workflows/Swaption_Volatility_Parametrisation.html">Swaption Volatility Parametrisation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../options_workflows.html">Options Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/options/workflows/1_Vanilla_OTC_Option.html">Vanilla OTC Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/options/workflows/2_Asian_OTC_Option.html">Asian OTC Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/options/workflows/4_DoubleBarrier_OTC_Option.html">Double Barrier OTC Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/options/workflows/5_FX_Vanilla_OTC_Option.html">FX Vanilla OTC Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/options/workflows/6_FX_Asian_OTC_Option.html">FX Asian OTC Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/options/workflows/8_FX_BarrierDown_OTC_Option.html">FX Barrier Down OTC Options</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../repos_workflows.html">Bond Repo Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/repos/workflows/Bond_Repo_Cashflows.html">Bond Repo Cashflows</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../structured_notes_workflows.html">Structured Notes Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/structured-notes/workflows/Structured_Notes.html">Structured Notes</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../structured_products_workflows.html">Structured Products Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/structured-products/workflows/CMS_Swap_Capped_Price-It_Payoff_Builder.html">CMS Swap Capped - Price-It Payoff Builder with Python</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/structured-products/workflows/ELN_Autocallable_Athena_basket.html">Equity Linked Notes - Autocallable Athena (basket)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/structured-products/workflows/ELN_Autocallable_Athena_single.html">Equity Linked Notes - Autocallable Athena (single)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/structured-products/workflows/ELN_Autocallable_PhoenixMemory_basket.html">Equity Linked Notes - Autocallable Phoenix Memory (basket)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/structured-products/workflows/ELN_Autocallable_PhoenixMemory_basket_Price-It_Payoff_Builder.html">Equity Linked Notes - Autocallable Phoenix Memory (basket) - Price-It Payoff Builder with Python</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/structured-products/workflows/ELN_Autocallable_PhoenixMemory_single.html">Equity Linked Notes - Autocallable Phoenix Memory (single)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/structured-products/workflows/ELN_Autocallable_Phoenix_basket.html">Equity Linked Notes - Autocallable Phoenix (basket)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/structured-products/workflows/ELN_Autocallable_Phoenix_single.html">Equity Linked Notes - Autocallable Phoenix (single)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/structured-products/workflows/ELN_ReverseConvertible_basket.html">Equity Linked Notes - Reverse Convertible (basket)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/structured-products/workflows/ELN_ReverseConvertible_single.html">Equity Linked Notes - Reverse Convertible (single)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/structured-products/workflows/ELN_ReverseConvertible_single_Price-It_Payoff_Builder.html">Equity Linked Notes - Reverse Convertible (single) - Price-It Payoff Builder with Python</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/structured-products/workflows/Range_Accrual_Basics.html">Range Accrual Basics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/structured-products/workflows/Range_Accrual_Basics_Price-It_Payoff_Builder.html">Range Accrual Basics - Price-It Payoff Builder with Python</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/structured-products/workflows/Range_Accrual_Fixed_Funding_Leg_Callable.html">Callable Range Accrual with Fixed Funding Leg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/structured-products/workflows/TARF_Barrier.html">Target Accrual Redemption Forward (TARF) Barrier</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/structured-products/workflows/TARF_Dual_Strike.html">Target Accrual Redemption Forward (TARF) Dual Strike</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/structured-products/workflows/TARF_Global_KO.html">Target Accrual Redemption Forward (TARF) Global KO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/structured-products/workflows/TARF_Leveraged_KO.html">Target Accrual Redemption Forward (TARF) Leveraged KO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/structured-products/workflows/TARF_Pivot.html">Target Accrual Redemption Forward (TARF) Pivot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/structured-products/workflows/TARF_Target_KO.html">Target Accrual Redemption Forward (TARF) Target KO</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../swaption_workflows.html">Swaption Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/swaptions/workflows/Swaption_BERM.html">Swaption Bermudan swaption pricing and sensitivities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/swaptions/workflows/Swaption_EURO.html">Swaption European swaption pricing and sensitivities</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../term_deposits_workflows.html">Term Deposits Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/term-deposits/workflows/Term_Deposits_Cashflows.html">Term Deposits Cashflows</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../yieldbook_rest_workflows.html">Yield Book Rest Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/yieldbook-rest/workflows/Bulk_Functions.html">Bulk Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/yieldbook-rest/workflows/Complex_Cash_Flow.html">Complex Cash Flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/yieldbook-rest/workflows/Complex_Price_Yield.html">Complex Price Yield</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/yieldbook-rest/workflows/Complex_Scenario_Analysis.html">Complex Scenario Analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/yieldbook-rest/workflows/Multi_Scenario_Scenario_Analysis.html">Multi-Scenario Scenario Analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/yieldbook-rest/workflows/Multiple_Instruments_fetch.html">Multiple Instrument Reference Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/yieldbook-rest/workflows/Simple_Cash_Flow.html">Simple Cash Flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/yieldbook-rest/workflows/Simple_Price_Yield.html">Simple Price Yield</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/yieldbook-rest/workflows/Simple_Scenario_Analysis.html">Simple Scenario Analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/yieldbook-rest/workflows/Single_Instrument_fetch.html">Single Instrument Reference Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../notebooks/lfa/yieldbook-rest/workflows/User_Defined_Instrument_Creation.html">User Defined Instrument Creation</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog.html">Changelog</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/apiref/gen/lseg_analytics.pricing.priceit.pit_payoff.rst" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>lseg_analytics.pricing.priceit.pit_payoff module</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.CellAccessor"><code class="docutils literal notranslate"><span class="pre">CellAccessor</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.CellAccessor.__init__"><code class="docutils literal notranslate"><span class="pre">CellAccessor.__init__()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.CompileResult"><code class="docutils literal notranslate"><span class="pre">CompileResult</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.CompileResult.__init__"><code class="docutils literal notranslate"><span class="pre">CompileResult.__init__()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.CompileResult.has_compiler_error"><code class="docutils literal notranslate"><span class="pre">CompileResult.has_compiler_error</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.CompileResult.html_path"><code class="docutils literal notranslate"><span class="pre">CompileResult.html_path</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.CompileResult.message"><code class="docutils literal notranslate"><span class="pre">CompileResult.message</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.CompileResult.success"><code class="docutils literal notranslate"><span class="pre">CompileResult.success</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.CompileResult.xml_path"><code class="docutils literal notranslate"><span class="pre">CompileResult.xml_path</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.CreditAsset"><code class="docutils literal notranslate"><span class="pre">CreditAsset</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.CreditAsset.__init__"><code class="docutils literal notranslate"><span class="pre">CreditAsset.__init__()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.CreditAsset.alive"><code class="docutils literal notranslate"><span class="pre">CreditAsset.alive</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.CreditAsset.ccy"><code class="docutils literal notranslate"><span class="pre">CreditAsset.ccy</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.CreditAsset.code"><code class="docutils literal notranslate"><span class="pre">CreditAsset.code</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.CreditAsset.notional"><code class="docutils literal notranslate"><span class="pre">CreditAsset.notional</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.CreditAsset.recovery_rate"><code class="docutils literal notranslate"><span class="pre">CreditAsset.recovery_rate</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.CreditAsset.to_dict"><code class="docutils literal notranslate"><span class="pre">CreditAsset.to_dict()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Input"><code class="docutils literal notranslate"><span class="pre">Input</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Input.__init__"><code class="docutils literal notranslate"><span class="pre">Input.__init__()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Input.iter_assets"><code class="docutils literal notranslate"><span class="pre">Input.iter_assets()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Input.to_dict"><code class="docutils literal notranslate"><span class="pre">Input.to_dict()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Input.to_string"><code class="docutils literal notranslate"><span class="pre">Input.to_string()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.InputType"><code class="docutils literal notranslate"><span class="pre">InputType</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.InputType.BASKET"><code class="docutils literal notranslate"><span class="pre">InputType.BASKET</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.InputType.CREDIT_BASKET"><code class="docutils literal notranslate"><span class="pre">InputType.CREDIT_BASKET</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.InputType.CURVE"><code class="docutils literal notranslate"><span class="pre">InputType.CURVE</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.InputType.DATE"><code class="docutils literal notranslate"><span class="pre">InputType.DATE</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.InputType.DATE_TABLE"><code class="docutils literal notranslate"><span class="pre">InputType.DATE_TABLE</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.InputType.SCHEDULE"><code class="docutils literal notranslate"><span class="pre">InputType.SCHEDULE</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.InputType.STRING"><code class="docutils literal notranslate"><span class="pre">InputType.STRING</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.InputType.STRING_MATRIX"><code class="docutils literal notranslate"><span class="pre">InputType.STRING_MATRIX</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff"><code class="docutils literal notranslate"><span class="pre">Payoff</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.SUPPORTED_DATE_FORMATS"><code class="docutils literal notranslate"><span class="pre">Payoff.SUPPORTED_DATE_FORMATS</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.__init__"><code class="docutils literal notranslate"><span class="pre">Payoff.__init__()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input"><code class="docutils literal notranslate"><span class="pre">Payoff.add_input()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input_basket"><code class="docutils literal notranslate"><span class="pre">Payoff.add_input_basket()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input_calendar"><code class="docutils literal notranslate"><span class="pre">Payoff.add_input_calendar()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input_curve"><code class="docutils literal notranslate"><span class="pre">Payoff.add_input_curve()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input_date_rule"><code class="docutils literal notranslate"><span class="pre">Payoff.add_input_date_rule()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input_daycount"><code class="docutils literal notranslate"><span class="pre">Payoff.add_input_daycount()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input_frequency"><code class="docutils literal notranslate"><span class="pre">Payoff.add_input_frequency()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input_ir_index_type"><code class="docutils literal notranslate"><span class="pre">Payoff.add_input_ir_index_type()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input_map"><code class="docutils literal notranslate"><span class="pre">Payoff.add_input_map()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input_pay_receive"><code class="docutils literal notranslate"><span class="pre">Payoff.add_input_pay_receive()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input_pay_timing"><code class="docutils literal notranslate"><span class="pre">Payoff.add_input_pay_timing()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input_reset_timing"><code class="docutils literal notranslate"><span class="pre">Payoff.add_input_reset_timing()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input_schedule"><code class="docutils literal notranslate"><span class="pre">Payoff.add_input_schedule()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input_string_matrix"><code class="docutils literal notranslate"><span class="pre">Payoff.add_input_string_matrix()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input_stub"><code class="docutils literal notranslate"><span class="pre">Payoff.add_input_stub()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_schedule"><code class="docutils literal notranslate"><span class="pre">Payoff.add_schedule()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_variable"><code class="docutils literal notranslate"><span class="pre">Payoff.add_variable()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.build_inputs"><code class="docutils literal notranslate"><span class="pre">Payoff.build_inputs()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.build_payoff"><code class="docutils literal notranslate"><span class="pre">Payoff.build_payoff()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.compile"><code class="docutils literal notranslate"><span class="pre">Payoff.compile()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.date_format"><code class="docutils literal notranslate"><span class="pre">Payoff.date_format</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.preview"><code class="docutils literal notranslate"><span class="pre">Payoff.preview()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.to_description_json"><code class="docutils literal notranslate"><span class="pre">Payoff.to_description_json()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.to_json"><code class="docutils literal notranslate"><span class="pre">Payoff.to_json()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Schedule"><code class="docutils literal notranslate"><span class="pre">Schedule</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Schedule.__init__"><code class="docutils literal notranslate"><span class="pre">Schedule.__init__()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.ScheduleType"><code class="docutils literal notranslate"><span class="pre">ScheduleType</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.ScheduleType.ALL_THE_TIME"><code class="docutils literal notranslate"><span class="pre">ScheduleType.ALL_THE_TIME</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.ScheduleType.AT_DATE"><code class="docutils literal notranslate"><span class="pre">ScheduleType.AT_DATE</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.ScheduleType.ON_SCHEDULE"><code class="docutils literal notranslate"><span class="pre">ScheduleType.ON_SCHEDULE</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.ScheduleType.ON_SCHEDULE_PERIOD_END"><code class="docutils literal notranslate"><span class="pre">ScheduleType.ON_SCHEDULE_PERIOD_END</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.ScheduleType.ON_SCHEDULE_PERIOD_START"><code class="docutils literal notranslate"><span class="pre">ScheduleType.ON_SCHEDULE_PERIOD_START</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.ScheduleType.ON_USER_SCHEDULE"><code class="docutils literal notranslate"><span class="pre">ScheduleType.ON_USER_SCHEDULE</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Variable"><code class="docutils literal notranslate"><span class="pre">Variable</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Variable.__init__"><code class="docutils literal notranslate"><span class="pre">Variable.__init__()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Variable.to_string"><code class="docutils literal notranslate"><span class="pre">Variable.to_string()</span></code></a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-lseg_analytics.pricing.priceit.pit_payoff">
+<span id="lseg-analytics-pricing-priceit-pit-payoff-module"></span><h1>lseg_analytics.pricing.priceit.pit_payoff module<a class="headerlink" href="#module-lseg_analytics.pricing.priceit.pit_payoff" title="Link to this heading">#</a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.CellAccessor">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">CellAccessor</span></span><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.CellAccessor" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Helper class to enable both variable[schedule] = value and schedule[variable] = value</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.CellAccessor.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">payoff</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variable</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">schedule</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.CellAccessor.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>payoff</strong> (<a class="reference internal" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff" title="lseg_analytics.pricing.priceit.pit_payoff.Payoff"><em>Payoff</em></a>)</p></li>
+<li><p><strong>variable</strong> (<a class="reference internal" href="#lseg_analytics.pricing.priceit.pit_payoff.Variable" title="lseg_analytics.pricing.priceit.pit_payoff.Variable"><em>Variable</em></a>)</p></li>
+<li><p><strong>schedule</strong> (<a class="reference internal" href="#lseg_analytics.pricing.priceit.pit_payoff.Schedule" title="lseg_analytics.pricing.priceit.pit_payoff.Schedule"><em>Schedule</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.CompileResult">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">CompileResult</span></span><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.CompileResult" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Result of PIT compilation + HTML rendering.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.CompileResult.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">success</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">has_compiler_error</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">message</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">xml_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">html_path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.CompileResult.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>success</strong> (<em>bool</em>)</p></li>
+<li><p><strong>has_compiler_error</strong> (<em>bool</em>)</p></li>
+<li><p><strong>message</strong> (<em>str</em>)</p></li>
+<li><p><strong>xml_path</strong> (<em>str</em>)</p></li>
+<li><p><strong>html_path</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.CompileResult.has_compiler_error">
+<span class="sig-name descname"><span class="pre">has_compiler_error</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></em><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.CompileResult.has_compiler_error" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.CompileResult.html_path">
+<span class="sig-name descname"><span class="pre">html_path</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.CompileResult.html_path" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.CompileResult.message">
+<span class="sig-name descname"><span class="pre">message</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.CompileResult.message" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.CompileResult.success">
+<span class="sig-name descname"><span class="pre">success</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></em><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.CompileResult.success" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.CompileResult.xml_path">
+<span class="sig-name descname"><span class="pre">xml_path</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.CompileResult.xml_path" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.CreditAsset">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">CreditAsset</span></span><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.CreditAsset" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Represents a credit asset in a basket for PIT serialization</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.CreditAsset.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">code</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ccy</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">notional</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alive</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recovery_rate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.CreditAsset.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>code</strong> (<em>str</em>)</p></li>
+<li><p><strong>ccy</strong> (<em>str</em>)</p></li>
+<li><p><strong>notional</strong> (<em>float</em>)</p></li>
+<li><p><strong>alive</strong> (<em>bool</em>)</p></li>
+<li><p><strong>recovery_rate</strong> (<em>float</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.CreditAsset.alive">
+<span class="sig-name descname"><span class="pre">alive</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></em><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.CreditAsset.alive" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.CreditAsset.ccy">
+<span class="sig-name descname"><span class="pre">ccy</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.CreditAsset.ccy" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.CreditAsset.code">
+<span class="sig-name descname"><span class="pre">code</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.CreditAsset.code" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.CreditAsset.notional">
+<span class="sig-name descname"><span class="pre">notional</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></em><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.CreditAsset.notional" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.CreditAsset.recovery_rate">
+<span class="sig-name descname"><span class="pre">recovery_rate</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.CreditAsset.recovery_rate" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.CreditAsset.to_dict">
+<span class="sig-name descname"><span class="pre">to_dict</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.CreditAsset.to_dict" title="Link to this definition">#</a></dt>
+<dd><p>Convert to PIT JSON format</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>Dict</em>[<em>str</em>, <em>Any</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.Input">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">Input</span></span><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.Input" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="lseg_analytics.pricing.priceit.pit_formula_base.html#lseg_analytics.pricing.priceit.pit_formula_base.FormulaExpression" title="lseg_analytics.pricing.priceit.pit_formula_base.FormulaExpression"><code class="xref py py-class docutils literal notranslate"><span class="pre">FormulaExpression</span></code></a></p>
+<p>Represents an input that can be used directly in formulas</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.Input.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">payoff</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">InputType.STRING</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">date_format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'DD-MMM-YYYY'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.Input.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>)</p></li>
+<li><p><strong>value</strong> (<em>Any</em>)</p></li>
+<li><p><strong>payoff</strong> (<a class="reference internal" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff" title="lseg_analytics.pricing.priceit.pit_payoff.Payoff"><em>Payoff</em></a>)</p></li>
+<li><p><strong>type</strong> (<a class="reference internal" href="#lseg_analytics.pricing.priceit.pit_payoff.InputType" title="lseg_analytics.pricing.priceit.pit_payoff.InputType"><em>InputType</em></a>)</p></li>
+<li><p><strong>date_format</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.Input.iter_assets">
+<span class="sig-name descname"><span class="pre">iter_assets</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.Input.iter_assets" title="Link to this definition">#</a></dt>
+<dd><p>Iterate basket elements as AssetRef objects with operator overloading support.</p>
+<p>Provides type-safe iteration over basket elements, making each element
+an AssetRef object that supports:
+- Column references via indexing: asset[1] → “AAPL[1]”
+- Integration with SDK operator overloading
+- Consistent API with FormulaExpression system</p>
+<p>This method enables clean basket expansion patterns:</p>
+<p class="rubric">Example</p>
+<p>basket = payoff.add_input(“Basket”, [“AAPL”, “MSFT”, “GOOGL”])</p>
+<dl class="simple">
+<dt>for asset in basket.iter_assets():</dt><dd><p>var = payoff.add_variable(asset.name)
+var[start] = F.eq_spot(asset.name)
+var[obs] = F.eq_spot(asset.name) / asset[1]  # asset[1] works!</p>
+</dd>
+</dl>
+<dl class="field-list simple">
+<dt class="field-odd">Yields<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>AssetRef</em> – Wrapper object for each basket element</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>TypeError</strong> – If input value is not a list (not a basket)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.Input.to_dict">
+<span class="sig-name descname"><span class="pre">to_dict</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.Input.to_dict" title="Link to this definition">#</a></dt>
+<dd><p>Serialize Input to PIT JSON format.</p>
+<p>Uses the parent Payoff’s date_format for all date serialization.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Dictionary ready for JSON serialization</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>NotImplementedError</strong> – For input types not yet implemented</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>dict</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.Input.to_string">
+<span class="sig-name descname"><span class="pre">to_string</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.Input.to_string" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>str</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.InputType">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">InputType</span></span><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.InputType" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
+<p>Enum for input types mapping SDK types to PIT types</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.InputType.BASKET">
+<span class="sig-name descname"><span class="pre">BASKET</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'asset_basket'</span></em><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.InputType.BASKET" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.InputType.CREDIT_BASKET">
+<span class="sig-name descname"><span class="pre">CREDIT_BASKET</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'basket'</span></em><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.InputType.CREDIT_BASKET" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.InputType.CURVE">
+<span class="sig-name descname"><span class="pre">CURVE</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'curve'</span></em><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.InputType.CURVE" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.InputType.DATE">
+<span class="sig-name descname"><span class="pre">DATE</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'date'</span></em><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.InputType.DATE" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.InputType.DATE_TABLE">
+<span class="sig-name descname"><span class="pre">DATE_TABLE</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'datetable'</span></em><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.InputType.DATE_TABLE" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.InputType.SCHEDULE">
+<span class="sig-name descname"><span class="pre">SCHEDULE</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'schedule'</span></em><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.InputType.SCHEDULE" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.InputType.STRING">
+<span class="sig-name descname"><span class="pre">STRING</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'string'</span></em><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.InputType.STRING" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.InputType.STRING_MATRIX">
+<span class="sig-name descname"><span class="pre">STRING_MATRIX</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'pilstringmatrix'</span></em><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.InputType.STRING_MATRIX" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.Payoff">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">Payoff</span></span><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Fluent API for building payoff tables</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.Payoff.SUPPORTED_DATE_FORMATS">
+<span class="sig-name descname"><span class="pre">SUPPORTED_DATE_FORMATS</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'DD-MMM-YYYY':</span> <span class="pre">'%d-%b-%Y',</span> <span class="pre">'DD/MM/YYYY':</span> <span class="pre">'%d/%m/%Y',</span> <span class="pre">'YYYY-MM-DD':</span> <span class="pre">'%Y-%m-%d'}</span></em><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.SUPPORTED_DATE_FORMATS" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.Payoff.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">product_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">product_ccy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'USD'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.__init__" title="Link to this definition">#</a></dt>
+<dd><p>Initialize a Payoff builder.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>) – Product name (e.g., “EUR 5Y Swap”)</p></li>
+<li><p><strong>product_id</strong> (<em>str</em>) – Product identifier (e.g., “SWAP_001”)</p></li>
+<li><p><strong>product_ccy</strong> (<em>str</em>) – Product currency code (e.g., “USD”, “GBP”, “EUR”)</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>These parameters are currently optional but will become mandatory
+in a future release. Please provide explicit values.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input">
+<span class="sig-name descname"><span class="pre">add_input</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">InputType.STRING</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">date_format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'DD-MMM-YYYY'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input" title="Link to this definition">#</a></dt>
+<dd><p>Add an input definition and return the Input object.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>) – Input name</p></li>
+<li><p><strong>value</strong> (<em>str</em><em> | </em><em>int</em><em> | </em><em>float</em><em> | </em><em>list</em><em> | </em><em>datetime</em><em> | </em><em>date</em><em> | </em><a class="reference internal" href="lseg_analytics.pricing.priceit.pit_enums.html#lseg_analytics.pricing.priceit.pit_enums.Frequency" title="lseg_analytics.pricing.priceit.pit_enums.Frequency"><em>Frequency</em></a><em> | </em><a class="reference internal" href="lseg_analytics.pricing.priceit.pit_enums.html#lseg_analytics.pricing.priceit.pit_enums.DayCount" title="lseg_analytics.pricing.priceit.pit_enums.DayCount"><em>DayCount</em></a><em> | </em><a class="reference internal" href="lseg_analytics.pricing.priceit.pit_enums.html#lseg_analytics.pricing.priceit.pit_enums.Calendar" title="lseg_analytics.pricing.priceit.pit_enums.Calendar"><em>Calendar</em></a><em> | </em><a class="reference internal" href="lseg_analytics.pricing.priceit.pit_enums.html#lseg_analytics.pricing.priceit.pit_enums.ResetTiming" title="lseg_analytics.pricing.priceit.pit_enums.ResetTiming"><em>ResetTiming</em></a><em> | </em><a class="reference internal" href="lseg_analytics.pricing.priceit.pit_enums.html#lseg_analytics.pricing.priceit.pit_enums.Stub" title="lseg_analytics.pricing.priceit.pit_enums.Stub"><em>Stub</em></a><em> | </em><a class="reference internal" href="lseg_analytics.pricing.priceit.pit_enums.html#lseg_analytics.pricing.priceit.pit_enums.DateRule" title="lseg_analytics.pricing.priceit.pit_enums.DateRule"><em>DateRule</em></a><em> | </em><a class="reference internal" href="lseg_analytics.pricing.priceit.pit_enums.html#lseg_analytics.pricing.priceit.pit_enums.PayTiming" title="lseg_analytics.pricing.priceit.pit_enums.PayTiming"><em>PayTiming</em></a><em> | </em><a class="reference internal" href="lseg_analytics.pricing.priceit.pit_enums.html#lseg_analytics.pricing.priceit.pit_enums.RfrLag" title="lseg_analytics.pricing.priceit.pit_enums.RfrLag"><em>RfrLag</em></a><em> | </em><a class="reference internal" href="lseg_analytics.pricing.priceit.pit_enums.html#lseg_analytics.pricing.priceit.pit_enums.Index" title="lseg_analytics.pricing.priceit.pit_enums.Index"><em>Index</em></a><em> | </em><a class="reference internal" href="lseg_analytics.pricing.priceit.pit_enums.html#lseg_analytics.pricing.priceit.pit_enums.PayReceive" title="lseg_analytics.pricing.priceit.pit_enums.PayReceive"><em>PayReceive</em></a>) – Input value (type is inferred from value, including enum types)</p></li>
+<li><p><strong>type</strong> (<a class="reference internal" href="#lseg_analytics.pricing.priceit.pit_payoff.InputType" title="lseg_analytics.pricing.priceit.pit_payoff.InputType"><em>InputType</em></a>) – InputType enum (e.g., InputType.STRING, InputType.CURVE)</p></li>
+<li><p><strong>date_format</strong> (<em>str</em>) – Date format for Schedule type validation (DD-MMM-YYYY, YYYY-MM-DD, DD/MM/YYYY)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Input object that can be used directly in formulas</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#lseg_analytics.pricing.priceit.pit_payoff.Input" title="lseg_analytics.pricing.priceit.pit_payoff.Input"><em>Input</em></a></p>
+</dd>
+</dl>
+<p class="rubric">Example</p>
+<p>fixed_rate = payoff.add_input(“FixedRate”, 0.02)
+curve = payoff.add_input(“DiscountCurve”, “USD_SOFR”, type=InputType.CURVE)
+# Use directly: fixed_rate * notional</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Do not reuse the same Python variable for different inputs:</p>
+<p># ❌ BAD - loses reference to FixedRate
+rate = payoff.add_input(“FixedRate”, 0.02)
+rate = payoff.add_input(“FloatRate”, 0.01)  # Lost FixedRate reference!</p>
+<p># ✅ GOOD - use different variables
+fixed_rate = payoff.add_input(“FixedRate”, 0.02)
+float_rate = payoff.add_input(“FloatRate”, 0.01)</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input_basket">
+<span class="sig-name descname"><span class="pre">add_input_basket</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">assets</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input_basket" title="Link to this definition">#</a></dt>
+<dd><p>Add a basket input with validation and natural iteration support.</p>
+<p>Creates a validated basket of asset tickers that supports natural
+iteration patterns for basket expansion workflows.</p>
+<p>Validation (enforced by add_input):
+- Must be a non-empty list
+- All elements must be strings
+- No duplicate assets allowed</p>
+<p>Weights can be added as a separate input for maximum flexibility.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>) – Basket name</p></li>
+<li><p><strong>assets</strong> (<em>List</em><em>[</em><em>str</em><em>]</em>) – List of asset tickers/identifiers (e.g., equity symbols, FX pairs, commodities)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><p><a href="#id1"><span class="problematic" id="id2">`</span></a></p>
+</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Input object that supports natural iteration via <a href="#id3"><span class="problematic" id="id4">`</span></a>for asset in basket</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<p># Create basket
+basket = payoff.add_input_basket(“Basket”, [“AAPL”, “MSFT”, “GOOGL”])</p>
+<p># Natural iteration and expansion
+for asset in basket:</p>
+<blockquote>
+<div><p>var = payoff.add_variable(asset, “Performance”)
+var[obs] = F.eq_spot(asset) / asset[1]</p>
+</div></blockquote>
+<p># With separate weights (flexible approach)
+basket = payoff.add_input_basket(“Basket”, [“AAPL”, “MSFT”, “GOOGL”])
+weights = payoff.add_input(“Weights”, [0.4, 0.35, 0.25])</p>
+<dl class="simple">
+<dt>for i, asset in enumerate(basket):</dt><dd><p>weighted_perf = payoff.add_variable(asset, “WeightedPerf”)
+weighted_perf[final] = f”Weights[{i}] * {asset.name}_Performance”</p>
+</dd>
+</dl>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – If assets is empty, not a list, contains non-strings, or has duplicates</p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>)</p></li>
+<li><p><strong>assets</strong> (<em>List</em><em>[</em><em>str</em><em>]</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#lseg_analytics.pricing.priceit.pit_payoff.Input" title="lseg_analytics.pricing.priceit.pit_payoff.Input"><em>Input</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input_calendar">
+<span class="sig-name descname"><span class="pre">add_input_calendar</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input_calendar" title="Link to this definition">#</a></dt>
+<dd><p>Add a Calendar input with IDE auto-completion support.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>) – Input name</p></li>
+<li><p><strong>value</strong> (<a class="reference internal" href="lseg_analytics.pricing.priceit.pit_enums.html#lseg_analytics.pricing.priceit.pit_enums.Calendar" title="lseg_analytics.pricing.priceit.pit_enums.Calendar"><em>Calendar</em></a>) – Calendar enum value (enum required)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#lseg_analytics.pricing.priceit.pit_payoff.Input" title="lseg_analytics.pricing.priceit.pit_payoff.Input"><em>Input</em></a></p>
+</dd>
+</dl>
+<p class="rubric">Example</p>
+<p>cal = payoff.add_input_calendar(“Calendar”, Calendar.TARGET)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input_curve">
+<span class="sig-name descname"><span class="pre">add_input_curve</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input_curve" title="Link to this definition">#</a></dt>
+<dd><p>Add a Curve input (matrix of tenor/value pairs).</p>
+<p>A Curve represents market data as tenor/value pairs, typically:
+- Column 1: Tenor (e.g., “1Y”, “2Y”, “5Y”)
+- Column 2: Value (e.g., rate, spread, volatility)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>) – Input name</p></li>
+<li><p><strong>value</strong> (<em>List</em><em>[</em><em>List</em><em>]</em>) – List of lists containing [tenor, value] pairs</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#lseg_analytics.pricing.priceit.pit_payoff.Input" title="lseg_analytics.pricing.priceit.pit_payoff.Input"><em>Input</em></a></p>
+</dd>
+</dl>
+<p class="rubric">Example</p>
+<dl class="simple">
+<dt>curve = payoff.add_input_curve(“VolCurve”, [</dt><dd><p>[“1Y”, “0.15”],
+[“2Y”, “0.18”],
+[“5Y”, “0.22”]</p>
+</dd>
+</dl>
+<p>])</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input_date_rule">
+<span class="sig-name descname"><span class="pre">add_input_date_rule</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input_date_rule" title="Link to this definition">#</a></dt>
+<dd><p>Add a DateRule input with IDE auto-completion support.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>) – Input name</p></li>
+<li><p><strong>value</strong> (<a class="reference internal" href="lseg_analytics.pricing.priceit.pit_enums.html#lseg_analytics.pricing.priceit.pit_enums.DateRule" title="lseg_analytics.pricing.priceit.pit_enums.DateRule"><em>DateRule</em></a>) – DateRule enum value (enum required)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#lseg_analytics.pricing.priceit.pit_payoff.Input" title="lseg_analytics.pricing.priceit.pit_payoff.Input"><em>Input</em></a></p>
+</dd>
+</dl>
+<p class="rubric">Example</p>
+<p>dr = payoff.add_input_date_rule(“DateRule”, DateRule.MODIFIED_FOLLOWING)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input_daycount">
+<span class="sig-name descname"><span class="pre">add_input_daycount</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input_daycount" title="Link to this definition">#</a></dt>
+<dd><p>Add a DayCount input with IDE auto-completion support.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>) – Input name</p></li>
+<li><p><strong>value</strong> (<a class="reference internal" href="lseg_analytics.pricing.priceit.pit_enums.html#lseg_analytics.pricing.priceit.pit_enums.DayCount" title="lseg_analytics.pricing.priceit.pit_enums.DayCount"><em>DayCount</em></a>) – DayCount enum value (enum required)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#lseg_analytics.pricing.priceit.pit_payoff.Input" title="lseg_analytics.pricing.priceit.pit_payoff.Input"><em>Input</em></a></p>
+</dd>
+</dl>
+<p class="rubric">Example</p>
+<p>dc = payoff.add_input_daycount(“FixedDayCount”, DayCount.ACTUAL_365)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input_frequency">
+<span class="sig-name descname"><span class="pre">add_input_frequency</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input_frequency" title="Link to this definition">#</a></dt>
+<dd><p>Add a Frequency input with IDE auto-completion support.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>) – Input name</p></li>
+<li><p><strong>value</strong> (<a class="reference internal" href="lseg_analytics.pricing.priceit.pit_enums.html#lseg_analytics.pricing.priceit.pit_enums.Frequency" title="lseg_analytics.pricing.priceit.pit_enums.Frequency"><em>Frequency</em></a>) – Frequency enum value (enum required)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#lseg_analytics.pricing.priceit.pit_payoff.Input" title="lseg_analytics.pricing.priceit.pit_payoff.Input"><em>Input</em></a></p>
+</dd>
+</dl>
+<p class="rubric">Example</p>
+<p>freq = payoff.add_input_frequency(“FixedFrequency”, Frequency.ANNUAL)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input_ir_index_type">
+<span class="sig-name descname"><span class="pre">add_input_ir_index_type</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input_ir_index_type" title="Link to this definition">#</a></dt>
+<dd><p>Add an Index input with IDE auto-completion support.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>) – Input name</p></li>
+<li><p><strong>value</strong> (<a class="reference internal" href="lseg_analytics.pricing.priceit.pit_enums.html#lseg_analytics.pricing.priceit.pit_enums.Index" title="lseg_analytics.pricing.priceit.pit_enums.Index"><em>Index</em></a>) – Index enum value (enum required)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#lseg_analytics.pricing.priceit.pit_payoff.Input" title="lseg_analytics.pricing.priceit.pit_payoff.Input"><em>Input</em></a></p>
+</dd>
+</dl>
+<p class="rubric">Example</p>
+<p>idx = payoff.add_input_ir_index_type(“FloatType”, Index.RFR)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input_map">
+<span class="sig-name descname"><span class="pre">add_input_map</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">map_data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input_map" title="Link to this definition">#</a></dt>
+<dd><p>Add a Map input (key-value pairs with string keys and numerical values).</p>
+<p>A Map is a specialized 2-column matrix representing key-value pairs where:
+- Column 1: String keys (parameter names, identifiers)
+- Column 2: Numerical values (int, float, or string representations)</p>
+<p>The numerical values are automatically converted to strings before storage.
+Commonly used for:
+- Parameter maps
+- Pricing grids with named rows
+- Configuration tables with numerical values</p>
+<p>Validation:
+- Must be a non-empty list
+- Each row must have exactly 2 columns
+- Column 1 (keys) must be strings
+- Column 2 (values) must be numbers (int/float) or convertible to numbers
+- Keys must be unique (no duplicates)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>) – Map name</p></li>
+<li><p><strong>map_data</strong> (<em>List</em><em>[</em><em>List</em><em>[</em><em>str</em><em> | </em><em>int</em><em> | </em><em>float</em><em>]</em><em>]</em>) – List of [key, value] pairs where keys are strings and values are numbers</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Input object with type STRING_MATRIX</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#lseg_analytics.pricing.priceit.pit_payoff.Input" title="lseg_analytics.pricing.priceit.pit_payoff.Input"><em>Input</em></a></p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<p># Parameter map with numbers
+params = payoff.add_input_map(“Params”, [</p>
+<blockquote>
+<div><p>[“Strike”, 100],
+[“Barrier”, 95.5],
+[“Cap”, 110.0]</p>
+</div></blockquote>
+<p>])</p>
+<p># Pricing parameters
+pricing = payoff.add_input_map(“PricingParams”, [</p>
+<blockquote>
+<div><p>[“Vol”, 0.20],
+[“Rate”, 0.05],
+[“Correlation”, 0.65]</p>
+</div></blockquote>
+<p>])</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – If validation fails (wrong format, non-numeric values, duplicate keys)</p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>)</p></li>
+<li><p><strong>map_data</strong> (<em>List</em><em>[</em><em>List</em><em>[</em><em>str</em><em> | </em><em>int</em><em> | </em><em>float</em><em>]</em><em>]</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#lseg_analytics.pricing.priceit.pit_payoff.Input" title="lseg_analytics.pricing.priceit.pit_payoff.Input"><em>Input</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input_pay_receive">
+<span class="sig-name descname"><span class="pre">add_input_pay_receive</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input_pay_receive" title="Link to this definition">#</a></dt>
+<dd><p>Add a PayReceive input with IDE auto-completion support.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>) – Input name</p></li>
+<li><p><strong>value</strong> (<a class="reference internal" href="lseg_analytics.pricing.priceit.pit_enums.html#lseg_analytics.pricing.priceit.pit_enums.PayReceive" title="lseg_analytics.pricing.priceit.pit_enums.PayReceive"><em>PayReceive</em></a>) – PayReceive enum value (enum required)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#lseg_analytics.pricing.priceit.pit_payoff.Input" title="lseg_analytics.pricing.priceit.pit_payoff.Input"><em>Input</em></a></p>
+</dd>
+</dl>
+<p class="rubric">Example</p>
+<p>pr = payoff.add_input_pay_receive(“PayReceive”, PayReceive.PAY)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input_pay_timing">
+<span class="sig-name descname"><span class="pre">add_input_pay_timing</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input_pay_timing" title="Link to this definition">#</a></dt>
+<dd><p>Add a PayTiming input with IDE auto-completion support.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>) – Input name</p></li>
+<li><p><strong>value</strong> (<a class="reference internal" href="lseg_analytics.pricing.priceit.pit_enums.html#lseg_analytics.pricing.priceit.pit_enums.PayTiming" title="lseg_analytics.pricing.priceit.pit_enums.PayTiming"><em>PayTiming</em></a>) – PayTiming enum value (enum required)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#lseg_analytics.pricing.priceit.pit_payoff.Input" title="lseg_analytics.pricing.priceit.pit_payoff.Input"><em>Input</em></a></p>
+</dd>
+</dl>
+<p class="rubric">Example</p>
+<p>pt = payoff.add_input_pay_timing(“PayTiming”, PayTiming.ARREARS)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input_reset_timing">
+<span class="sig-name descname"><span class="pre">add_input_reset_timing</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input_reset_timing" title="Link to this definition">#</a></dt>
+<dd><p>Add a ResetTiming input with IDE auto-completion support.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>) – Input name</p></li>
+<li><p><strong>value</strong> (<a class="reference internal" href="lseg_analytics.pricing.priceit.pit_enums.html#lseg_analytics.pricing.priceit.pit_enums.ResetTiming" title="lseg_analytics.pricing.priceit.pit_enums.ResetTiming"><em>ResetTiming</em></a>) – ResetTiming enum value (enum required)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#lseg_analytics.pricing.priceit.pit_payoff.Input" title="lseg_analytics.pricing.priceit.pit_payoff.Input"><em>Input</em></a></p>
+</dd>
+</dl>
+<p class="rubric">Example</p>
+<p>rt = payoff.add_input_reset_timing(“ResetTiming”, ResetTiming.ADVANCE)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input_schedule">
+<span class="sig-name descname"><span class="pre">add_input_schedule</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">date_format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'DD-MMM-YYYY'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input_schedule" title="Link to this definition">#</a></dt>
+<dd><p>Add a hard-coded schedule input that can be referenced in formulas.</p>
+<p>This creates both:
+1. An Input (for JSON serialization with type=”schedule”)
+2. A Schedule object (for formula reference like DateTable schedules)</p>
+<p>PIT Requirement: A Schedule MUST have exactly 4 columns:
+- Column 1: Accrual Start Date
+- Column 2: Payment Date
+- Column 3: Reset Start Date
+- Column 4: Reset End Date</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>) – Schedule name (used for both Input and formula reference)</p></li>
+<li><p><strong>value</strong> (<em>List</em><em>[</em><em>List</em><em>]</em>) – List of lists containing dates (as Python date objects or formatted strings).
+Each row must have exactly 4 date columns.</p></li>
+<li><p><strong>date_format</strong> (<em>str</em>) – Date string format - “DD-MMM-YYYY” (default), “YYYY-MM-DD”, or “DD/MM/YYYY”</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Schedule object that can be used in formulas like DateTable schedules</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#lseg_analytics.pricing.priceit.pit_payoff.Schedule" title="lseg_analytics.pricing.priceit.pit_payoff.Schedule"><em>Schedule</em></a></p>
+</dd>
+</dl>
+<p class="rubric">Example</p>
+<p># Create hard-coded schedule
+payment_schedule = payoff.add_input_schedule(“PaymentDates”, [</p>
+<blockquote>
+<div><p>[“01-JAN-2025”, “01-FEB-2025”, “01-JAN-2025”, “01-FEB-2025”],
+[“01-JAN-2026”, “01-FEB-2026”, “01-JAN-2026”, “01-FEB-2026”]</p>
+</div></blockquote>
+<p>])</p>
+<p># Use in formulas (same as DateTable schedules)
+cash_flow = payoff.add_variable(“CashFlow”)
+cash_flow[payment_schedule] = F.notional() * F.rate()</p>
+<p># Or with Python date objects
+from datetime import date
+schedule = payoff.add_input_schedule(“PaymentDates”, [</p>
+<blockquote>
+<div><p>[date(2025, 1, 1), date(2025, 2, 1), date(2025, 1, 1), date(2025, 2, 1)],
+[date(2026, 1, 1), date(2026, 2, 1), date(2026, 1, 1), date(2026, 2, 1)]</p>
+</div></blockquote>
+<p>])</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input_string_matrix">
+<span class="sig-name descname"><span class="pre">add_input_string_matrix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">matrix</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input_string_matrix" title="Link to this definition">#</a></dt>
+<dd><p>Add a String Matrix input (2D matrix of strings).</p>
+<p>A String Matrix represents tabular data where all cells are strings.
+This is specifically for text/string data, not numerical matrices.
+Commonly used for:
+- Lookup tables
+- Configuration matrices
+- Custom data grids</p>
+<p>Validation:
+- Must be a non-empty list
+- All rows must be lists or tuples
+- All rows must have the same number of columns
+- All elements will be converted to strings</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>) – Matrix name</p></li>
+<li><p><strong>matrix</strong> (<em>List</em><em>[</em><em>List</em><em>[</em><em>str</em><em>]</em><em>]</em>) – 2D list of values (will be converted to strings)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Input object for the matrix</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#lseg_analytics.pricing.priceit.pit_payoff.Input" title="lseg_analytics.pricing.priceit.pit_payoff.Input"><em>Input</em></a></p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<p># Simple string configuration matrix
+config = payoff.add_input_string_matrix(“Config”, [</p>
+<blockquote>
+<div><p>[“Param1”, “Value1”],
+[“Param2”, “Value2”],
+[“Param3”, “Value3”]</p>
+</div></blockquote>
+<p>])</p>
+<p># Lookup table (strings will be converted)
+grid = payoff.add_input_string_matrix(“PricingGrid”, [</p>
+<blockquote>
+<div><p>[“Strike”, “100”, “105”, “110”],
+[“Vol”, “0.20”, “0.22”, “0.24”],
+[“Price”, “5.2”, “3.1”, “1.8”]</p>
+</div></blockquote>
+<p>])</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – If validation fails</p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>)</p></li>
+<li><p><strong>matrix</strong> (<em>List</em><em>[</em><em>List</em><em>[</em><em>str</em><em>]</em><em>]</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#lseg_analytics.pricing.priceit.pit_payoff.Input" title="lseg_analytics.pricing.priceit.pit_payoff.Input"><em>Input</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input_stub">
+<span class="sig-name descname"><span class="pre">add_input_stub</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input_stub" title="Link to this definition">#</a></dt>
+<dd><p>Add a Stub input with IDE auto-completion support.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>) – Input name</p></li>
+<li><p><strong>value</strong> (<a class="reference internal" href="lseg_analytics.pricing.priceit.pit_enums.html#lseg_analytics.pricing.priceit.pit_enums.Stub" title="lseg_analytics.pricing.priceit.pit_enums.Stub"><em>Stub</em></a>) – Stub enum value (enum required)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#lseg_analytics.pricing.priceit.pit_payoff.Input" title="lseg_analytics.pricing.priceit.pit_payoff.Input"><em>Input</em></a></p>
+</dd>
+</dl>
+<p class="rubric">Example</p>
+<p>stub = payoff.add_input_stub(“StubRule”, Stub.SHORT_START)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_schedule">
+<span class="sig-name descname"><span class="pre">add_schedule</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">schedule_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">schedule_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dates</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">date_format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'DD-MMM-YYYY'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_schedule" title="Link to this definition">#</a></dt>
+<dd><p>Add a schedule (row) and return the Schedule object.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>schedule_id</strong> (<em>str</em>) – Unique identifier for this schedule</p></li>
+<li><p><strong>schedule_type</strong> (<a class="reference internal" href="#lseg_analytics.pricing.priceit.pit_payoff.ScheduleType" title="lseg_analytics.pricing.priceit.pit_payoff.ScheduleType"><em>ScheduleType</em></a><em> | </em><em>str</em><em> | </em><em>None</em>) – Type of schedule, optional if explict dates are provided</p></li>
+<li><p><strong>description</strong> (<em>str</em><em> | </em><a class="reference internal" href="lseg_analytics.pricing.priceit.pit_formula_base.html#lseg_analytics.pricing.priceit.pit_formula_base.FormulaExpression" title="lseg_analytics.pricing.priceit.pit_formula_base.FormulaExpression"><em>FormulaExpression</em></a><em> | </em><em>None</em>) – Schedule description, optional if explicit dates are provided</p></li>
+<li><p><strong>dates</strong> (<em>List</em><em>[</em><em>List</em><em>] </em><em>| </em><em>None</em>) – Optional list of lists containing explicit schedule dates (same format as add_input_schedule).</p></li>
+<li><p><strong>date_format</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Schedule object that can be used to set cell values</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#lseg_analytics.pricing.priceit.pit_payoff.Schedule" title="lseg_analytics.pricing.priceit.pit_payoff.Schedule"><em>Schedule</em></a></p>
+</dd>
+</dl>
+<p class="rubric">Example</p>
+<p>strike = payoff.add_schedule(“strike”, ScheduleType.AT_DATE, “2025-01-15”)
+# Use: variable[strike] = formula</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_variable">
+<span class="sig-name descname"><span class="pre">add_variable</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">suffix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_variable" title="Link to this definition">#</a></dt>
+<dd><p>Add a variable (column) and return the Variable object.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> – Variable name (str) or AssetRef for basket expansion</p></li>
+<li><p><strong>suffix</strong> (<em>str</em>) – Optional suffix when using AssetRef (creates “{asset.name}_{suffix}”)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Variable object that can be used to set cell values or in formulas</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#lseg_analytics.pricing.priceit.pit_payoff.Variable" title="lseg_analytics.pricing.priceit.pit_payoff.Variable"><em>Variable</em></a></p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<p># Direct variable name
+price = payoff.add_variable(“Price”)</p>
+<p># Basket expansion with AssetRef
+for asset in basket:</p>
+<blockquote>
+<div><p>perf = payoff.add_variable(asset, “Performance”)
+# Creates “AAPL_Performance”, “MSFT_Performance”, etc.</p>
+</div></blockquote>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.Payoff.build_inputs">
+<span class="sig-name descname"><span class="pre">build_inputs</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.build_inputs" title="Link to this definition">#</a></dt>
+<dd><p>Serialize all inputs to PIT JSON format.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>List of input dictionaries ready for JSON serialization</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>NotImplementedError</strong> – If any input uses an unimplemented type</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>List</em>[<em>dict</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.Payoff.build_payoff">
+<span class="sig-name descname"><span class="pre">build_payoff</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.build_payoff" title="Link to this definition">#</a></dt>
+<dd><p>Build the final payoff_description table</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>List</em>[<em>List</em>[<em>str</em>]]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.Payoff.compile">
+<span class="sig-name descname"><span class="pre">compile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_json</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exe_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">open_html</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Object</span> <span class="pre">Browser'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">html_only</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.compile" title="Link to this definition">#</a></dt>
+<dd><p>Temporary QPS-pending compile entrypoint.</p>
+<p>Local binary compilation is intentionally disabled for extension compatibility.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>input_json</strong> (<em>str</em>) – Path to PIT JSON input file.</p></li>
+<li><p><strong>exe_path</strong> (<em>str</em><em> | </em><em>None</em>) – Reserved for future use.</p></li>
+<li><p><strong>open_html</strong> (<em>bool</em>) – Reserved for future use.</p></li>
+<li><p><strong>title</strong> (<em>str</em>) – Reserved for future use.</p></li>
+<li><p><strong>html_only</strong> (<em>bool</em>) – Reserved for future use.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>CompileResult indicating that compile will be provided via QPS.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>str</em> | <a class="reference internal" href="#lseg_analytics.pricing.priceit.pit_payoff.CompileResult" title="lseg_analytics.pricing.priceit.pit_payoff.CompileResult"><em>CompileResult</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.Payoff.date_format">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">date_format</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.date_format" title="Link to this definition">#</a></dt>
+<dd><p>Get the output date format used for serialization.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.Payoff.preview">
+<span class="sig-name descname"><span class="pre">preview</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.preview" title="Link to this definition">#</a></dt>
+<dd><p>Preview the table in a readable format</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>str</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.Payoff.to_description_json">
+<span class="sig-name descname"><span class="pre">to_description_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">file_path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.to_description_json" title="Link to this definition">#</a></dt>
+<dd><p>Write the payoff table to a JSON file.</p>
+<p>Creates the file if it doesn’t exist, overwrites if it does.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>file_path</strong> (<em>str</em>) – Path to the JSON file to write</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+<p class="rubric">Example</p>
+<p>payoff.to_description_json(“output/my_product.json”)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.Payoff.to_json">
+<span class="sig-name descname"><span class="pre">to_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">file_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ccy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">valuation_date</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">header</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.to_json" title="Link to this definition">#</a></dt>
+<dd><p>Serialize the entire payoff to PIT compiler JSON format.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>file_path</strong> (<em>str</em>) – Path to output JSON file</p></li>
+<li><p><strong>ccy</strong> (<em>str</em><em> | </em><em>None</em>) – Currency code (default: uses self.product_ccy)</p></li>
+<li><p><strong>valuation_date</strong> (<em>str</em><em> | </em><em>None</em>) – Valuation date in DD/MM/YYYY format (default: today)</p></li>
+<li><p><strong>header</strong> (<em>dict</em><em> | </em><em>None</em>) – Optional header dict (default: basic header with Verbose=Yes)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+<p class="rubric">Example</p>
+<p>payoff.to_json(“output/product.json”)
+payoff.to_json(“output/product.json”, ccy=”GBP”)  # Override currency</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ValueError</strong> – If required fields (product_id, product_ccy) are missing</p></li>
+<li><p><strong>NotImplementedError</strong> – If any input uses an unimplemented type</p></li>
+</ul>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>file_path</strong> (<em>str</em>)</p></li>
+<li><p><strong>ccy</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>valuation_date</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>header</strong> (<em>dict</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.Schedule">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">Schedule</span></span><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.Schedule" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Represents a schedule (row) in the payoff table</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.Schedule.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">schedule_type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">payoff</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.Schedule.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> (<em>str</em>)</p></li>
+<li><p><strong>schedule_type</strong> (<a class="reference internal" href="#lseg_analytics.pricing.priceit.pit_payoff.ScheduleType" title="lseg_analytics.pricing.priceit.pit_payoff.ScheduleType"><em>ScheduleType</em></a>)</p></li>
+<li><p><strong>description</strong> (<em>str</em><em> | </em><a class="reference internal" href="lseg_analytics.pricing.priceit.pit_formula_base.html#lseg_analytics.pricing.priceit.pit_formula_base.FormulaExpression" title="lseg_analytics.pricing.priceit.pit_formula_base.FormulaExpression"><em>FormulaExpression</em></a>)</p></li>
+<li><p><strong>payoff</strong> (<a class="reference internal" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff" title="lseg_analytics.pricing.priceit.pit_payoff.Payoff"><em>Payoff</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.ScheduleType">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">ScheduleType</span></span><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.ScheduleType" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.ScheduleType.ALL_THE_TIME">
+<span class="sig-name descname"><span class="pre">ALL_THE_TIME</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'AllTheTime'</span></em><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.ScheduleType.ALL_THE_TIME" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.ScheduleType.AT_DATE">
+<span class="sig-name descname"><span class="pre">AT_DATE</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'AtDate'</span></em><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.ScheduleType.AT_DATE" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.ScheduleType.ON_SCHEDULE">
+<span class="sig-name descname"><span class="pre">ON_SCHEDULE</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'OnSchedule'</span></em><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.ScheduleType.ON_SCHEDULE" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.ScheduleType.ON_SCHEDULE_PERIOD_END">
+<span class="sig-name descname"><span class="pre">ON_SCHEDULE_PERIOD_END</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'OnSchedule</span> <span class="pre">PeriodEnd'</span></em><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.ScheduleType.ON_SCHEDULE_PERIOD_END" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.ScheduleType.ON_SCHEDULE_PERIOD_START">
+<span class="sig-name descname"><span class="pre">ON_SCHEDULE_PERIOD_START</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'OnSchedule</span> <span class="pre">PeriodStart'</span></em><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.ScheduleType.ON_SCHEDULE_PERIOD_START" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.ScheduleType.ON_USER_SCHEDULE">
+<span class="sig-name descname"><span class="pre">ON_USER_SCHEDULE</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'OnUserSchedule'</span></em><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.ScheduleType.ON_USER_SCHEDULE" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.Variable">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">Variable</span></span><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.Variable" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="lseg_analytics.pricing.priceit.pit_formula_base.html#lseg_analytics.pricing.priceit.pit_formula_base.FormulaExpression" title="lseg_analytics.pricing.priceit.pit_formula_base.FormulaExpression"><code class="xref py py-class docutils literal notranslate"><span class="pre">FormulaExpression</span></code></a></p>
+<p>Represents a variable (column) in the payoff table</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.Variable.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">payoff</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.Variable.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>)</p></li>
+<li><p><strong>payoff</strong> (<a class="reference internal" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff" title="lseg_analytics.pricing.priceit.pit_payoff.Payoff"><em>Payoff</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lseg_analytics.pricing.priceit.pit_payoff.Variable.to_string">
+<span class="sig-name descname"><span class="pre">to_string</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lseg_analytics.pricing.priceit.pit_payoff.Variable.to_string" title="Link to this definition">#</a></dt>
+<dd><p>When used in a ！……ula。。！eference with [t] notation</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>str</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="lseg_analytics.pricing.priceit.pit_keywords.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">lseg_analytics.pricing.priceit.pit_keywords module</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="lseg_analytics.pricing.reference_data.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">lseg_analytics.pricing.reference_data package</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.CellAccessor"><code class="docutils literal notranslate"><span class="pre">CellAccessor</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.CellAccessor.__init__"><code class="docutils literal notranslate"><span class="pre">CellAccessor.__init__()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.CompileResult"><code class="docutils literal notranslate"><span class="pre">CompileResult</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.CompileResult.__init__"><code class="docutils literal notranslate"><span class="pre">CompileResult.__init__()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.CompileResult.has_compiler_error"><code class="docutils literal notranslate"><span class="pre">CompileResult.has_compiler_error</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.CompileResult.html_path"><code class="docutils literal notranslate"><span class="pre">CompileResult.html_path</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.CompileResult.message"><code class="docutils literal notranslate"><span class="pre">CompileResult.message</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.CompileResult.success"><code class="docutils literal notranslate"><span class="pre">CompileResult.success</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.CompileResult.xml_path"><code class="docutils literal notranslate"><span class="pre">CompileResult.xml_path</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.CreditAsset"><code class="docutils literal notranslate"><span class="pre">CreditAsset</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.CreditAsset.__init__"><code class="docutils literal notranslate"><span class="pre">CreditAsset.__init__()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.CreditAsset.alive"><code class="docutils literal notranslate"><span class="pre">CreditAsset.alive</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.CreditAsset.ccy"><code class="docutils literal notranslate"><span class="pre">CreditAsset.ccy</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.CreditAsset.code"><code class="docutils literal notranslate"><span class="pre">CreditAsset.code</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.CreditAsset.notional"><code class="docutils literal notranslate"><span class="pre">CreditAsset.notional</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.CreditAsset.recovery_rate"><code class="docutils literal notranslate"><span class="pre">CreditAsset.recovery_rate</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.CreditAsset.to_dict"><code class="docutils literal notranslate"><span class="pre">CreditAsset.to_dict()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Input"><code class="docutils literal notranslate"><span class="pre">Input</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Input.__init__"><code class="docutils literal notranslate"><span class="pre">Input.__init__()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Input.iter_assets"><code class="docutils literal notranslate"><span class="pre">Input.iter_assets()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Input.to_dict"><code class="docutils literal notranslate"><span class="pre">Input.to_dict()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Input.to_string"><code class="docutils literal notranslate"><span class="pre">Input.to_string()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.InputType"><code class="docutils literal notranslate"><span class="pre">InputType</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.InputType.BASKET"><code class="docutils literal notranslate"><span class="pre">InputType.BASKET</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.InputType.CREDIT_BASKET"><code class="docutils literal notranslate"><span class="pre">InputType.CREDIT_BASKET</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.InputType.CURVE"><code class="docutils literal notranslate"><span class="pre">InputType.CURVE</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.InputType.DATE"><code class="docutils literal notranslate"><span class="pre">InputType.DATE</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.InputType.DATE_TABLE"><code class="docutils literal notranslate"><span class="pre">InputType.DATE_TABLE</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.InputType.SCHEDULE"><code class="docutils literal notranslate"><span class="pre">InputType.SCHEDULE</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.InputType.STRING"><code class="docutils literal notranslate"><span class="pre">InputType.STRING</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.InputType.STRING_MATRIX"><code class="docutils literal notranslate"><span class="pre">InputType.STRING_MATRIX</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff"><code class="docutils literal notranslate"><span class="pre">Payoff</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.SUPPORTED_DATE_FORMATS"><code class="docutils literal notranslate"><span class="pre">Payoff.SUPPORTED_DATE_FORMATS</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.__init__"><code class="docutils literal notranslate"><span class="pre">Payoff.__init__()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input"><code class="docutils literal notranslate"><span class="pre">Payoff.add_input()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input_basket"><code class="docutils literal notranslate"><span class="pre">Payoff.add_input_basket()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input_calendar"><code class="docutils literal notranslate"><span class="pre">Payoff.add_input_calendar()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input_curve"><code class="docutils literal notranslate"><span class="pre">Payoff.add_input_curve()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input_date_rule"><code class="docutils literal notranslate"><span class="pre">Payoff.add_input_date_rule()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input_daycount"><code class="docutils literal notranslate"><span class="pre">Payoff.add_input_daycount()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input_frequency"><code class="docutils literal notranslate"><span class="pre">Payoff.add_input_frequency()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input_ir_index_type"><code class="docutils literal notranslate"><span class="pre">Payoff.add_input_ir_index_type()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input_map"><code class="docutils literal notranslate"><span class="pre">Payoff.add_input_map()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input_pay_receive"><code class="docutils literal notranslate"><span class="pre">Payoff.add_input_pay_receive()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input_pay_timing"><code class="docutils literal notranslate"><span class="pre">Payoff.add_input_pay_timing()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input_reset_timing"><code class="docutils literal notranslate"><span class="pre">Payoff.add_input_reset_timing()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input_schedule"><code class="docutils literal notranslate"><span class="pre">Payoff.add_input_schedule()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input_string_matrix"><code class="docutils literal notranslate"><span class="pre">Payoff.add_input_string_matrix()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_input_stub"><code class="docutils literal notranslate"><span class="pre">Payoff.add_input_stub()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_schedule"><code class="docutils literal notranslate"><span class="pre">Payoff.add_schedule()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.add_variable"><code class="docutils literal notranslate"><span class="pre">Payoff.add_variable()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.build_inputs"><code class="docutils literal notranslate"><span class="pre">Payoff.build_inputs()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.build_payoff"><code class="docutils literal notranslate"><span class="pre">Payoff.build_payoff()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.compile"><code class="docutils literal notranslate"><span class="pre">Payoff.compile()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.date_format"><code class="docutils literal notranslate"><span class="pre">Payoff.date_format</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.preview"><code class="docutils literal notranslate"><span class="pre">Payoff.preview()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.to_description_json"><code class="docutils literal notranslate"><span class="pre">Payoff.to_description_json()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Payoff.to_json"><code class="docutils literal notranslate"><span class="pre">Payoff.to_json()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Schedule"><code class="docutils literal notranslate"><span class="pre">Schedule</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Schedule.__init__"><code class="docutils literal notranslate"><span class="pre">Schedule.__init__()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.ScheduleType"><code class="docutils literal notranslate"><span class="pre">ScheduleType</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.ScheduleType.ALL_THE_TIME"><code class="docutils literal notranslate"><span class="pre">ScheduleType.ALL_THE_TIME</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.ScheduleType.AT_DATE"><code class="docutils literal notranslate"><span class="pre">ScheduleType.AT_DATE</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.ScheduleType.ON_SCHEDULE"><code class="docutils literal notranslate"><span class="pre">ScheduleType.ON_SCHEDULE</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.ScheduleType.ON_SCHEDULE_PERIOD_END"><code class="docutils literal notranslate"><span class="pre">ScheduleType.ON_SCHEDULE_PERIOD_END</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.ScheduleType.ON_SCHEDULE_PERIOD_START"><code class="docutils literal notranslate"><span class="pre">ScheduleType.ON_SCHEDULE_PERIOD_START</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.ScheduleType.ON_USER_SCHEDULE"><code class="docutils literal notranslate"><span class="pre">ScheduleType.ON_USER_SCHEDULE</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Variable"><code class="docutils literal notranslate"><span class="pre">Variable</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Variable.__init__"><code class="docutils literal notranslate"><span class="pre">Variable.__init__()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lseg_analytics.pricing.priceit.pit_payoff.Variable.to_string"><code class="docutils literal notranslate"><span class="pre">Variable.to_string()</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By LSEG
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, London Stock Exchange Group.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,2409 @@
+
+<!DOCTYPE html>
+
+<html data-content_root="../../../" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Credit Curves Fundamentals — lseg-analytics-pricing 3.0.0b1 documentation</title>
+<script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+<!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+<noscript>
+<style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+</noscript>
+<!-- Loaded before other Sphinx assets -->
+<link href="../../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet"/>
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet"/>
+<link href="../../../_static/pygments.css?v=8f2a1f02" rel="stylesheet" type="text/css"/>
+<link href="../../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" rel="stylesheet" type="text/css"/>
+<link href="../../../_static/sphinx-codeautolink.css?v=b2176991" rel="stylesheet" type="text/css"/>
+<link href="../../../_static/copybutton.css?v=76b2166b" rel="stylesheet" type="text/css"/>
+<link href="../../../_static/nbsphinx-code-cells.css?v=2aa19091" rel="stylesheet" type="text/css"/>
+<link href="../../../_static/custom.css?v=d43f83be" rel="stylesheet" type="text/css"/>
+<!-- So that users can add custom icons -->
+<script src="../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+<!-- Pre-loaded scripts that we'll load fully later -->
+<link as="script" href="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" rel="preload"/>
+<link as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" rel="preload"/>
+<script src="../../../_static/documentation_options.js?v=dc3f8073"></script>
+<script src="../../../_static/doctools.js?v=9bcbadda"></script>
+<script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+<script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../../../_static/copybutton.js?v=f281be69"></script>
+<script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+<script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+<script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+<script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/lfa/credit-curves/Credit_Curves_Fundamentals';</script>
+<link href="../../../genindex.html" rel="index" title="Index"/>
+<link href="../../../search.html" rel="search" title="Search"/>
+<link href="../eq-volatilities/Equity_Volatility_Fundamentals.html" rel="next" title="Equity Volatility Fundamentals"/>
+<link href="../commodities-curves/Commodity_Curves_Fundamentals.html" rel="prev" title="Commodity Curves Fundamentals"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="en" name="docsearch:language"/>
+<meta content="" name="docsearch:version"/>
+</head>
+<body data-bs-root-margin="0px 0px -60%" data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-default-mode="" data-offset="180">
+<div class="skip-link d-print-none" id="pst-skip-link"><a href="#main-content">Skip to main content</a></div>
+<div id="pst-scroll-pixel-helper"></div>
+<button class="btn rounded-pill" id="pst-back-to-top" type="button">
+<i class="fa-solid fa-arrow-up"></i>Back to top</button>
+<dialog id="pst-search-dialog">
+<form action="../../../search.html" class="bd-search d-flex align-items-center" method="get">
+<i class="fa-solid fa-magnifying-glass"></i>
+<input aria-label="Search..." autocapitalize="off" autocomplete="off" autocorrect="off" class="form-control" name="q" placeholder="Search..." spellcheck="false" type="search"/>
+<span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+</dialog>
+<div class="pst-async-banner-revealer d-none">
+<aside aria-label="Version warning" class="d-none d-print-none" id="bd-header-version-warning"></aside>
+</div>
+<header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+</header>
+<div class="bd-container">
+<div class="bd-container__inner bd-page-width">
+<dialog id="pst-primary-sidebar-modal"></dialog>
+<div class="bd-sidebar-primary bd-sidebar" id="pst-primary-sidebar">
+<div class="sidebar-header-items sidebar-primary__section">
+</div>
+<div class="sidebar-primary-items__start sidebar-primary__section">
+<div class="sidebar-primary-item">
+<a class="navbar-brand logo" href="../../../index.html">
+<img alt="lseg-analytics-pricing 3.0.0b1 documentation - Home" class="logo__image only-light" src="../../../_static/lseg-logo.webp"/>
+<img alt="lseg-analytics-pricing 3.0.0b1 documentation - Home" class="logo__image only-dark pst-js-only" src="../../../_static/lseg-logo.webp"/>
+</a></div>
+<div class="sidebar-primary-item">
+<button aria-label="Search" class="btn search-button-field search-button__button pst-js-only" data-bs-placement="bottom" data-bs-toggle="tooltip" title="Search">
+<i class="fa-solid fa-magnifying-glass"></i>
+<span class="search-button__default-text">Search</span>
+<span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+<div class="sidebar-primary-item"><nav aria-label="Main" class="bd-links bd-docs-nav">
+<div class="bd-toc-item navbar-nav active">
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../config.html">Configuration</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../api.html">API Reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.async_handler.html">lseg_analytics.pricing.async_handler package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.common.html">lseg_analytics.pricing.common package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.delivery.html">lseg_analytics.pricing.delivery package</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.priceit.html">lseg_analytics.pricing.priceit package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.priceit.pit_constants.html">lseg_analytics.pricing.priceit.pit_constants module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.priceit.pit_enums.html">lseg_analytics.pricing.priceit.pit_enums module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.priceit.pit_formula.html">lseg_analytics.pricing.priceit.pit_formula module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.priceit.pit_formula_base.html">lseg_analytics.pricing.priceit.pit_formula_base module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.priceit.pit_keywords.html">lseg_analytics.pricing.priceit.pit_keywords module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.priceit.pit_payoff.html">lseg_analytics.pricing.priceit.pit_payoff module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.html">lseg_analytics.pricing.reference_data package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html">lseg_analytics.pricing.reference_data.calendars package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.reference_data.floating_rate_indices.html">lseg_analytics.pricing.reference_data.floating_rate_indices package</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.market_data.html">lseg_analytics.pricing.market_data package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.market_data.commodities_curves.html">lseg_analytics.pricing.market_data.commodities_curves package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html">lseg_analytics.pricing.market_data.credit_curves package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.market_data.eq_volatility.html">lseg_analytics.pricing.market_data.eq_volatility package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html">lseg_analytics.pricing.market_data.fx_forward_curves package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.market_data.fx_volatility.html">lseg_analytics.pricing.market_data.fx_volatility package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.market_data.inflation_curves.html">lseg_analytics.pricing.market_data.inflation_curves package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.market_data.interest_rate_curves.html">lseg_analytics.pricing.market_data.interest_rate_curves package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.market_data.ipa_interest_rate_curves.html">lseg_analytics.pricing.market_data.ipa_interest_rate_curves package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.market_data.ircaplet_volatility.html">lseg_analytics.pricing.market_data.ircaplet_volatility package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.market_data.irswaption_volatility.html">lseg_analytics.pricing.market_data.irswaption_volatility package</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.html">lseg_analytics.pricing.instruments package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.bond.html">lseg_analytics.pricing.instruments.bond package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.bond_future.html">lseg_analytics.pricing.instruments.bond_future package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.cap_floor.html">lseg_analytics.pricing.instruments.cap_floor package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.cds.html">lseg_analytics.pricing.instruments.cds package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.forward_rate_agreement.html">lseg_analytics.pricing.instruments.forward_rate_agreement package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.fx_forwards.html">lseg_analytics.pricing.instruments.fx_forwards package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.fx_spots.html">lseg_analytics.pricing.instruments.fx_spots package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.ir_swaps.html">lseg_analytics.pricing.instruments.ir_swaps package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.loans.html">lseg_analytics.pricing.instruments.loans package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.options.html">lseg_analytics.pricing.instruments.options package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.repo.html">lseg_analytics.pricing.instruments.repo package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.structured_notes.html">lseg_analytics.pricing.instruments.structured_notes package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.structured_products.html">lseg_analytics.pricing.instruments.structured_products package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.swaption.html">lseg_analytics.pricing.instruments.swaption package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.instruments.term_deposit.html">lseg_analytics.pricing.instruments.term_deposit package</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.job_manager.html">lseg_analytics.pricing.job_manager package</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.templates.html">lseg_analytics.pricing.templates package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.templates.instrument_templates.html">lseg_analytics.pricing.templates.instrument_templates package</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../apiref/gen/lseg_analytics.pricing.yield_book_rest.html">lseg_analytics.pricing.yield_book_rest package</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../helpers.html">Helpers</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../../../examples.html">Examples and Demos</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../bond-futures/Bond_Future_Fundamentals.html">Bond Future Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../bonds/Bonds_Fundamentals.html">Bond Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../calendars/cal0_calendars-fundamentals.html">Calendars Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cap-floors/CapFloor_Fundamentals.html">CapFloor Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cds/CDS_Fundamentals.html">Credit Default Swaps (CDS) Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../commodities-curves/Commodity_Curves_Fundamentals.html">Commodity Curves Fundamentals</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Credit Curves Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../eq-volatilities/Equity_Volatility_Fundamentals.html">Equity Volatility Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../floating-rate-indices/Floating_Rate_Indices_Fundamentals.html">Floating Rate Indices Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../forward-rate-agreements/FRA_Fundamentals.html">Forward Rate Agreements Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fx-forward-curves/fx1_fx-forward-fundamentals.html">FX Forward Curves Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fx-forwards/Fx_Forwards_Fundamentals.html">FX Forwards Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fx-volatilities/FX_Volatility_Fundamentals.html">FX Volatility Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../inflation-curves/Inflation_Curves_Fundamentals.html">Inflation Curves Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../instrument-templates/Instrument_Templates_Fundamentals.html">Instrument Templates Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../interest-rate-curves/IR_Curves_Fundamentals.html">Interest Rate Curves Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ir-swaps/IR_Swaps_Fundamentals.html">Interest Rate Swaps Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ircaplet-volatilities/Caplets_Volatility_Fundamentals.html">IR Caplets Volatility Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../irswaption-volatilities/Swaption_Volatility_Fundamentals.html">Swaption Volatility Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../loans/Loans_Fundamentals.html">Loans Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../options/Equity_Options_Fundamentals.html">Equity Options Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../options/FX_Options_Fundamentals.html">FX Options Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../repos/Bond_Repo_Fundamentals.html">Bond Repo Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structured-products/TARF_Fundamentals.html">Target Accrual Redemption Forward (TARF) Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structured-products/Tutorial_PriceIt_Fundamentals.html">Build Structured Product Definitions with PriceIt</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../swaptions/Swaption_Fundamentals.html">Swaption Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../term-deposits/Term_Deposits_Fundamentals.html">Term Deposits Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../yieldbook-rest/YieldBook-Rest-Fundamentals.html">Yield Book Fundamentals</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../bond_futures_workflows.html">Bond Futures Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../bond-futures/workflows/Bond_Future_Parametrization.html">Bond Future Parametrization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../bond_workflows.html">Bonds Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../bonds/workflows/Bonds_Cashflows.html">Bond Cashflows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../bonds/workflows/Bonds_FRN.html">Bond FRN Analytics and Cashflows</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../calendars_workflows.html">Calendars Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../calendars/workflows/1_generating_public_holidays_using_an_LSEG-defined_calendar.html">Generate public holidays using an LSEG-defined calendar</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../calendars/workflows/2_adding_a_period_to_a_date_taking_holidays_into_account.html">Adding periods to a date, taking holidays into account</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../calendars/workflows/3_counting_days_and_periods_between_two_dates_taking_holidays_into_account.html">Counting days and periods between two dates, taking holidays into account</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../calendars/workflows/4_generating_a_date_schedule_taking_holidays_into_account.html">Generate a date schedule, taking holidays into account</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../calendars/workflows/5_manipulate_user-defined_calendars.html">Manipulate user-defined calendars</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../cap_floors_workflows.html">CapFloor Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../cap-floors/workflows/CapFloor_Cashflows.html">CapFloor Cashflows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../cap-floors/workflows/CapFloor_Sensitivities.html">CapFloor Sensitivities</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../cds_workflows.html">Credit Default Swaps Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../cds/workflows/CDS_Advanced_User_Defined_with_2_Legs.html">Credit Default Swaps (CDS) Advanced User Defined 2 Legs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../cds/workflows/CDS_Cashflows_And_Survival_Probabilities.html">Credit Default Swaps (CDS) Cashflows &amp; Survival Probabilities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../cds/workflows/CDS_with_Index_RIC.html">Credit Default Swaps (CDS) with Index RIC</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../credit_curves_workflows.html">Credit Curves Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="workflows/Credit_Curves_Calibration_Methods.html">Credit Curves Calibration Methods</a></li>
+<li class="toctree-l3"><a class="reference internal" href="workflows/Credit_Curves_Comparison_Between_Issuers.html">Credit Curves Comparison between Issuers</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../eq_volatilities_workflows.html">ETI Volatility Surfaces Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../eq-volatilities/workflows/Equity_Volatility_Layouts.html">Equity Volatility Layouts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../eq-volatilities/workflows/Equity_Volatility_Model_Comparison.html">Equity Volatility Model Comparison</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../eq-volatilities/workflows/Equity_Volatility_Parameterization.html">Equity Volatility Parameterization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../forward_rate_agreement_workflows.html">Forward Rate Agreements Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../forward-rate-agreements/workflows/FRA_cash_settlement.html">Forward Rate Agreements Cash Settlement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../forward-rate-agreements/workflows/FRA_pricing_broken_date.html">Forward Rate Agreements Pricing on Broken Date</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../fx_forward_curve_workflows.html">FX Forward Curve Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../fx-forward-curves/workflows/1_calculate_an_FX_forward_curve_defined_by_LSEG.html">Calculate an FX Forward curve defined by LSEG</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../fx-forward-curves/workflows/2_create_an_FX_forward_curve_from_FX_forward_constituents.html">Create an FX Forward curve using FX Forward constituents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../fx-forward-curves/workflows/3_create_an_FX_forward_curve_from_deposit_constituents.html">Create and save an FX Forward curve from deposit constituents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../fx-forward-curves/workflows/4_create_an_FX_forward_curve_from_sources.html">Create and save an FX Forward curve from sources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../fx-forward-curves/workflows/5_create_an_FX_forward_curve_from_cbs_and_IR_curves.html">Create and Save an FX Forward Curve from Currency Basis Swaps</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../fx_forward_workflows.html">FX Forwards Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../fx-forwards/workflows/1_price_an_FX_forward_on_broken_dates.html">Price an FX Forward on broken dates or non standard tenors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../fx-forwards/workflows/2_price_an_FX_forward_using_an_LSEG-defined_curve.html">Price an FX Forward using an LSEG-defined curve</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../fx-forwards/workflows/3_value_an_FX_forward_using_an_LSEG-defined_curve.html">Value an FX Forward using an LSEG-defined curve</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../fx_volatilities_workflows.html">FX Volatility Surfaces Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../fx-volatilities/workflows/Fx_Volatility_Layouts.html">FX Volatility Layouts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../fx-volatilities/workflows/Fx_Volatility_Model_Comparison.html">FX Volatility Model Comparison</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../fx-volatilities/workflows/Fx_Volatility_Parameterization.html">FX Volatility Parameterization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../inflation_curves_workflows.html">Inflation Curves Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../inflation-curves/workflows/Inflation_Curves_Override_CPIs_Parameterization.html">Inflation Curves Override CPIs &amp; Parameterization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../inflation-curves/workflows/Inflation_Curves_Seasonality.html">Inflation Curves Seasonality Adjustment</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../ir_swaps_workflows.html">IR Swaps Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../ir-swaps/workflows/10_capped_floored_swaps_valuation.html">Capped Floored Swaps Valuation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ir-swaps/workflows/1_interest_rate_swaps_templates.html">Interest Rate Swaps Templates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ir-swaps/workflows/2_interest_rate_indices.html">Interest Rate Indices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ir-swaps/workflows/3_interest_rate_swaps_valuation.html">Valuing Interest Rate Swaps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ir-swaps/workflows/4_cross_currency_basis_swap_valuation.html">Valuing Cross Currency Basis Swaps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ir-swaps/workflows/5_cross_currency_swap_valuation.html">Valuing Cross Currency Basis Swaps (fixed to float)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ir-swaps/workflows/6_non_deliverable_swap_valuation.html">Valuing NDCCS (Non deliverable cross currency swaps)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ir-swaps/workflows/7_IR_Vanilla_Swaps_OTC.html">Interest Rate Vanilla Swaps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ir-swaps/workflows/8_Cross_Currency_Swaps_OTC.html">Cross Currency Swaps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ir-swaps/workflows/9_inflation_swaps_valuation.html">Inflation Swaps Valuation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../ircaplet_volatilities_workflows.html">Interest Rate Caplets Volatility Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../ircaplet-volatilities/workflows/Caplets_Volatility_Layout.html">IR Caplets Volatility Layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ircaplet-volatilities/workflows/Caplets_Volatility_Parametrization.html">IR Caplets Volatility Parametrization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../irswaption_volatilities_workflows.html">Swaption Volatility Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../irswaption-volatilities/workflows/Swaption_Volatility_Parametrisation.html">Swaption Volatility Parametrisation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../options_workflows.html">Options Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../options/workflows/1_Vanilla_OTC_Option.html">Vanilla OTC Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../options/workflows/2_Asian_OTC_Option.html">Asian OTC Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../options/workflows/4_DoubleBarrier_OTC_Option.html">Double Barrier OTC Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../options/workflows/5_FX_Vanilla_OTC_Option.html">FX Vanilla OTC Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../options/workflows/6_FX_Asian_OTC_Option.html">FX Asian OTC Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../options/workflows/8_FX_BarrierDown_OTC_Option.html">FX Barrier Down OTC Options</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../repos_workflows.html">Bond Repo Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../repos/workflows/Bond_Repo_Cashflows.html">Bond Repo Cashflows</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../structured_notes_workflows.html">Structured Notes Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../structured-notes/workflows/Structured_Notes.html">Structured Notes</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../structured_products_workflows.html">Structured Products Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/CMS_Swap_Capped_Price-It_Payoff_Builder.html">CMS Swap Capped - Price-It Payoff Builder with Python</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/ELN_Autocallable_Athena_basket.html">Equity Linked Notes - Autocallable Athena (basket)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/ELN_Autocallable_Athena_single.html">Equity Linked Notes - Autocallable Athena (single)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/ELN_Autocallable_PhoenixMemory_basket.html">Equity Linked Notes - Autocallable Phoenix Memory (basket)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/ELN_Autocallable_PhoenixMemory_basket_Price-It_Payoff_Builder.html">Equity Linked Notes - Autocallable Phoenix Memory (basket) - Price-It Payoff Builder with Python</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/ELN_Autocallable_PhoenixMemory_single.html">Equity Linked Notes - Autocallable Phoenix Memory (single)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/ELN_Autocallable_Phoenix_basket.html">Equity Linked Notes - Autocallable Phoenix (basket)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/ELN_Autocallable_Phoenix_single.html">Equity Linked Notes - Autocallable Phoenix (single)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/ELN_ReverseConvertible_basket.html">Equity Linked Notes - Reverse Convertible (basket)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/ELN_ReverseConvertible_single.html">Equity Linked Notes - Reverse Convertible (single)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/ELN_ReverseConvertible_single_Price-It_Payoff_Builder.html">Equity Linked Notes - Reverse Convertible (single) - Price-It Payoff Builder with Python</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/Range_Accrual_Basics.html">Range Accrual Basics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/Range_Accrual_Basics_Price-It_Payoff_Builder.html">Range Accrual Basics - Price-It Payoff Builder with Python</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/Range_Accrual_Fixed_Funding_Leg_Callable.html">Callable Range Accrual with Fixed Funding Leg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/TARF_Barrier.html">Target Accrual Redemption Forward (TARF) Barrier</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/TARF_Dual_Strike.html">Target Accrual Redemption Forward (TARF) Dual Strike</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/TARF_Global_KO.html">Target Accrual Redemption Forward (TARF) Global KO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/TARF_Leveraged_KO.html">Target Accrual Redemption Forward (TARF) Leveraged KO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/TARF_Pivot.html">Target Accrual Redemption Forward (TARF) Pivot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structured-products/workflows/TARF_Target_KO.html">Target Accrual Redemption Forward (TARF) Target KO</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../swaption_workflows.html">Swaption Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../swaptions/workflows/Swaption_BERM.html">Swaption Bermudan swaption pricing and sensitivities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../swaptions/workflows/Swaption_EURO.html">Swaption European swaption pricing and sensitivities</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../term_deposits_workflows.html">Term Deposits Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../term-deposits/workflows/Term_Deposits_Cashflows.html">Term Deposits Cashflows</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../yieldbook_rest_workflows.html">Yield Book Rest Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../yieldbook-rest/workflows/Bulk_Functions.html">Bulk Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../yieldbook-rest/workflows/Complex_Cash_Flow.html">Complex Cash Flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../yieldbook-rest/workflows/Complex_Price_Yield.html">Complex Price Yield</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../yieldbook-rest/workflows/Complex_Scenario_Analysis.html">Complex Scenario Analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../yieldbook-rest/workflows/Multi_Scenario_Scenario_Analysis.html">Multi-Scenario Scenario Analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../yieldbook-rest/workflows/Multiple_Instruments_fetch.html">Multiple Instrument Reference Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../yieldbook-rest/workflows/Simple_Cash_Flow.html">Simple Cash Flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../yieldbook-rest/workflows/Simple_Price_Yield.html">Simple Price Yield</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../yieldbook-rest/workflows/Simple_Scenario_Analysis.html">Simple Scenario Analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../yieldbook-rest/workflows/Single_Instrument_fetch.html">Single Instrument Reference Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../yieldbook-rest/workflows/User_Defined_Instrument_Creation.html">User Defined Instrument Creation</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../changelog.html">Changelog</a></li>
+</ul>
+</div>
+</nav></div>
+</div>
+<div class="sidebar-primary-items__end sidebar-primary__section">
+<div class="sidebar-primary-item">
+<div class="flat" data-ea-manual="true" data-ea-publisher="readthedocs" data-ea-type="readthedocs-sidebar" id="ethical-ad-placement">
+</div></div>
+</div>
+</div>
+<main class="bd-main" id="main-content" role="main">
+<div class="sbt-scroll-pixel-helper"></div>
+<div class="bd-content">
+<div class="bd-article-container">
+<div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+<div class="header-article-items__start">
+<div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" data-bs-placement="bottom" data-bs-toggle="tooltip" title="Toggle primary sidebar">
+<span class="fa-solid fa-bars"></span>
+</button></div>
+</div>
+<div class="header-article-items__end">
+<div class="header-article-item">
+<div class="article-header-buttons">
+<div class="dropdown dropdown-download-buttons">
+<button aria-expanded="false" aria-label="Download this page" class="btn dropdown-toggle" data-bs-toggle="dropdown" type="button">
+<i class="fas fa-download"></i>
+</button>
+<ul class="dropdown-menu">
+<li><a class="btn btn-sm btn-download-source-button dropdown-item" data-bs-placement="left" data-bs-toggle="tooltip" href="../../../_sources/notebooks/lfa/credit-curves/Credit_Curves_Fundamentals.ipynb" target="_blank" title="Download source file">
+<span class="btn__icon-container">
+<i class="fas fa-file"></i>
+</span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+<li>
+<button class="btn btn-sm btn-download-pdf-button dropdown-item" data-bs-placement="left" data-bs-toggle="tooltip" onclick="window.print()" title="Print to PDF">
+<span class="btn__icon-container">
+<i class="fas fa-file-pdf"></i>
+</span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+</ul>
+</div>
+<button class="btn btn-sm btn-fullscreen-button pst-navbar-icon" data-bs-placement="bottom" data-bs-toggle="tooltip" onclick="toggleFullScreen()" title="Fullscreen mode">
+<span class="btn__icon-container">
+<i class="fas fa-expand"></i>
+</span>
+</button>
+<button aria-label="Color mode" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" data-bs-placement="bottom" data-bs-title="Color mode" data-bs-toggle="tooltip">
+<i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+<i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+<i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+</button>
+<button aria-label="Search" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" data-bs-placement="bottom" data-bs-toggle="tooltip" title="Search">
+<i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" data-bs-placement="bottom" data-bs-toggle="tooltip" title="Toggle secondary sidebar">
+<span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+</div>
+</div>
+</div>
+<div class="onlyprint" id="jb-print-docs-body">
+<h1>Credit Curves Fundamentals</h1>
+<!-- Table of contents -->
+<div id="print-main-content">
+<div id="jb-print-toc">
+<div>
+<h2> Contents </h2>
+</div>
+<nav aria-label="Page">
+<ul class="visible nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Credit Curves Fundamentals</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Imports">Imports</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Government-Credit-Curve">Government Credit Curve</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Data-Preparation">Data Preparation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Request-Execution">Request Execution</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Results-Display">Results Display</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Key-Sections-in-response-JSON">Key Sections in <code class="docutils literal notranslate"><span class="pre">response</span></code> JSON</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Response:-Constituents">Response: Constituents</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Response:-Curve-Definition">Response: Curve Definition</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Response:-Curve-Parameters">Response: Curve Parameters</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Response:-Curve-Points">Response: Curve Points</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#Search-and-CRUD-(Create,-Read,-Update,-Delete)-Functions">Search and CRUD (Create, Read, Update, Delete) Functions</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Create">Create</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Read">Read</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Overwrite">Overwrite</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Delete">Delete</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Search">Search</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Appendix-1:-Complete-Functions-Reference">Appendix 1: Complete Functions Reference</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Appendix-2:-Available-Government-Curves">Appendix 2: Available Government Curves</a></li>
+</ul>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div id="searchbox"></div>
+<article class="bd-article">
+<section id="Credit-Curves-Fundamentals">
+<h1>Credit Curves Fundamentals<a class="headerlink" href="#Credit-Curves-Fundamentals" title="Link to this heading">#</a></h1>
+<p>This notebook demonstrates how to access and use the <strong>Credit Curves</strong> functionalities within the <strong>LSEG Financial Analytics SDK</strong>.</p>
+<p>Credit curves represent the relationship between the credit risk of an entity (such as a corporation or government) and the time to maturity of its debt instruments. They show how credit spreads or default probabilities change over different maturities, helping investors and risk managers assess the cost of credit protection and the likelihood of default over time. In financial analytics, credit curves are essential for pricing credit derivatives, managing portfolio risk, and evaluating
+counterparty creditworthiness.</p>
+<p><strong>You will be able to:</strong></p>
+<ul class="simple">
+<li><p>Credit Curve with basic parameters</p></li>
+<li><p>Configure pricing parameters</p></li>
+<li><p>Evaluate Credit Curves Analytics</p></li>
+</ul>
+<section id="Imports">
+<h2>Imports<a class="headerlink" href="#Imports" title="Link to this heading">#</a></h2>
+<p>Import the following necessary modules:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">lseg_analytics.pricing.market_data</span></code> - for Credit Curve data construction</p></li>
+</ul>
+<p>This notebook uses external libraries <strong>pandas, matplotlib, IPython</strong>; please ensure they are installed in your Python environment (e.g. ‘pip install pandas’) before running the code.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.html#module-lseg_analytics.pricing.market_data" title="lseg_analytics.pricing.market_data"><span class="nn">lseg_analytics.pricing.market_data</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#module-lseg_analytics.pricing.market_data.credit_curves" title="lseg_analytics.pricing.market_data.credit_curves"><span class="n">credit_curves</span></a> <span class="k">as</span> <span class="n">cc</span>
+
+<span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#module-lseg_analytics.pricing.market_data.credit_curves" title="lseg_analytics.pricing.market_data.credit_curves"><span class="nn">lseg_analytics.pricing.market_data.credit_curves</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#lseg_analytics.pricing.market_data.credit_curves.create" title="lseg_analytics.pricing.market_data.credit_curves.create"><span class="n">create</span></a><span class="p">,</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#lseg_analytics.pricing.market_data.credit_curves.delete" title="lseg_analytics.pricing.market_data.credit_curves.delete"><span class="n">delete</span></a><span class="p">,</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#lseg_analytics.pricing.market_data.credit_curves.overwrite" title="lseg_analytics.pricing.market_data.credit_curves.overwrite"><span class="n">overwrite</span></a><span class="p">,</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#lseg_analytics.pricing.market_data.credit_curves.read" title="lseg_analytics.pricing.market_data.credit_curves.read"><span class="n">read</span></a><span class="p">,</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#lseg_analytics.pricing.market_data.credit_curves.search" title="lseg_analytics.pricing.market_data.credit_curves.search"><span class="n">search</span></a>
+
+<span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#module-lseg_analytics.pricing.market_data.credit_curves" title="lseg_analytics.pricing.market_data.credit_curves"><span class="nn">lseg_analytics.pricing.market_data.credit_curves</span></a><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#lseg_analytics.pricing.market_data.credit_curves.CreditCurveParameters" title="lseg_analytics.pricing._basic_client.models._models.CreditCurveParameters"><span class="n">CreditCurveParameters</span></a><span class="p">,</span>
+    <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#lseg_analytics.pricing.market_data.credit_curves.CalibrationParameters" title="lseg_analytics.pricing._basic_client.models._models.CalibrationParameters"><span class="n">CalibrationParameters</span></a><span class="p">,</span>
+    <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#lseg_analytics.pricing.market_data.credit_curves.CreditCurveRequestItem" title="lseg_analytics.pricing._basic_client.models._models.CreditCurveRequestItem"><span class="n">CreditCurveRequestItem</span></a><span class="p">,</span>
+    <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#lseg_analytics.pricing.market_data.credit_curves.CreditCurveDefinition" title="lseg_analytics.pricing._basic_client.models._models.CreditCurveDefinition"><span class="n">CreditCurveDefinition</span></a><span class="p">,</span>
+    <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#lseg_analytics.pricing.market_data.credit_curves.CalibrationModelEnum" title="lseg_analytics.pricing._basic_client.models._enums.CalibrationModelEnum"><span class="n">CalibrationModelEnum</span></a><span class="p">,</span>
+    <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#lseg_analytics.pricing.market_data.credit_curves.ExtrapolationTypeEnum" title="lseg_analytics.pricing._basic_client.models._enums.ExtrapolationTypeEnum"><span class="n">ExtrapolationTypeEnum</span></a><span class="p">,</span>
+    <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.ipa_interest_rate_curves.html#lseg_analytics.pricing.market_data.ipa_interest_rate_curves.CalendarAdjustmentEnum" title="lseg_analytics.pricing._basic_client.models._enums.CalendarAdjustmentEnum"><span class="n">CalendarAdjustmentEnum</span></a><span class="p">,</span>
+    <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#lseg_analytics.pricing.market_data.credit_curves.IssuerTypeEnum" title="lseg_analytics.pricing._basic_client.models._enums.IssuerTypeEnum"><span class="n">IssuerTypeEnum</span></a><span class="p">,</span>
+    <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#lseg_analytics.pricing.market_data.credit_curves.RatingScaleSourceEnum" title="lseg_analytics.pricing._basic_client.models._enums.RatingScaleSourceEnum"><span class="n">RatingScaleSourceEnum</span></a><span class="p">,</span>
+    <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#lseg_analytics.pricing.market_data.credit_curves.CurveSubTypeEnum" title="lseg_analytics.pricing._basic_client.models._enums.CurveSubTypeEnum"><span class="n">CurveSubTypeEnum</span></a><span class="p">,</span>
+    <span class="p">)</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">IPython.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">display</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Government-Credit-Curve">
+<h2>Government Credit Curve<a class="headerlink" href="#Government-Credit-Curve" title="Link to this heading">#</a></h2>
+</section>
+<section id="Data-Preparation">
+<h2>Data Preparation<a class="headerlink" href="#Data-Preparation" title="Link to this heading">#</a></h2>
+<p>To define a Credit Curve instrument you need to follow a process:</p>
+<ol class="arabic simple">
+<li><p><strong>Credit Curve Definition</strong> - Specify Issuer parameters (Issuer, Issuer Type, Country, Currency)</p></li>
+<li><p><strong>Credit Curve Parameters</strong> - Specify Curve parameters (Date, Calibration Model, Calibration Parameters)</p></li>
+</ol>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"Step 1: Configuring Curve Definition..."</span><span class="p">)</span>
+
+<a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#lseg_analytics.pricing.market_data.credit_curves.CreditCurveDefinition" title="lseg_analytics.pricing._basic_client.models._models.CreditCurveDefinition"><span class="n">curve_definition</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#lseg_analytics.pricing.market_data.credit_curves.CreditCurveDefinition" title="lseg_analytics.pricing._basic_client.models._models.CreditCurveDefinition"><span class="n">CreditCurveDefinition</span></a><span class="p">(</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="s2">"Belgium GOV Par Benchmark Curve"</span><span class="p">,</span> <span class="c1"># combination of Name | Country | Currency | isCurrencyCountryOriginator, see Appendix 2 below</span>
+    <span class="n">issuer_type</span> <span class="o">=</span> <span class="n">IssuerTypeEnum</span><span class="o">.</span><span class="n">SOVEREIGN</span><span class="p">,</span>
+    <span class="n">country</span> <span class="o">=</span> <span class="s2">"BE"</span><span class="p">,</span>
+    <span class="n">source</span> <span class="o">=</span> <span class="n">RatingScaleSourceEnum</span><span class="o">.</span><span class="n">REFINITIV</span><span class="p">,</span>
+    <span class="n">currency</span> <span class="o">=</span> <span class="s2">"EUR"</span><span class="p">,</span>
+    <span class="n">curve_sub_type</span><span class="o">=</span><span class="n">CurveSubTypeEnum</span><span class="o">.</span><span class="n">GOVERNMENT_BENCHMARK</span><span class="p">,</span>
+    <span class="n">is_currency_country_originator</span><span class="o">=</span><span class="kc">True</span>
+<span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   Curve Name: </span><span class="si">{</span><span class="n">curve_definition</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Step 2: Configuring Curve Parameters..."</span><span class="p">)</span>
+
+
+<a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#lseg_analytics.pricing.market_data.credit_curves.CreditCurveParameters" title="lseg_analytics.pricing._basic_client.models._models.CreditCurveParameters"><span class="n">curve_parameters</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#lseg_analytics.pricing.market_data.credit_curves.CreditCurveParameters" title="lseg_analytics.pricing._basic_client.models._models.CreditCurveParameters"><span class="n">CreditCurveParameters</span></a><span class="p">(</span>
+    <span class="n">valuation_date</span> <span class="o">=</span> <span class="n">dt</span><span class="o">.</span><span class="n">date</span><span class="p">(</span><span class="mi">2025</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">19</span><span class="p">),</span> <span class="c1"># remove valuation_date to get a real-time</span>
+    <span class="n">calibration_model</span> <span class="o">=</span> <span class="n">CalibrationModelEnum</span><span class="o">.</span><span class="n">BASIS_SPLINE</span><span class="p">,</span>
+    <span class="n">calibration_parameters</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#lseg_analytics.pricing.market_data.credit_curves.CalibrationParameters" title="lseg_analytics.pricing._basic_client.models._models.CalibrationParameters"><span class="n">CalibrationParameters</span></a><span class="p">(</span>
+        <span class="n">is_monotonic</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="n">extrapolation_points_number</span> <span class="o">=</span> <span class="mi">4</span><span class="p">,</span>
+        <span class="n">extrapolation_type</span> <span class="o">=</span> <span class="n">ExtrapolationTypeEnum</span><span class="o">.</span><span class="n">EXTRAPOLATION_RIGHT_FLAT</span>
+    <span class="p">),</span>
+    <span class="n">use_duration_weighted_minimization</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="n">use_multi_dimensional_solver</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="n">calendar_adjustment</span> <span class="o">=</span> <span class="n">CalendarAdjustmentEnum</span><span class="o">.</span><span class="n">CALENDAR</span><span class="p">,</span>
+    <span class="n">use_delayed_data_if_denied</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   Curve Parameters: </span><span class="si">{</span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#lseg_analytics.pricing.market_data.credit_curves.CreditCurveParameters" title="lseg_analytics.pricing._basic_client.models._models.CreditCurveParameters"><span class="n">curve_parameters</span></a><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Step 3: Create request item..."</span><span class="p">)</span>
+
+<a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#lseg_analytics.pricing.market_data.credit_curves.CreditCurveRequestItem" title="lseg_analytics.pricing._basic_client.models._models.CreditCurveRequestItem"><span class="n">credit_curve_request</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#lseg_analytics.pricing.market_data.credit_curves.CreditCurveRequestItem" title="lseg_analytics.pricing._basic_client.models._models.CreditCurveRequestItem"><span class="n">CreditCurveRequestItem</span></a><span class="p">(</span>
+    <span class="n">curve_parameters</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#lseg_analytics.pricing.market_data.credit_curves.CreditCurveParameters" title="lseg_analytics.pricing._basic_client.models._models.CreditCurveParameters"><span class="n">curve_parameters</span></a><span class="p">,</span>
+    <span class="n">curve_definition</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#lseg_analytics.pricing.market_data.credit_curves.CreditCurveDefinition" title="lseg_analytics.pricing._basic_client.models._models.CreditCurveDefinition"><span class="n">curve_definition</span></a><span class="p">,</span>
+    <span class="n">constituents</span> <span class="o">=</span> <span class="kc">None</span> <span class="c1"># default set of constituents is used, i.e. no bonds are filtered by maturity/notional/etc</span>
+<span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   Request: </span><span class="si">{</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">credit_curve_request</span><span class="o">.</span><span class="n">as_dict</span><span class="p">(),</span><span class="w"> </span><span class="n">indent</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Step 1: Configuring Curve Definition...
+   Curve Name: Belgium GOV Par Benchmark Curve
+Step 2: Configuring Curve Parameters...
+   Curve Parameters: {'valuationDate': '2025-09-19', 'calibrationModel': 'BasisSpline', 'calibrationParameters': {'isMonotonic': True, 'extrapolationPointsNumber': 4, 'extrapolationType': 'ExtrapolationRightFlat'}, 'useDurationWeightedMinimization': True, 'useMultiDimensionalSolver': True, 'calendarAdjustment': 'Calendar', 'useDelayedDataIfDenied': False}
+Step 3: Create request item...
+   Request: {
+    "curveParameters": {
+        "valuationDate": "2025-09-19",
+        "calibrationModel": "BasisSpline",
+        "calibrationParameters": {
+            "isMonotonic": true,
+            "extrapolationPointsNumber": 4,
+            "extrapolationType": "ExtrapolationRightFlat"
+        },
+        "useDurationWeightedMinimization": true,
+        "useMultiDimensionalSolver": true,
+        "calendarAdjustment": "Calendar",
+        "useDelayedDataIfDenied": false
+    },
+    "curveDefinition": {
+        "name": "Belgium GOV Par Benchmark Curve",
+        "issuerType": "Sovereign",
+        "country": "BE",
+        "source": "Refinitiv",
+        "currency": "EUR",
+        "curveSubType": "GovernmentBenchmark",
+        "isCurrencyCountryOriginator": true
+    }
+}
+</pre></div></div>
+</div>
+</section>
+<section id="Request-Execution">
+<h2>Request Execution<a class="headerlink" href="#Request-Execution" title="Link to this heading">#</a></h2>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Get the constituents</span>
+<span class="k">try</span><span class="p">:</span>
+    <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#lseg_analytics.pricing.market_data.credit_curves.CreditCurvesResponse" title="lseg_analytics.pricing._basic_client.models._models.CreditCurvesResponse"><span class="n">response_constituents</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#lseg_analytics.pricing.market_data.credit_curves.calculate" title="lseg_analytics.pricing.market_data.credit_curves.calculate"><span class="n">cc</span><span class="o">.</span><span class="n">calculate</span></a><span class="p">(</span><span class="n">universe</span><span class="o">=</span><span class="p">[</span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#lseg_analytics.pricing.market_data.credit_curves.CreditCurveRequestItem" title="lseg_analytics.pricing._basic_client.models._models.CreditCurveRequestItem"><span class="n">credit_curve_request</span></a><span class="p">],</span> <span class="n">fields</span><span class="o">=</span><span class="s2">"Constituents"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Credit curve calculation completed"</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Error during credit curve calculation:"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">))</span>
+
+<span class="c1"># Get the curve</span>
+<span class="k">try</span><span class="p">:</span>
+    <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#lseg_analytics.pricing.market_data.credit_curves.CreditCurvesResponse" title="lseg_analytics.pricing._basic_client.models._models.CreditCurvesResponse"><span class="n">response</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#lseg_analytics.pricing.market_data.credit_curves.calculate" title="lseg_analytics.pricing.market_data.credit_curves.calculate"><span class="n">cc</span><span class="o">.</span><span class="n">calculate</span></a><span class="p">(</span><span class="n">universe</span><span class="o">=</span><span class="p">[</span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#lseg_analytics.pricing.market_data.credit_curves.CreditCurveRequestItem" title="lseg_analytics.pricing._basic_client.models._models.CreditCurveRequestItem"><span class="n">credit_curve_request</span></a><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Credit curve calculation completed"</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Error during credit curve calculation:"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Credit curve calculation completed
+Credit curve calculation completed
+</pre></div></div>
+</div>
+</section>
+<section id="Results-Display">
+<h2>Results Display<a class="headerlink" href="#Results-Display" title="Link to this heading">#</a></h2>
+<section id="Key-Sections-in-response-JSON">
+<h3>Key Sections in <code class="docutils literal notranslate"><span class="pre">response</span></code> JSON<a class="headerlink" href="#Key-Sections-in-response-JSON" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>curveParameters</strong>: Date, Calendars, Interpolation mode, Extrapolation mode, Calibration model, etc</p></li>
+<li><p><strong>curveDefinition</strong>: Name, Reference Entity, Issuer Type, Country, etc</p></li>
+<li><p><strong>curvePoints</strong>: Rates vs Tenors, Discount factors, Start and End dates of Tenor</p></li>
+</ul>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Load JSON response</span>
+<span class="n">response_json</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">as_dict</span><span class="p">()))</span>
+
+<span class="n">response_constituents_json</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">response_constituents</span><span class="o">.</span><span class="n">as_dict</span><span class="p">()))</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Response:-Constituents">
+<h3>Response: Constituents<a class="headerlink" href="#Response:-Constituents" title="Link to this heading">#</a></h3>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">constituents</span> <span class="o">=</span> <span class="n">response_constituents_json</span><span class="p">[</span><span class="s1">'data'</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s1">'constituents'</span><span class="p">][</span><span class="s1">'creditInstruments'</span><span class="p">][</span><span class="s1">'EUR'</span><span class="p">][</span><span class="s1">'bonds'</span><span class="p">]</span>
+
+<span class="n">df_constituents</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">json_normalize</span><span class="p">(</span><span class="n">constituents</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">'_'</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">df_constituents</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area rendered_html docutils container">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>fields_ask_value</th>
+<th>fields_bid_value</th>
+<th>fields_marketDataDate</th>
+<th>instrumentDefinition_endDate</th>
+<th>instrumentDefinition_fixedRatePercent</th>
+<th>instrumentDefinition_instrumentCode</th>
+<th>instrumentDefinition_quotationMode</th>
+<th>instrumentDefinition_startDate</th>
+<th>instrumentDefinition_template</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>99.730</td>
+<td>99.720</td>
+<td>2025-09-19</td>
+<td>2025-11-13</td>
+<td>0.00</td>
+<td>BE3MT=RR</td>
+<td>PercentCleanPrice</td>
+<td>2025-09-23</td>
+<td>ACC:A0 CFADJ:NO CLDR:EMU_FI DMC:F EMC:S ISSUE:...</td>
+</tr>
+<tr>
+<th>1</th>
+<td>99.240</td>
+<td>99.213</td>
+<td>2025-09-19</td>
+<td>2026-02-12</td>
+<td>0.00</td>
+<td>BE6MT=RR</td>
+<td>PercentCleanPrice</td>
+<td>2025-09-23</td>
+<td>ACC:A0 CFADJ:NO CLDR:EMU_FI DMC:F EMC:S ISSUE:...</td>
+</tr>
+<tr>
+<th>2</th>
+<td>98.754</td>
+<td>98.707</td>
+<td>2025-09-19</td>
+<td>2026-05-14</td>
+<td>0.00</td>
+<td>BE9MT=RR</td>
+<td>PercentCleanPrice</td>
+<td>2025-09-23</td>
+<td>ACC:A0 CFADJ:NO CLDR:EMU_FI DMC:F EMC:S ISSUE:...</td>
+</tr>
+<tr>
+<th>3</th>
+<td>98.222</td>
+<td>98.189</td>
+<td>2025-09-19</td>
+<td>2026-08-13</td>
+<td>0.00</td>
+<td>BE1YT=RR</td>
+<td>PercentCleanPrice</td>
+<td>2025-09-23</td>
+<td>ACC:A0 CFADJ:NO CLDR:EMU_FI DMC:F EMC:S ISSUE:...</td>
+</tr>
+<tr>
+<th>4</th>
+<td>97.891</td>
+<td>97.811</td>
+<td>2025-09-19</td>
+<td>2027-06-22</td>
+<td>0.80</td>
+<td>BE2YT=RR</td>
+<td>PercentCleanPrice</td>
+<td>2025-09-23</td>
+<td>ACC:AA CCM:BBAA CFADJ:NO CLDR:EMU_FI DATED:24J...</td>
+</tr>
+<tr>
+<th>5</th>
+<td>96.304</td>
+<td>96.224</td>
+<td>2025-09-19</td>
+<td>2028-06-22</td>
+<td>0.80</td>
+<td>BE3YT=RR</td>
+<td>PercentCleanPrice</td>
+<td>2025-09-23</td>
+<td>ACC:AA CCM:BBAA CFADJ:NO CLDR:EMU_FI DATED:23J...</td>
+</tr>
+<tr>
+<th>6</th>
+<td>94.739</td>
+<td>94.639</td>
+<td>2025-09-19</td>
+<td>2029-06-22</td>
+<td>0.90</td>
+<td>BE4YT=RR</td>
+<td>PercentCleanPrice</td>
+<td>2025-09-23</td>
+<td>ACC:AA CCM:BBAA CFADJ:NO CLDR:WEEKEND DATED:15...</td>
+</tr>
+<tr>
+<th>7</th>
+<td>89.166</td>
+<td>89.066</td>
+<td>2025-09-19</td>
+<td>2030-06-22</td>
+<td>0.10</td>
+<td>BE5YT=RR</td>
+<td>PercentCleanPrice</td>
+<td>2025-09-23</td>
+<td>ACC:AA CCM:BBAA CFADJ:NO CLDR:WEEKEND DATED:22...</td>
+</tr>
+<tr>
+<th>8</th>
+<td>91.018</td>
+<td>90.978</td>
+<td>2025-09-19</td>
+<td>2031-06-22</td>
+<td>1.00</td>
+<td>BE6YT=RR</td>
+<td>PercentCleanPrice</td>
+<td>2025-09-23</td>
+<td>ACC:AA CCM:BBAA CFADJ:NO CLDR:EMU_FI DATED:17F...</td>
+</tr>
+<tr>
+<th>9</th>
+<td>84.707</td>
+<td>84.607</td>
+<td>2025-09-19</td>
+<td>2032-06-22</td>
+<td>0.35</td>
+<td>BE7YT=RR</td>
+<td>PercentCleanPrice</td>
+<td>2025-09-23</td>
+<td>ACC:AA CCM:BBAA CFADJ:NO CLDR:WEEKEND DATED:25...</td>
+</tr>
+<tr>
+<th>10</th>
+<td>100.000</td>
+<td>99.920</td>
+<td>2025-09-19</td>
+<td>2033-06-22</td>
+<td>3.00</td>
+<td>BE8YT=RR</td>
+<td>PercentCleanPrice</td>
+<td>2025-09-23</td>
+<td>ACC:AA CCM:BBAA CFADJ:NO CLDR:WEEKEND DATED:17...</td>
+</tr>
+<tr>
+<th>11</th>
+<td>99.074</td>
+<td>98.924</td>
+<td>2025-09-19</td>
+<td>2034-06-22</td>
+<td>3.00</td>
+<td>BE9YT=RR</td>
+<td>PercentCleanPrice</td>
+<td>2025-09-23</td>
+<td>ACC:AA CCM:BBAA CFADJ:NO CLDR:EMU_FI DATED:18M...</td>
+</tr>
+<tr>
+<th>12</th>
+<td>98.555</td>
+<td>98.475</td>
+<td>2025-09-19</td>
+<td>2035-06-22</td>
+<td>3.10</td>
+<td>BE10YT=RR</td>
+<td>PercentCleanPrice</td>
+<td>2025-09-23</td>
+<td>ACC:AA CCM:BBAA CFADJ:NO CLDR:WEEKEND DATED:14...</td>
+</tr>
+<tr>
+<th>13</th>
+<td>62.652</td>
+<td>62.502</td>
+<td>2025-09-19</td>
+<td>2040-06-22</td>
+<td>0.40</td>
+<td>BE15YT=RR</td>
+<td>PercentCleanPrice</td>
+<td>2025-09-23</td>
+<td>ACC:AA CCM:BBAA CFADJ:NO CLDR:WEEKEND DATED:25...</td>
+</tr>
+<tr>
+<th>14</th>
+<td>97.460</td>
+<td>97.340</td>
+<td>2025-09-19</td>
+<td>2045-06-22</td>
+<td>3.75</td>
+<td>BE20YT=RR</td>
+<td>PercentCleanPrice</td>
+<td>2025-09-23</td>
+<td>ACC:AA CCM:BBAA CFADJ:NO CLDR:EMU_FI DATED:17S...</td>
+</tr>
+<tr>
+<th>15</th>
+<td>87.680</td>
+<td>87.480</td>
+<td>2025-09-19</td>
+<td>2055-06-22</td>
+<td>3.50</td>
+<td>BE30YT=RR</td>
+<td>PercentCleanPrice</td>
+<td>2025-09-23</td>
+<td>ACC:AA CCM:BBAA CFADJ:NO CLDR:WEEKEND DATED:14...</td>
+</tr>
+<tr>
+<th>16</th>
+<td>29.949</td>
+<td>29.749</td>
+<td>2025-09-19</td>
+<td>2071-06-22</td>
+<td>0.65</td>
+<td>BE50YT=RR</td>
+<td>PercentCleanPrice</td>
+<td>2025-09-23</td>
+<td>ACC:AA CCM:BBAA CFADJ:NO CLDR:WEEKEND DATED:09...</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+</div>
+</section>
+<section id="Response:-Curve-Definition">
+<h3>Response: Curve Definition<a class="headerlink" href="#Response:-Curve-Definition" title="Link to this heading">#</a></h3>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">curveDefinition</span> <span class="o">=</span> <span class="n">response_json</span><span class="p">[</span><span class="s1">'data'</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s1">'curveDefinition'</span><span class="p">]</span>
+<span class="n">df_curve_def</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">curveDefinition</span><span class="o">.</span><span class="n">items</span><span class="p">(),</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"Parameter"</span><span class="p">,</span> <span class="s2">"Value"</span><span class="p">])</span>
+<span class="n">display</span><span class="p">(</span><span class="n">df_curve_def</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area rendered_html docutils container">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>Parameter</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>country</td>
+<td>BE</td>
+</tr>
+<tr>
+<th>1</th>
+<td>currency</td>
+<td>EUR</td>
+</tr>
+<tr>
+<th>2</th>
+<td>curveSubType</td>
+<td>GovernmentBenchmark</td>
+</tr>
+<tr>
+<th>3</th>
+<td>id</td>
+<td>21c8ba29-7ed6-4907-bd56-d5663f972703</td>
+</tr>
+<tr>
+<th>4</th>
+<td>isCurrencyCountryOriginator</td>
+<td>True</td>
+</tr>
+<tr>
+<th>5</th>
+<td>issuerType</td>
+<td>Sovereign</td>
+</tr>
+<tr>
+<th>6</th>
+<td>mainConstituentAssetClass</td>
+<td>Bond</td>
+</tr>
+<tr>
+<th>7</th>
+<td>name</td>
+<td>Belgium GOV Par Benchmark Curve</td>
+</tr>
+<tr>
+<th>8</th>
+<td>source</td>
+<td>Refinitiv</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+</div>
+</section>
+<section id="Response:-Curve-Parameters">
+<h3>Response: Curve Parameters<a class="headerlink" href="#Response:-Curve-Parameters" title="Link to this heading">#</a></h3>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">curveParameters</span> <span class="o">=</span> <span class="n">response_json</span><span class="p">[</span><span class="s1">'data'</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s1">'curveParameters'</span><span class="p">]</span>
+<span class="n">df_curve_params</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">curveParameters</span><span class="o">.</span><span class="n">items</span><span class="p">(),</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"Parameter"</span><span class="p">,</span> <span class="s2">"Value"</span><span class="p">])</span>
+<span class="n">valuation_date_gov</span> <span class="o">=</span> <span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="o">.</span><span class="n">strptime</span><span class="p">(</span><span class="n">curveParameters</span><span class="p">[</span><span class="s1">'valuationDate'</span><span class="p">],</span> <span class="s1">'%Y-%m-</span><span class="si">%d</span><span class="s1">'</span><span class="p">)</span><span class="o">.</span><span class="n">date</span><span class="p">()</span>
+<span class="n">display</span><span class="p">(</span><span class="n">df_curve_params</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area rendered_html docutils container">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>Parameter</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>calendarAdjustment</td>
+<td>Calendar</td>
+</tr>
+<tr>
+<th>1</th>
+<td>calendars</td>
+<td>[EMU_FI]</td>
+</tr>
+<tr>
+<th>2</th>
+<td>calibrationModel</td>
+<td>BasisSpline</td>
+</tr>
+<tr>
+<th>3</th>
+<td>calibrationParameters</td>
+<td>{'extrapolationPointsNumber': 4, 'extrapolatio...</td>
+</tr>
+<tr>
+<th>4</th>
+<td>extrapolationMode</td>
+<td>None</td>
+</tr>
+<tr>
+<th>5</th>
+<td>interestCalculationMethod</td>
+<td>Dcb_Actual_Actual</td>
+</tr>
+<tr>
+<th>6</th>
+<td>interpolationMode</td>
+<td>CubicDiscount</td>
+</tr>
+<tr>
+<th>7</th>
+<td>priceSide</td>
+<td>Mid</td>
+</tr>
+<tr>
+<th>8</th>
+<td>useDelayedDataIfDenied</td>
+<td>False</td>
+</tr>
+<tr>
+<th>9</th>
+<td>useDurationWeightedMinimization</td>
+<td>True</td>
+</tr>
+<tr>
+<th>10</th>
+<td>useMultiDimensionalSolver</td>
+<td>True</td>
+</tr>
+<tr>
+<th>11</th>
+<td>valuationDate</td>
+<td>2025-09-19</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+</div>
+</section>
+<section id="Response:-Curve-Points">
+<h3>Response: Curve Points<a class="headerlink" href="#Response:-Curve-Points" title="Link to this heading">#</a></h3>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">name</span> <span class="o">=</span> <span class="n">response_json</span><span class="p">[</span><span class="s2">"data"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"curveDefinition"</span><span class="p">][</span><span class="s2">"name"</span><span class="p">]</span>
+
+<span class="n">curve_points</span> <span class="o">=</span> <span class="n">response_json</span><span class="p">[</span><span class="s2">"data"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"curvePoints"</span><span class="p">]</span>
+<span class="n">rate_vs_tenor</span> <span class="o">=</span> <span class="p">[(</span><span class="n">point</span><span class="p">[</span><span class="s2">"tenor"</span><span class="p">],</span> <span class="n">point</span><span class="p">[</span><span class="s2">"ratePercent"</span><span class="p">])</span> <span class="k">for</span> <span class="n">point</span> <span class="ow">in</span> <span class="n">curve_points</span><span class="p">]</span>
+<span class="n">rate_vs_tenor_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rate_vs_tenor</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"Tenor"</span><span class="p">,</span> <span class="s2">"RatePercent"</span><span class="p">])</span>
+<span class="n">display</span><span class="p">(</span><span class="n">rate_vs_tenor_df</span><span class="p">)</span>
+
+<span class="n">valuation_date_str</span> <span class="o">=</span> <span class="n">valuation_date_gov</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s1">'</span><span class="si">%d</span><span class="s1"> %b %Y'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span><span class="mi">5</span><span class="p">))</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">rate_vs_tenor_df</span><span class="p">[</span><span class="s1">'Tenor'</span><span class="p">],</span> <span class="n">rate_vs_tenor_df</span><span class="p">[</span><span class="s1">'RatePercent'</span><span class="p">],</span> <span class="n">marker</span><span class="o">=</span><span class="s1">'o'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s1">, as of </span><span class="si">{</span><span class="n">valuation_date_str</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'Tenor'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'Rate Percent'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area rendered_html docutils container">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>Tenor</th>
+<th>RatePercent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>3M</td>
+<td>2.001231</td>
+</tr>
+<tr>
+<th>1</th>
+<td>6M</td>
+<td>2.019381</td>
+</tr>
+<tr>
+<th>2</th>
+<td>1Y</td>
+<td>2.047501</td>
+</tr>
+<tr>
+<th>3</th>
+<td>2Y</td>
+<td>2.134713</td>
+</tr>
+<tr>
+<th>4</th>
+<td>3Y</td>
+<td>2.260055</td>
+</tr>
+<tr>
+<th>5</th>
+<td>4Y</td>
+<td>2.423639</td>
+</tr>
+<tr>
+<th>6</th>
+<td>5Y</td>
+<td>2.590451</td>
+</tr>
+<tr>
+<th>7</th>
+<td>6Y</td>
+<td>2.757492</td>
+</tr>
+<tr>
+<th>8</th>
+<td>7Y</td>
+<td>2.906267</td>
+</tr>
+<tr>
+<th>9</th>
+<td>8Y</td>
+<td>3.059348</td>
+</tr>
+<tr>
+<th>10</th>
+<td>9Y</td>
+<td>3.186238</td>
+</tr>
+<tr>
+<th>11</th>
+<td>10Y</td>
+<td>3.300416</td>
+</tr>
+<tr>
+<th>12</th>
+<td>12Y</td>
+<td>3.499487</td>
+</tr>
+<tr>
+<th>13</th>
+<td>15Y</td>
+<td>3.721853</td>
+</tr>
+<tr>
+<th>14</th>
+<td>20Y</td>
+<td>4.008529</td>
+</tr>
+<tr>
+<th>15</th>
+<td>25Y</td>
+<td>4.128996</td>
+</tr>
+<tr>
+<th>16</th>
+<td>30Y</td>
+<td>4.146181</td>
+</tr>
+<tr>
+<th>17</th>
+<td>40Y</td>
+<td>4.146374</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/notebooks_lfa_credit-curves_Credit_Curves_Fundamentals_18_1.png" src="../../../_images/notebooks_lfa_credit-curves_Credit_Curves_Fundamentals_18_1.png"/>
+</div>
+</div>
+</section>
+</section>
+</section>
+<section id="Search-and-CRUD-(Create,-Read,-Update,-Delete)-Functions">
+<h1>Search and CRUD (Create, Read, Update, Delete) Functions<a class="headerlink" href="#Search-and-CRUD-(Create,-Read,-Update,-Delete)-Functions" title="Link to this heading">#</a></h1>
+<section id="Create">
+<h2>Create<a class="headerlink" href="#Create" title="Link to this heading">#</a></h2>
+<p>Creates a Curve Definition and stores on a platform</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">unique_id_create_name</span> <span class="o">=</span> <span class="s2">"SDKTest-55241"</span> <span class="c1"># Unique ID of Create, it can be created only once via Create function</span>
+<span class="c1"># In case of duplicate, you will got an error:</span>
+<span class="c1"># "Exception: Bad request: code=FinancialContract-API.InvalidInputError The service failed to create the curve definition: Such a curve definition already exists"</span>
+
+<a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#lseg_analytics.pricing.market_data.credit_curves.CreditCurveDefinition" title="lseg_analytics.pricing._basic_client.models._models.CreditCurveDefinition"><span class="n">curve_definition_create</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#lseg_analytics.pricing.market_data.credit_curves.CreditCurveDefinition" title="lseg_analytics.pricing._basic_client.models._models.CreditCurveDefinition"><span class="n">cc</span><span class="o">.</span><span class="n">CreditCurveDefinition</span></a><span class="p">(</span>
+    <span class="n">name</span><span class="o">=</span><span class="n">unique_id_create_name</span><span class="p">,</span>
+    <span class="n">issuer_type</span><span class="o">=</span><span class="n">cc</span><span class="o">.</span><span class="n">IssuerTypeEnum</span><span class="o">.</span><span class="n">SOVEREIGN</span><span class="p">,</span>
+    <span class="n">country</span><span class="o">=</span><span class="s2">"DE"</span><span class="p">,</span>
+    <span class="n">source</span><span class="o">=</span><span class="s2">"LFA"</span><span class="p">,</span>
+    <span class="n">currency</span><span class="o">=</span><span class="s2">"EUR"</span><span class="p">,</span>
+    <span class="n">curve_sub_type</span><span class="o">=</span><span class="n">cc</span><span class="o">.</span><span class="n">CurveSubTypeEnum</span><span class="o">.</span><span class="n">GOVERNMENT_BENCHMARK</span><span class="p">,</span>
+    <span class="n">main_constituent_asset_class</span><span class="o">=</span><span class="s2">"Bond"</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">segments_create</span> <span class="o">=</span> <span class="p">[</span>
+    <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#lseg_analytics.pricing.market_data.credit_curves.CreditCurveInstrumentsSegment" title="lseg_analytics.pricing._basic_client.models._models.CreditCurveInstrumentsSegment"><span class="n">cc</span><span class="o">.</span><span class="n">CreditCurveInstrumentsSegment</span></a><span class="p">(</span>
+        <span class="n">constituents</span><span class="o">=</span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#lseg_analytics.pricing.market_data.credit_curves.CreditConstituentsDescription" title="lseg_analytics.pricing._basic_client.models._models.CreditConstituentsDescription"><span class="n">cc</span><span class="o">.</span><span class="n">CreditConstituentsDescription</span></a><span class="p">(</span>
+            <span class="n">bonds</span><span class="o">=</span><span class="p">[</span>
+                <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#lseg_analytics.pricing.market_data.credit_curves.BondInstrumentDescription" title="lseg_analytics.pricing._basic_client.models._models.BondInstrumentDescription"><span class="n">cc</span><span class="o">.</span><span class="n">BondInstrumentDescription</span></a><span class="p">(</span>
+                    <span class="n">instrument_definition</span><span class="o">=</span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#lseg_analytics.pricing.market_data.credit_curves.BondInstrumentDefinition" title="lseg_analytics.pricing._basic_client.models._models.BondInstrumentDefinition"><span class="n">cc</span><span class="o">.</span><span class="n">BondInstrumentDefinition</span></a><span class="p">(</span>
+                        <span class="n">instrument_code</span><span class="o">=</span><span class="s2">"DE114181="</span><span class="p">,</span>
+                        <span class="n">fixed_rate_percent</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+                        <span class="n">template</span><span class="o">=</span><span class="s2">"ACC:AA CCM:BBAA CFADJ:NO CLDR:EMU_FI DATED:31JAN2020 DMC:F EMC:S FRCD:11APR2021 FRQ:1 ISSUE:31JAN2020 NOTIONAL:1 PX:C PXRND:1E-5:NEAR REFDATE:MATURITY RP:1 SETTLE:2WD XD:NO"</span><span class="p">,</span>
+                        <span class="n">quotation_mode</span><span class="o">=</span><span class="s2">"PercentCleanPrice"</span><span class="p">,</span>
+                    <span class="p">)</span>
+                <span class="p">)</span>
+            <span class="p">]</span>
+        <span class="p">),</span>
+        <span class="n">start_date</span><span class="o">=</span><span class="n">dt</span><span class="o">.</span><span class="n">date</span><span class="p">(</span><span class="mi">2025</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+    <span class="p">)</span>
+<span class="p">]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Creating Curve Definition..."</span><span class="p">)</span>
+<a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#lseg_analytics.pricing.market_data.credit_curves.CreditCurveResponse" title="lseg_analytics.pricing._basic_client.models._models.CreditCurveResponse"><span class="n">response_create</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#lseg_analytics.pricing.market_data.credit_curves.create" title="lseg_analytics.pricing.market_data.credit_curves.create"><span class="n">create</span></a><span class="p">(</span><span class="n">curve_definition</span><span class="o">=</span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#lseg_analytics.pricing.market_data.credit_curves.CreditCurveDefinition" title="lseg_analytics.pricing._basic_client.models._models.CreditCurveDefinition"><span class="n">curve_definition_create</span></a><span class="p">,</span> <span class="n">segments</span><span class="o">=</span><span class="n">segments_create</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   Response: </span><span class="si">{</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">response_create</span><span class="o">.</span><span class="n">as_dict</span><span class="p">(),</span><span class="w"> </span><span class="n">indent</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">response_create</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">curve_definition</span><span class="o">.</span><span class="n">id</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Creating Curve Definition...
+   Response: {
+    "data": {
+        "curveDefinition": {
+            "country": "DE",
+            "currency": "EUR",
+            "curveSubType": "GovernmentBenchmark",
+            "firstHistoricalAvailabilityDate": "2025-01-01",
+            "id": "15cae36a-13cb-475a-a2a6-5a0c2451bef0",
+            "issuerType": "Sovereign",
+            "mainConstituentAssetClass": "Bond",
+            "name": "SDKTest-55241",
+            "owner": "GE-SP3A4U7WBPXE",
+            "riskType": "Credit",
+            "source": "LFA"
+        },
+        "curveInfo": {
+            "creationDateTime": "2026-02-13T02:26:07.541Z",
+            "creationUserId": "GE-SP3A4U7WBPXE",
+            "updateDateTime": "2026-02-13T02:26:07.541Z",
+            "updateUserId": "GE-SP3A4U7WBPXE"
+        },
+        "segments": [
+            {
+                "constituents": {
+                    "bonds": [
+                        {
+                            "instrumentDefinition": {
+                                "fixedRatePercent": 0.0,
+                                "instrumentCode": "DE114181=",
+                                "quotationMode": "PercentCleanPrice",
+                                "template": "ACC:AA CCM:BBAA CFADJ:NO CLDR:EMU_FI DATED:31JAN2020 DMC:F EMC:S FRCD:11APR2021 FRQ:1 ISSUE:31JAN2020 NOTIONAL:1 PX:C PXRND:1E-5:NEAR REFDATE:MATURITY RP:1 SETTLE:2WD XD:NO"
+                            }
+                        }
+                    ]
+                },
+                "startDate": "2025-01-01"
+            }
+        ]
+    }
+}
+15cae36a-13cb-475a-a2a6-5a0c2451bef0
+</pre></div></div>
+</div>
+</section>
+<section id="Read">
+<h2>Read<a class="headerlink" href="#Read" title="Link to this heading">#</a></h2>
+<p>Access a CreditCurveDefinition existing in the platform (read). The CreditCurveDefinition can be identified either by its unique ID (GUID format) or by its location path (space/name).</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#lseg_analytics.pricing.market_data.credit_curves.CreditCurveResponse" title="lseg_analytics.pricing._basic_client.models._models.CreditCurveResponse"><span class="n">response_read</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#lseg_analytics.pricing.market_data.credit_curves.read" title="lseg_analytics.pricing.market_data.credit_curves.read"><span class="n">read</span></a><span class="p">(</span><span class="n">curve_id</span><span class="o">=</span><span class="n">response_create</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">curve_definition</span><span class="o">.</span><span class="n">id</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   Response: </span><span class="si">{</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">response_read</span><span class="o">.</span><span class="n">as_dict</span><span class="p">(),</span><span class="w"> </span><span class="n">indent</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+   Response: {
+    "data": {
+        "curveDefinition": {
+            "country": "DE",
+            "currency": "EUR",
+            "curveSubType": "GovernmentBenchmark",
+            "firstHistoricalAvailabilityDate": "2025-01-01",
+            "id": "15cae36a-13cb-475a-a2a6-5a0c2451bef0",
+            "issuerType": "Sovereign",
+            "mainConstituentAssetClass": "Bond",
+            "name": "SDKTest-55241",
+            "owner": "GE-SP3A4U7WBPXE",
+            "riskType": "Credit",
+            "source": "LFA"
+        },
+        "curveInfo": {
+            "creationDateTime": "2026-02-13T02:26:07.541Z",
+            "creationUserId": "GE-SP3A4U7WBPXE",
+            "updateDateTime": "2026-02-13T02:26:07.541Z",
+            "updateUserId": "GE-SP3A4U7WBPXE"
+        },
+        "segments": [
+            {
+                "constituents": {
+                    "bonds": [
+                        {
+                            "instrumentDefinition": {
+                                "fixedRatePercent": 0.0,
+                                "instrumentCode": "DE114181=",
+                                "quotationMode": "PercentCleanPrice",
+                                "template": "ACC:AA CCM:BBAA CFADJ:NO CLDR:EMU_FI DATED:31JAN2020 DMC:F EMC:S FRCD:11APR2021 FRQ:1 ISSUE:31JAN2020 NOTIONAL:1 PX:C PXRND:1E-5:NEAR REFDATE:MATURITY RP:1 SETTLE:2WD XD:NO"
+                            }
+                        }
+                    ]
+                },
+                "startDate": "2025-01-01"
+            }
+        ]
+    }
+}
+</pre></div></div>
+</div>
+</section>
+<section id="Overwrite">
+<h2>Overwrite<a class="headerlink" href="#Overwrite" title="Link to this heading">#</a></h2>
+<p>Overwrite a CreditCurveDefinition that exists in the platform. The CreditCurveDefinition can be identified either by its unique ID (GUID format) or by its location path (space/name).</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#lseg_analytics.pricing.market_data.credit_curves.CreditCurveDefinition" title="lseg_analytics.pricing._basic_client.models._models.CreditCurveDefinition"><span class="n">curve_definition_overwrite</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#lseg_analytics.pricing.market_data.credit_curves.CreditCurveDefinition" title="lseg_analytics.pricing._basic_client.models._models.CreditCurveDefinition"><span class="n">curve_definition_create</span></a>
+<span class="n">curve_definition_overwrite</span><span class="o">.</span><span class="n">country</span> <span class="o">=</span> <span class="s2">"US"</span>
+<span class="n">curve_definition_overwrite</span><span class="o">.</span><span class="n">currency</span> <span class="o">=</span> <span class="s2">"USD"</span>
+
+<a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#lseg_analytics.pricing.market_data.credit_curves.CreditCurveResponse" title="lseg_analytics.pricing._basic_client.models._models.CreditCurveResponse"><span class="n">response_overwrite</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#lseg_analytics.pricing.market_data.credit_curves.overwrite" title="lseg_analytics.pricing.market_data.credit_curves.overwrite"><span class="n">overwrite</span></a><span class="p">(</span><span class="n">curve_id</span><span class="o">=</span><span class="n">response_create</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">curve_definition</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+                                  <span class="n">curve_definition</span><span class="o">=</span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#lseg_analytics.pricing.market_data.credit_curves.CreditCurveDefinition" title="lseg_analytics.pricing._basic_client.models._models.CreditCurveDefinition"><span class="n">curve_definition_overwrite</span></a><span class="p">,</span>
+                                  <span class="n">segments</span><span class="o">=</span><span class="n">segments_create</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">response_overwrite</span><span class="o">.</span><span class="n">as_dict</span><span class="p">(),</span> <span class="n">indent</span><span class="o">=</span><span class="mi">4</span><span class="p">))</span>
+
+<a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#lseg_analytics.pricing.market_data.credit_curves.CreditCurveResponse" title="lseg_analytics.pricing._basic_client.models._models.CreditCurveResponse"><span class="n">response_read</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#lseg_analytics.pricing.market_data.credit_curves.read" title="lseg_analytics.pricing.market_data.credit_curves.read"><span class="n">read</span></a><span class="p">(</span><span class="n">curve_id</span><span class="o">=</span><span class="n">response_create</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">curve_definition</span><span class="o">.</span><span class="n">id</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   Response: </span><span class="si">{</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">response_read</span><span class="o">.</span><span class="n">as_dict</span><span class="p">(),</span><span class="w"> </span><span class="n">indent</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="c1"># Now it has USD and US</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+{
+    "data": {
+        "curveDefinition": {
+            "country": "US",
+            "currency": "USD",
+            "curveSubType": "GovernmentBenchmark",
+            "firstHistoricalAvailabilityDate": "2025-01-01",
+            "id": "15cae36a-13cb-475a-a2a6-5a0c2451bef0",
+            "issuerType": "Sovereign",
+            "mainConstituentAssetClass": "Bond",
+            "name": "SDKTest-55241",
+            "owner": "GE-SP3A4U7WBPXE",
+            "riskType": "Credit",
+            "source": "LFA"
+        },
+        "curveInfo": {
+            "creationDateTime": "2026-02-13T02:26:07.541Z",
+            "creationUserId": "GE-SP3A4U7WBPXE",
+            "updateDateTime": "2026-02-13T02:26:11.690Z",
+            "updateUserId": "GE-SP3A4U7WBPXE"
+        },
+        "segments": [
+            {
+                "constituents": {
+                    "bonds": [
+                        {
+                            "instrumentDefinition": {
+                                "fixedRatePercent": 0.0,
+                                "instrumentCode": "DE114181=",
+                                "quotationMode": "PercentCleanPrice",
+                                "template": "ACC:AA CCM:BBAA CFADJ:NO CLDR:EMU_FI DATED:31JAN2020 DMC:F EMC:S FRCD:11APR2021 FRQ:1 ISSUE:31JAN2020 NOTIONAL:1 PX:C PXRND:1E-5:NEAR REFDATE:MATURITY RP:1 SETTLE:2WD XD:NO"
+                            }
+                        }
+                    ]
+                },
+                "startDate": "2025-01-01"
+            }
+        ]
+    }
+}
+   Response: {
+    "data": {
+        "curveDefinition": {
+            "country": "US",
+            "currency": "USD",
+            "curveSubType": "GovernmentBenchmark",
+            "firstHistoricalAvailabilityDate": "2025-01-01",
+            "id": "15cae36a-13cb-475a-a2a6-5a0c2451bef0",
+            "issuerType": "Sovereign",
+            "mainConstituentAssetClass": "Bond",
+            "name": "SDKTest-55241",
+            "owner": "GE-SP3A4U7WBPXE",
+            "riskType": "Credit",
+            "source": "LFA"
+        },
+        "curveInfo": {
+            "creationDateTime": "2026-02-13T02:26:07.541Z",
+            "creationUserId": "GE-SP3A4U7WBPXE",
+            "updateDateTime": "2026-02-13T02:26:11.690Z",
+            "updateUserId": "GE-SP3A4U7WBPXE"
+        },
+        "segments": [
+            {
+                "constituents": {
+                    "bonds": [
+                        {
+                            "instrumentDefinition": {
+                                "fixedRatePercent": 0.0,
+                                "instrumentCode": "DE114181=",
+                                "quotationMode": "PercentCleanPrice",
+                                "template": "ACC:AA CCM:BBAA CFADJ:NO CLDR:EMU_FI DATED:31JAN2020 DMC:F EMC:S FRCD:11APR2021 FRQ:1 ISSUE:31JAN2020 NOTIONAL:1 PX:C PXRND:1E-5:NEAR REFDATE:MATURITY RP:1 SETTLE:2WD XD:NO"
+                            }
+                        }
+                    ]
+                },
+                "startDate": "2025-01-01"
+            }
+        ]
+    }
+}
+</pre></div></div>
+</div>
+</section>
+<section id="Delete">
+<h2>Delete<a class="headerlink" href="#Delete" title="Link to this heading">#</a></h2>
+<p>Delete a CreditCurveDefinition that exists in the platform. The CreditCurveDefinition can be identified either by its unique ID (GUID format) or by its location path (space/name).</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#lseg_analytics.pricing.market_data.credit_curves.delete" title="lseg_analytics.pricing.market_data.credit_curves.delete"><span class="n">delete</span></a><span class="p">(</span><span class="n">curve_id</span><span class="o">=</span><span class="n">response_create</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">curve_definition</span><span class="o">.</span><span class="n">id</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+True
+</pre></div></div>
+</div>
+</section>
+<section id="Search">
+<h2>Search<a class="headerlink" href="#Search" title="Link to this heading">#</a></h2>
+<p>Returns the definitions of the available curves for the filters selected</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#lseg_analytics.pricing.market_data.credit_curves.CreditCurveDefinition" title="lseg_analytics.pricing._basic_client.models._models.CreditCurveDefinition"><span class="n">curve_definition_search</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#lseg_analytics.pricing.market_data.credit_curves.CreditCurveDefinition" title="lseg_analytics.pricing._basic_client.models._models.CreditCurveDefinition"><span class="n">CreditCurveDefinition</span></a><span class="p">(</span>
+    <span class="n">issuer_type</span> <span class="o">=</span> <span class="n">IssuerTypeEnum</span><span class="o">.</span><span class="n">SOVEREIGN</span><span class="p">,</span>
+    <span class="n">source</span> <span class="o">=</span> <span class="n">RatingScaleSourceEnum</span><span class="o">.</span><span class="n">REFINITIV</span><span class="p">,</span>
+    <span class="n">currency</span> <span class="o">=</span> <span class="s2">"EUR"</span><span class="p">,</span>
+    <span class="n">curve_sub_type</span><span class="o">=</span><span class="n">CurveSubTypeEnum</span><span class="o">.</span><span class="n">GOVERNMENT_BENCHMARK</span><span class="p">,</span>
+<span class="p">)</span>
+
+<a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#lseg_analytics.pricing.market_data.credit_curves.CreditCurveDefinitionsResponse" title="lseg_analytics.pricing._basic_client.models._models.CreditCurveDefinitionsResponse"><span class="n">response_search</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#lseg_analytics.pricing.market_data.credit_curves.search" title="lseg_analytics.pricing.market_data.credit_curves.search"><span class="n">search</span></a><span class="p">(</span><span class="n">universe</span><span class="o">=</span><span class="p">[</span><a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#lseg_analytics.pricing.market_data.credit_curves.CreditCurveDefinition" title="lseg_analytics.pricing._basic_client.models._models.CreditCurveDefinition"><span class="n">curve_definition_search</span></a><span class="p">])</span>
+
+
+<span class="n">curve_defs</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html#lseg_analytics.pricing.market_data.credit_curves.CreditCurveDefinitionsResponse" title="lseg_analytics.pricing._basic_client.models._models.CreditCurveDefinitionsResponse"><span class="n">response_search</span></a><span class="p">[</span><span class="s1">'data'</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s1">'curveDefinitions'</span><span class="p">]</span>
+<span class="n">df_curves</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">curve_defs</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">df_curves</span><span class="p">)</span> <span class="c1"># it is a subset of Appendix 2 for specific currency provided below</span>
+
+<span class="n">curve_definition_selected</span> <span class="o">=</span> <span class="p">[</span><span class="n">curve</span> <span class="k">for</span> <span class="n">curve</span> <span class="ow">in</span> <span class="n">curve_defs</span> <span class="k">if</span> <span class="n">curve</span><span class="p">[</span><span class="s1">'country'</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"BE"</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">curve_definition_selected_id</span> <span class="o">=</span> <span class="n">curve_definition_selected</span><span class="p">[</span><span class="s1">'id'</span><span class="p">]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">curve_definition_selected</span><span class="o">.</span><span class="n">as_dict</span><span class="p">(),</span> <span class="n">indent</span><span class="o">=</span><span class="mi">4</span><span class="p">))</span>
+<br/></pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area rendered_html docutils container">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>country</th>
+<th>currency</th>
+<th>curveSubType</th>
+<th>firstHistoricalAvailabilityDate</th>
+<th>id</th>
+<th>isCurrencyCountryOriginator</th>
+<th>issuerType</th>
+<th>mainConstituentAssetClass</th>
+<th>name</th>
+<th>source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>SI</td>
+<td>EUR</td>
+<td>GovernmentBenchmark</td>
+<td>2022-03-29</td>
+<td>12913f43-3b7f-4bf6-a5fa-45fd509bdf17</td>
+<td>True</td>
+<td>Sovereign</td>
+<td>Bond</td>
+<td>Slovenia GOV Par Benchmark Curve</td>
+<td>Refinitiv</td>
+</tr>
+<tr>
+<th>1</th>
+<td>BE</td>
+<td>EUR</td>
+<td>GovernmentBenchmark</td>
+<td>2022-03-29</td>
+<td>21c8ba29-7ed6-4907-bd56-d5663f972703</td>
+<td>True</td>
+<td>Sovereign</td>
+<td>Bond</td>
+<td>Belgium GOV Par Benchmark Curve</td>
+<td>Refinitiv</td>
+</tr>
+<tr>
+<th>2</th>
+<td>GR</td>
+<td>EUR</td>
+<td>GovernmentBenchmark</td>
+<td>2022-03-29</td>
+<td>24f7165e-613a-44fd-87ca-eaab8091aa4d</td>
+<td>True</td>
+<td>Sovereign</td>
+<td>Bond</td>
+<td>Greece GOV Par Benchmark Curve</td>
+<td>Refinitiv</td>
+</tr>
+<tr>
+<th>3</th>
+<td>FI</td>
+<td>EUR</td>
+<td>GovernmentBenchmark</td>
+<td>2022-03-29</td>
+<td>4ae035c2-e4cd-455b-b9fd-b028d787a4a1</td>
+<td>True</td>
+<td>Sovereign</td>
+<td>Bond</td>
+<td>Finland GOV Par Benchmark Curve</td>
+<td>Refinitiv</td>
+</tr>
+<tr>
+<th>4</th>
+<td>SK</td>
+<td>EUR</td>
+<td>GovernmentBenchmark</td>
+<td>2022-03-29</td>
+<td>4ce481d5-10df-4cfc-925f-7d9dd11f8fd8</td>
+<td>True</td>
+<td>Sovereign</td>
+<td>Bond</td>
+<td>Slovakia GOV Par Benchmark Curve</td>
+<td>Refinitiv</td>
+</tr>
+<tr>
+<th>5</th>
+<td>FR</td>
+<td>EUR</td>
+<td>GovernmentBenchmark</td>
+<td>2022-03-29</td>
+<td>5017600c-c32d-4053-ad5c-d180604cfe65</td>
+<td>True</td>
+<td>Sovereign</td>
+<td>Bond</td>
+<td>France GOV Par Benchmark Curve</td>
+<td>Refinitiv</td>
+</tr>
+<tr>
+<th>6</th>
+<td>PT</td>
+<td>EUR</td>
+<td>GovernmentBenchmark</td>
+<td>2022-03-29</td>
+<td>5bbb6f60-37f8-4144-ab50-8e2d23ade646</td>
+<td>True</td>
+<td>Sovereign</td>
+<td>Bond</td>
+<td>Portugal GOV Par Benchmark Curve</td>
+<td>Refinitiv</td>
+</tr>
+<tr>
+<th>7</th>
+<td>DE</td>
+<td>EUR</td>
+<td>GovernmentBenchmark</td>
+<td>2022-05-10</td>
+<td>9a25c9c7-61e4-4fc8-a7f2-ee6544a69f70</td>
+<td>True</td>
+<td>Sovereign</td>
+<td>Bond</td>
+<td>Germany GOV Par Benchmark Curve</td>
+<td>Refinitiv</td>
+</tr>
+<tr>
+<th>8</th>
+<td>IT</td>
+<td>EUR</td>
+<td>GovernmentBenchmark</td>
+<td>2022-03-29</td>
+<td>9ea2f3f4-ee52-4604-bd26-6bebe15d8e3f</td>
+<td>True</td>
+<td>Sovereign</td>
+<td>Bond</td>
+<td>Italy GOV Par Benchmark Curve</td>
+<td>Refinitiv</td>
+</tr>
+<tr>
+<th>9</th>
+<td>NL</td>
+<td>EUR</td>
+<td>GovernmentBenchmark</td>
+<td>2022-03-29</td>
+<td>a678703d-afe6-4459-b388-3467b27a00d7</td>
+<td>True</td>
+<td>Sovereign</td>
+<td>Bond</td>
+<td>Netherlands GOV Par Benchmark Curve</td>
+<td>Refinitiv</td>
+</tr>
+<tr>
+<th>10</th>
+<td>AT</td>
+<td>EUR</td>
+<td>GovernmentBenchmark</td>
+<td>2022-03-29</td>
+<td>adf2ae02-dace-43f9-8e9c-0ca4c360b8b7</td>
+<td>True</td>
+<td>Sovereign</td>
+<td>Bond</td>
+<td>Austria GOV Par Benchmark Curve</td>
+<td>Refinitiv</td>
+</tr>
+<tr>
+<th>11</th>
+<td>CY</td>
+<td>EUR</td>
+<td>GovernmentBenchmark</td>
+<td>2022-03-29</td>
+<td>bd4a7be7-5f59-43d0-943a-efa7d8d0fd64</td>
+<td>False</td>
+<td>Sovereign</td>
+<td>Bond</td>
+<td>Cyprus Government Bond Zero Curve</td>
+<td>Refinitiv</td>
+</tr>
+<tr>
+<th>12</th>
+<td>MT</td>
+<td>EUR</td>
+<td>GovernmentBenchmark</td>
+<td>2022-03-29</td>
+<td>ccb36fb0-b221-45f5-90ba-eec6fa6ab551</td>
+<td>True</td>
+<td>Sovereign</td>
+<td>Bond</td>
+<td>Malta GOV Par Benchmark Curve</td>
+<td>Refinitiv</td>
+</tr>
+<tr>
+<th>13</th>
+<td>LV</td>
+<td>EUR</td>
+<td>GovernmentBenchmark</td>
+<td>2022-03-29</td>
+<td>d977922c-64db-45f3-8dbd-ca68dafa752f</td>
+<td>True</td>
+<td>Sovereign</td>
+<td>Bond</td>
+<td>Latvia GOV Par Benchmark Curve</td>
+<td>Refinitiv</td>
+</tr>
+<tr>
+<th>14</th>
+<td>IE</td>
+<td>EUR</td>
+<td>GovernmentBenchmark</td>
+<td>2022-03-29</td>
+<td>e2b8f2ef-4a51-4d8c-8d23-95dc277ec4f1</td>
+<td>True</td>
+<td>Sovereign</td>
+<td>Bond</td>
+<td>Ireland GOV Par Benchmark Curve</td>
+<td>Refinitiv</td>
+</tr>
+<tr>
+<th>15</th>
+<td>ES</td>
+<td>EUR</td>
+<td>GovernmentBenchmark</td>
+<td>2022-03-29</td>
+<td>eac52a19-7faf-49c4-9020-e4f916a9141c</td>
+<td>True</td>
+<td>Sovereign</td>
+<td>Bond</td>
+<td>Spain GOV Par Benchmark Curve</td>
+<td>Refinitiv</td>
+</tr>
+<tr>
+<th>16</th>
+<td>LT</td>
+<td>EUR</td>
+<td>GovernmentBenchmark</td>
+<td>2025-07-31</td>
+<td>f32aff45-37cc-40f1-b926-3c8631bba5bf</td>
+<td>True</td>
+<td>Sovereign</td>
+<td>Bond</td>
+<td>Lithuania GOV Par Benchmark Curve</td>
+<td>Refinitiv</td>
+</tr>
+<tr>
+<th>17</th>
+<td>EP</td>
+<td>EUR</td>
+<td>GovernmentBenchmark</td>
+<td>2022-03-29</td>
+<td>fc7e8d57-7fbd-45f8-aed5-17bac1dc0b8e</td>
+<td>True</td>
+<td>Sovereign</td>
+<td>Bond</td>
+<td>Eurozone GOV Par Benchmark Curve</td>
+<td>Refinitiv</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+{
+    "country": "BE",
+    "currency": "EUR",
+    "curveSubType": "GovernmentBenchmark",
+    "firstHistoricalAvailabilityDate": "2022-03-29",
+    "id": "21c8ba29-7ed6-4907-bd56-d5663f972703",
+    "isCurrencyCountryOriginator": true,
+    "issuerType": "Sovereign",
+    "mainConstituentAssetClass": "Bond",
+    "name": "Belgium GOV Par Benchmark Curve",
+    "source": "Refinitiv"
+}
+</pre></div></div>
+</div>
+</section>
+<section id="Appendix-1:-Complete-Functions-Reference">
+<h2>Appendix 1: Complete Functions Reference<a class="headerlink" href="#Appendix-1:-Complete-Functions-Reference" title="Link to this heading">#</a></h2>
+<p>The following is a list of used classes, enums, and functions available after importing from <code class="docutils literal notranslate"><span class="pre">lseg_analytics.pricing.market_data</span></code>:</p>
+<p><strong>Core Classes:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">CreditCurveDefinition</span></code> - Define Issuer parameters</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CreditCurveParameters</span></code> - Define Curve calibration parameters</p></li>
+</ul>
+<p><strong>Response Classes:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">CreditCurveResponse</span></code> - Main Curve response container</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CreditCurvesResponseItem</span></code> - Main Curve response Item</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CreditCurveDefinitionResponse</span></code> - Definition response container</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CreditCurveDefinitionResponseItem</span></code> - Definition Item response container</p></li>
+</ul>
+<p><strong>Configuration Enums:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">CurveSubTypeEnum</span></code> - Curve Subtype (GOVERNMENT_BOND_BENCHMARK)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">IssuerTypeEnum</span></code> - Issuer Type (SOVEREIGN)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CalibrationModelEnum</span></code> - Calibration mode (BASIS_SPLINE, NELSON_SIEGEL_SVENSSON)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ExtrapolationTypeEnum</span></code> - Extrapolation mode (EXTRAPOLATION_BOTH_DERIVATIVE, EXTRAPOLATION_RIGHT_FLAT, etc)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CalendarAdjustmentEnum</span></code> - Calendar Adjustment mode (CALENDAR, NO, WEEKEND)</p></li>
+</ul>
+<p><strong>Main Functions:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">calculate()</span></code> - Execute calculations</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">functions_all</span></code> - List all available functions</p></li>
+</ul>
+</section>
+<section id="Appendix-2:-Available-Government-Curves">
+<h2>Appendix 2: Available Government Curves<a class="headerlink" href="#Appendix-2:-Available-Government-Curves" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Country</p></th>
+<th class="head"><p>Currency</p></th>
+<th class="head"><p>isCurrencyCountryOriginator</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Armenia GOV Par Benchmark Curve</p></td>
+<td><p>AM</p></td>
+<td><p>AMD</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-odd"><td><p>Australia GOV Par Benchmark Curve</p></td>
+<td><p>AU</p></td>
+<td><p>AUD</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-even"><td><p>Australia T GOV Par Benchmark Curve</p></td>
+<td><p>AU</p></td>
+<td><p>AUD</p></td>
+<td><p>False</p></td>
+</tr>
+<tr class="row-odd"><td><p>Austria GOV Par Benchmark Curve</p></td>
+<td><p>AT</p></td>
+<td><p>EUR</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-even"><td><p>Bahrain GOV Par Benchmark Curve</p></td>
+<td><p>BH</p></td>
+<td><p>BHD</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-odd"><td><p>Bangladesh Government Bond Zero Curve</p></td>
+<td><p>BD</p></td>
+<td><p>BDT</p></td>
+<td><p>False</p></td>
+</tr>
+<tr class="row-even"><td><p>Belgium GOV Par Benchmark Curve</p></td>
+<td><p>BE</p></td>
+<td><p>EUR</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-odd"><td><p>Botswana GOV Par Benchmark Curve</p></td>
+<td><p>BW</p></td>
+<td><p>BWP</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-even"><td><p>Brazil Global Government Bond Zero Curve</p></td>
+<td><p>BR</p></td>
+<td><p>USD</p></td>
+<td><p>False</p></td>
+</tr>
+<tr class="row-odd"><td><p>Brazil GOV Par Benchmark Curve</p></td>
+<td><p>BR</p></td>
+<td><p>BRL</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-even"><td><p>Bulgaria GOV Par Benchmark Curve</p></td>
+<td><p>BG</p></td>
+<td><p>BGN</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-odd"><td><p>Canada GOV Par Benchmark Curve</p></td>
+<td><p>CA</p></td>
+<td><p>CAD</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-even"><td><p>Chile CLP GOV Par Benchmark Curve</p></td>
+<td><p>CL</p></td>
+<td><p>CLP</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-odd"><td><p>Chile GOV Par Benchmark Curve</p></td>
+<td><p>CL</p></td>
+<td><p>CLF</p></td>
+<td><p>False</p></td>
+</tr>
+<tr class="row-even"><td><p>China GOV Par Benchmark Curve</p></td>
+<td><p>CN</p></td>
+<td><p>CNY</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-odd"><td><p>Colombia Global Government Bond Zero Curve</p></td>
+<td><p>CO</p></td>
+<td><p>USD</p></td>
+<td><p>False</p></td>
+</tr>
+<tr class="row-even"><td><p>Colombia GOV Par Benchmark Curve</p></td>
+<td><p>CO</p></td>
+<td><p>COP</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-odd"><td><p>Croatia GOV Par Benchmark Curve</p></td>
+<td><p>HR</p></td>
+<td><p>HRK</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-even"><td><p>Cyprus Government Bond Zero Curve</p></td>
+<td><p>CY</p></td>
+<td><p>EUR</p></td>
+<td><p>False</p></td>
+</tr>
+<tr class="row-odd"><td><p>Czech Republic GOV Par Benchmark Curve</p></td>
+<td><p>CZ</p></td>
+<td><p>CZK</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-even"><td><p>Denmark GOV Par Benchmark Curve</p></td>
+<td><p>DK</p></td>
+<td><p>DKK</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-odd"><td><p>Egypt GOV Par Benchmark Curve</p></td>
+<td><p>EG</p></td>
+<td><p>EGP</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-even"><td><p>Eurozone GOV Par Benchmark Curve</p></td>
+<td><p>EP</p></td>
+<td><p>EUR</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-odd"><td><p>Finland GOV Par Benchmark Curve</p></td>
+<td><p>FI</p></td>
+<td><p>EUR</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-even"><td><p>France GOV Par Benchmark Curve</p></td>
+<td><p>FR</p></td>
+<td><p>EUR</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-odd"><td><p>Georgia Government Bond Zero Curve</p></td>
+<td><p>GE</p></td>
+<td><p>GEL</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-even"><td><p>Germany GOV Par Benchmark Curve</p></td>
+<td><p>DE</p></td>
+<td><p>EUR</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ghana GOV Par Benchmark Curve</p></td>
+<td><p>GH</p></td>
+<td><p>GHS</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-even"><td><p>Greece GOV Par Benchmark Curve</p></td>
+<td><p>GR</p></td>
+<td><p>EUR</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-odd"><td><p>Hong Kong GOV Par Benchmark Curve</p></td>
+<td><p>HK</p></td>
+<td><p>HKD</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-even"><td><p>Hungary GOV Par Benchmark Curve</p></td>
+<td><p>HU</p></td>
+<td><p>HUF</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-odd"><td><p>India GOV Par Benchmark Curve</p></td>
+<td><p>IN</p></td>
+<td><p>INR</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-even"><td><p>Indonesia GOV Par Benchmark Curve</p></td>
+<td><p>ID</p></td>
+<td><p>IDR</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ireland GOV Par Benchmark Curve</p></td>
+<td><p>IE</p></td>
+<td><p>EUR</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-even"><td><p>Israel GOV Par Benchmark Curve</p></td>
+<td><p>IL</p></td>
+<td><p>ILS</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-odd"><td><p>Italy GOV Par Benchmark Curve</p></td>
+<td><p>IT</p></td>
+<td><p>EUR</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-even"><td><p>Japan CMT Benchmark</p></td>
+<td><p>JP</p></td>
+<td><p>JPY</p></td>
+<td><p>False</p></td>
+</tr>
+<tr class="row-odd"><td><p>Japan GOV Par Benchmark Curve</p></td>
+<td><p>JP</p></td>
+<td><p>JPY</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-even"><td><p>Kenya GOV Par Benchmark Curve</p></td>
+<td><p>KE</p></td>
+<td><p>KES</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-odd"><td><p>Latvia GOV Par Benchmark Curve</p></td>
+<td><p>LV</p></td>
+<td><p>EUR</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-even"><td><p>Lithuania GOV Par Benchmark Curve</p></td>
+<td><p>LT</p></td>
+<td><p>EUR</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-odd"><td><p>Malaysia GOV Par Benchmark Curve</p></td>
+<td><p>MY</p></td>
+<td><p>MYR</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-even"><td><p>Malta GOV Par Benchmark Curve</p></td>
+<td><p>MT</p></td>
+<td><p>EUR</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mauritius GOV Par Benchmark Curve</p></td>
+<td><p>MU</p></td>
+<td><p>MUR</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-even"><td><p>Mexico GOV Par Benchmark Curve</p></td>
+<td><p>MX</p></td>
+<td><p>MXN</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mexico MXV GOV Par Benchmark Curve</p></td>
+<td><p>MX</p></td>
+<td><p>MXV</p></td>
+<td><p>False</p></td>
+</tr>
+<tr class="row-even"><td><p>Mexico USD GOV Par Benchmark Curve</p></td>
+<td><p>MX</p></td>
+<td><p>USD</p></td>
+<td><p>False</p></td>
+</tr>
+<tr class="row-odd"><td><p>Morocco GOV Par Benchmark Curve</p></td>
+<td><p>MA</p></td>
+<td><p>MAD</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-even"><td><p>Namibia GOV Par Benchmark Curve</p></td>
+<td><p>NA</p></td>
+<td><p>NAD</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-odd"><td><p>Netherlands GOV Par Benchmark Curve</p></td>
+<td><p>NL</p></td>
+<td><p>EUR</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-even"><td><p>New Zealand GOV Par Benchmark Curve</p></td>
+<td><p>NZ</p></td>
+<td><p>NZD</p></td>
+<td><p>False</p></td>
+</tr>
+<tr class="row-odd"><td><p>Nigeria GOV Par Benchmark Curve</p></td>
+<td><p>NG</p></td>
+<td><p>NGN</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-even"><td><p>Norway GOV Par Benchmark Curve</p></td>
+<td><p>NO</p></td>
+<td><p>NOK</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-odd"><td><p>Pakistan GOV Par Benchmark Curve</p></td>
+<td><p>PK</p></td>
+<td><p>PKR</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-even"><td><p>Panama Global Government Bond Zero Curve</p></td>
+<td><p>PA</p></td>
+<td><p>USD</p></td>
+<td><p>False</p></td>
+</tr>
+<tr class="row-odd"><td><p>Peru Global Government Bond Zero Curve</p></td>
+<td><p>PE</p></td>
+<td><p>USD</p></td>
+<td><p>False</p></td>
+</tr>
+<tr class="row-even"><td><p>Peru GOV Par Benchmark Curve</p></td>
+<td><p>PE</p></td>
+<td><p>PEN</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-odd"><td><p>Philippines GOV Par Benchmark Curve</p></td>
+<td><p>PH</p></td>
+<td><p>PHP</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-even"><td><p>Poland GOV Par Benchmark Curve</p></td>
+<td><p>PL</p></td>
+<td><p>PLN</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-odd"><td><p>Portugal GOV Par Benchmark Curve</p></td>
+<td><p>PT</p></td>
+<td><p>EUR</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-even"><td><p>Qatar GOV Par Benchmark Curve</p></td>
+<td><p>QA</p></td>
+<td><p>QAR</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-odd"><td><p>Romania GOV Par Benchmark Curve</p></td>
+<td><p>RO</p></td>
+<td><p>RON</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-even"><td><p>Saudi Arabia Government Bond Zero Curve</p></td>
+<td><p>SA</p></td>
+<td><p>SAR</p></td>
+<td><p>False</p></td>
+</tr>
+<tr class="row-odd"><td><p>Serbia GOV Par Benchmark Curve</p></td>
+<td><p>RS</p></td>
+<td><p>RSD</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-even"><td><p>Singapore GOV Par Benchmark Curve</p></td>
+<td><p>SG</p></td>
+<td><p>SGD</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-odd"><td><p>Slovakia GOV Par Benchmark Curve</p></td>
+<td><p>SK</p></td>
+<td><p>EUR</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-even"><td><p>Slovenia GOV Par Benchmark Curve</p></td>
+<td><p>SI</p></td>
+<td><p>EUR</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-odd"><td><p>South Africa GOV Par Benchmark Curve</p></td>
+<td><p>ZA</p></td>
+<td><p>ZAR</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-even"><td><p>South Korea Government Bond Zero Curve</p></td>
+<td><p>KR</p></td>
+<td><p>KRW</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-odd"><td><p>Spain GOV Par Benchmark Curve</p></td>
+<td><p>ES</p></td>
+<td><p>EUR</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-even"><td><p>Sri Lanka GOV Par Benchmark Curve</p></td>
+<td><p>LK</p></td>
+<td><p>LKR</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sweden GOV Par Benchmark Curve</p></td>
+<td><p>SE</p></td>
+<td><p>SEK</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-even"><td><p>Switzerland GOV Par Benchmark Curve</p></td>
+<td><p>CH</p></td>
+<td><p>CHF</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-odd"><td><p>Taiwan GOV Par Benchmark Curve</p></td>
+<td><p>TW</p></td>
+<td><p>TWD</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-even"><td><p>Tanzania GOV Par Benchmark Curve</p></td>
+<td><p>TZ</p></td>
+<td><p>TZS</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-odd"><td><p>Thailand GOV Par Benchmark Curve</p></td>
+<td><p>TH</p></td>
+<td><p>THB</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-even"><td><p>Turkey GOV Par Benchmark Curve</p></td>
+<td><p>TR</p></td>
+<td><p>TRY</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-odd"><td><p>Uganda GOV Par Benchmark Curve</p></td>
+<td><p>UG</p></td>
+<td><p>UGX</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-even"><td><p>Ukraine GOV Par Benchmark Curve</p></td>
+<td><p>UA</p></td>
+<td><p>UAH</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-odd"><td><p>United Kingdom GOV Par Benchmark Curve</p></td>
+<td><p>GB</p></td>
+<td><p>GBP</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-even"><td><p>United States GOV Par Benchmark Curve</p></td>
+<td><p>US</p></td>
+<td><p>USD</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-odd"><td><p>Vietnam GOV Par Benchmark Curve</p></td>
+<td><p>VN</p></td>
+<td><p>VND</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-even"><td><p>Zambia GOV Par Benchmark Curve</p></td>
+<td><p>ZM</p></td>
+<td><p>ZMW</p></td>
+<td><p>True</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+</article>
+<footer class="prev-next-footer d-print-none">
+<div class="prev-next-area">
+<a class="left-prev" href="../commodities-curves/Commodity_Curves_Fundamentals.html" title="previous page">
+<i class="fa-solid fa-angle-left"></i>
+<div class="prev-next-info">
+<p class="prev-next-subtitle">previous</p>
+<p class="prev-next-title">Commodity Curves Fundamentals</p>
+</div>
+</a>
+<a class="right-next" href="../eq-volatilities/Equity_Volatility_Fundamentals.html" title="next page">
+<div class="prev-next-info">
+<p class="prev-next-subtitle">next</p>
+<p class="prev-next-title">Equity Volatility Fundamentals</p>
+</div>
+<i class="fa-solid fa-angle-right"></i>
+</a>
+</div>
+</footer>
+</div>
+<dialog id="pst-secondary-sidebar-modal"></dialog>
+<div class="bd-sidebar-secondary bd-toc" id="pst-secondary-sidebar"><div class="sidebar-secondary-items sidebar-secondary__inner">
+<div class="sidebar-secondary-item"><div class="page-toc tocsection onthispage" id="pst-page-navigation-heading-2">
+<i class="fa-solid fa-list"></i> Contents
+  </div>
+<nav aria-labelledby="pst-page-navigation-heading-2" class="page-toc" id="pst-page-toc-nav">
+<ul class="visible nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Credit Curves Fundamentals</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Imports">Imports</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Government-Credit-Curve">Government Credit Curve</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Data-Preparation">Data Preparation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Request-Execution">Request Execution</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Results-Display">Results Display</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Key-Sections-in-response-JSON">Key Sections in <code class="docutils literal notranslate"><span class="pre">response</span></code> JSON</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Response:-Constituents">Response: Constituents</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Response:-Curve-Definition">Response: Curve Definition</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Response:-Curve-Parameters">Response: Curve Parameters</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Response:-Curve-Points">Response: Curve Points</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#Search-and-CRUD-(Create,-Read,-Update,-Delete)-Functions">Search and CRUD (Create, Read, Update, Delete) Functions</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Create">Create</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Read">Read</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Overwrite">Overwrite</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Delete">Delete</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Search">Search</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Appendix-1:-Complete-Functions-Reference">Appendix 1: Complete Functions Reference</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Appendix-2:-Available-Government-Curves">Appendix 2: Available Government Curves</a></li>
+</ul>
+</li>
+</ul>
+</nav></div>
+</div></div>
+</div>
+<footer class="bd-footer-content">
+<div class="bd-footer-content__inner container">
+<div class="footer-item">
+<p class="component-author">
+By LSEG
+</p>
+</div>
+<div class="footer-item">
+<p class="copyright">
+    
+      © Copyright 2026, London Stock Exchange Group.
+      <br/>
+</p>
+</div>
+<div class="footer-item">
+</div>
+<div class="footer-item">
+</div>
+</div>
+</footer>
+</main>
+</div>
+</div>
+<!-- Scripts loaded after <body> so the DOM is not blocked -->
+<script defer="" src="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer="" src="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+<footer class="bd-footer">
+</footer>
+</body>
+</html>

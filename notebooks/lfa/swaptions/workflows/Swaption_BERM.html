@@ -1,0 +1,1423 @@
+
+<!DOCTYPE html>
+
+<html data-content_root="../../../../" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Swaption Bermudan swaption pricing and sensitivities — lseg-analytics-pricing 3.0.0b1 documentation</title>
+<script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+<!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+<noscript>
+<style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+</noscript>
+<!-- Loaded before other Sphinx assets -->
+<link href="../../../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet"/>
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet"/>
+<link href="../../../../_static/pygments.css?v=8f2a1f02" rel="stylesheet" type="text/css"/>
+<link href="../../../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" rel="stylesheet" type="text/css"/>
+<link href="../../../../_static/sphinx-codeautolink.css?v=b2176991" rel="stylesheet" type="text/css"/>
+<link href="../../../../_static/copybutton.css?v=76b2166b" rel="stylesheet" type="text/css"/>
+<link href="../../../../_static/nbsphinx-code-cells.css?v=2aa19091" rel="stylesheet" type="text/css"/>
+<link href="../../../../_static/custom.css?v=d43f83be" rel="stylesheet" type="text/css"/>
+<!-- So that users can add custom icons -->
+<script src="../../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+<!-- Pre-loaded scripts that we'll load fully later -->
+<link as="script" href="../../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" rel="preload"/>
+<link as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" rel="preload"/>
+<script src="../../../../_static/documentation_options.js?v=dc3f8073"></script>
+<script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+<script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+<script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../../../../_static/copybutton.js?v=f281be69"></script>
+<script src="../../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+<script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+<script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+<script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/lfa/swaptions/workflows/Swaption_BERM';</script>
+<link href="../../../../genindex.html" rel="index" title="Index"/>
+<link href="../../../../search.html" rel="search" title="Search"/>
+<link href="Swaption_EURO.html" rel="next" title="Swaption European swaption pricing and sensitivities"/>
+<link href="../../../../swaption_workflows.html" rel="prev" title="Swaption User Workflows"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="en" name="docsearch:language"/>
+<meta content="" name="docsearch:version"/>
+</head>
+<body data-bs-root-margin="0px 0px -60%" data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-default-mode="" data-offset="180">
+<div class="skip-link d-print-none" id="pst-skip-link"><a href="#main-content">Skip to main content</a></div>
+<div id="pst-scroll-pixel-helper"></div>
+<button class="btn rounded-pill" id="pst-back-to-top" type="button">
+<i class="fa-solid fa-arrow-up"></i>Back to top</button>
+<dialog id="pst-search-dialog">
+<form action="../../../../search.html" class="bd-search d-flex align-items-center" method="get">
+<i class="fa-solid fa-magnifying-glass"></i>
+<input aria-label="Search..." autocapitalize="off" autocomplete="off" autocorrect="off" class="form-control" name="q" placeholder="Search..." spellcheck="false" type="search"/>
+<span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+</dialog>
+<div class="pst-async-banner-revealer d-none">
+<aside aria-label="Version warning" class="d-none d-print-none" id="bd-header-version-warning"></aside>
+</div>
+<header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+</header>
+<div class="bd-container">
+<div class="bd-container__inner bd-page-width">
+<dialog id="pst-primary-sidebar-modal"></dialog>
+<div class="bd-sidebar-primary bd-sidebar" id="pst-primary-sidebar">
+<div class="sidebar-header-items sidebar-primary__section">
+</div>
+<div class="sidebar-primary-items__start sidebar-primary__section">
+<div class="sidebar-primary-item">
+<a class="navbar-brand logo" href="../../../../index.html">
+<img alt="lseg-analytics-pricing 3.0.0b1 documentation - Home" class="logo__image only-light" src="../../../../_static/lseg-logo.webp"/>
+<img alt="lseg-analytics-pricing 3.0.0b1 documentation - Home" class="logo__image only-dark pst-js-only" src="../../../../_static/lseg-logo.webp"/>
+</a></div>
+<div class="sidebar-primary-item">
+<button aria-label="Search" class="btn search-button-field search-button__button pst-js-only" data-bs-placement="bottom" data-bs-toggle="tooltip" title="Search">
+<i class="fa-solid fa-magnifying-glass"></i>
+<span class="search-button__default-text">Search</span>
+<span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+<div class="sidebar-primary-item"><nav aria-label="Main" class="bd-links bd-docs-nav">
+<div class="bd-toc-item navbar-nav active">
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../config.html">Configuration</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../api.html">API Reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.async_handler.html">lseg_analytics.pricing.async_handler package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.common.html">lseg_analytics.pricing.common package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.delivery.html">lseg_analytics.pricing.delivery package</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.priceit.html">lseg_analytics.pricing.priceit package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.priceit.pit_constants.html">lseg_analytics.pricing.priceit.pit_constants module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.priceit.pit_enums.html">lseg_analytics.pricing.priceit.pit_enums module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.priceit.pit_formula.html">lseg_analytics.pricing.priceit.pit_formula module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.priceit.pit_formula_base.html">lseg_analytics.pricing.priceit.pit_formula_base module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.priceit.pit_keywords.html">lseg_analytics.pricing.priceit.pit_keywords module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.priceit.pit_payoff.html">lseg_analytics.pricing.priceit.pit_payoff module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.reference_data.html">lseg_analytics.pricing.reference_data package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html">lseg_analytics.pricing.reference_data.calendars package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.reference_data.floating_rate_indices.html">lseg_analytics.pricing.reference_data.floating_rate_indices package</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.market_data.html">lseg_analytics.pricing.market_data package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.market_data.commodities_curves.html">lseg_analytics.pricing.market_data.commodities_curves package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html">lseg_analytics.pricing.market_data.credit_curves package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.market_data.eq_volatility.html">lseg_analytics.pricing.market_data.eq_volatility package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html">lseg_analytics.pricing.market_data.fx_forward_curves package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.market_data.fx_volatility.html">lseg_analytics.pricing.market_data.fx_volatility package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.market_data.inflation_curves.html">lseg_analytics.pricing.market_data.inflation_curves package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.market_data.interest_rate_curves.html">lseg_analytics.pricing.market_data.interest_rate_curves package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.market_data.ipa_interest_rate_curves.html">lseg_analytics.pricing.market_data.ipa_interest_rate_curves package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.market_data.ircaplet_volatility.html">lseg_analytics.pricing.market_data.ircaplet_volatility package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.market_data.irswaption_volatility.html">lseg_analytics.pricing.market_data.irswaption_volatility package</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.html">lseg_analytics.pricing.instruments package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.bond.html">lseg_analytics.pricing.instruments.bond package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.bond_future.html">lseg_analytics.pricing.instruments.bond_future package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.cap_floor.html">lseg_analytics.pricing.instruments.cap_floor package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.cds.html">lseg_analytics.pricing.instruments.cds package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.forward_rate_agreement.html">lseg_analytics.pricing.instruments.forward_rate_agreement package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.fx_forwards.html">lseg_analytics.pricing.instruments.fx_forwards package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.fx_spots.html">lseg_analytics.pricing.instruments.fx_spots package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.ir_swaps.html">lseg_analytics.pricing.instruments.ir_swaps package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.loans.html">lseg_analytics.pricing.instruments.loans package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.options.html">lseg_analytics.pricing.instruments.options package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.repo.html">lseg_analytics.pricing.instruments.repo package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.structured_notes.html">lseg_analytics.pricing.instruments.structured_notes package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.structured_products.html">lseg_analytics.pricing.instruments.structured_products package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.swaption.html">lseg_analytics.pricing.instruments.swaption package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.term_deposit.html">lseg_analytics.pricing.instruments.term_deposit package</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.job_manager.html">lseg_analytics.pricing.job_manager package</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.templates.html">lseg_analytics.pricing.templates package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.templates.instrument_templates.html">lseg_analytics.pricing.templates.instrument_templates package</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.yield_book_rest.html">lseg_analytics.pricing.yield_book_rest package</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../helpers.html">Helpers</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../../../../examples.html">Examples and Demos</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../bond-futures/Bond_Future_Fundamentals.html">Bond Future Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../bonds/Bonds_Fundamentals.html">Bond Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../calendars/cal0_calendars-fundamentals.html">Calendars Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cap-floors/CapFloor_Fundamentals.html">CapFloor Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cds/CDS_Fundamentals.html">Credit Default Swaps (CDS) Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../commodities-curves/Commodity_Curves_Fundamentals.html">Commodity Curves Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../credit-curves/Credit_Curves_Fundamentals.html">Credit Curves Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../eq-volatilities/Equity_Volatility_Fundamentals.html">Equity Volatility Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../floating-rate-indices/Floating_Rate_Indices_Fundamentals.html">Floating Rate Indices Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../forward-rate-agreements/FRA_Fundamentals.html">Forward Rate Agreements Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../fx-forward-curves/fx1_fx-forward-fundamentals.html">FX Forward Curves Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../fx-forwards/Fx_Forwards_Fundamentals.html">FX Forwards Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../fx-volatilities/FX_Volatility_Fundamentals.html">FX Volatility Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../inflation-curves/Inflation_Curves_Fundamentals.html">Inflation Curves Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../instrument-templates/Instrument_Templates_Fundamentals.html">Instrument Templates Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../interest-rate-curves/IR_Curves_Fundamentals.html">Interest Rate Curves Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../ir-swaps/IR_Swaps_Fundamentals.html">Interest Rate Swaps Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../ircaplet-volatilities/Caplets_Volatility_Fundamentals.html">IR Caplets Volatility Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../irswaption-volatilities/Swaption_Volatility_Fundamentals.html">Swaption Volatility Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../loans/Loans_Fundamentals.html">Loans Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../options/Equity_Options_Fundamentals.html">Equity Options Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../options/FX_Options_Fundamentals.html">FX Options Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../repos/Bond_Repo_Fundamentals.html">Bond Repo Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../structured-products/TARF_Fundamentals.html">Target Accrual Redemption Forward (TARF) Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../structured-products/Tutorial_PriceIt_Fundamentals.html">Build Structured Product Definitions with PriceIt</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Swaption_Fundamentals.html">Swaption Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../term-deposits/Term_Deposits_Fundamentals.html">Term Deposits Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../yieldbook-rest/YieldBook-Rest-Fundamentals.html">Yield Book Fundamentals</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../bond_futures_workflows.html">Bond Futures Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../bond-futures/workflows/Bond_Future_Parametrization.html">Bond Future Parametrization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../bond_workflows.html">Bonds Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../bonds/workflows/Bonds_Cashflows.html">Bond Cashflows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../bonds/workflows/Bonds_FRN.html">Bond FRN Analytics and Cashflows</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../calendars_workflows.html">Calendars Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../calendars/workflows/1_generating_public_holidays_using_an_LSEG-defined_calendar.html">Generate public holidays using an LSEG-defined calendar</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../calendars/workflows/2_adding_a_period_to_a_date_taking_holidays_into_account.html">Adding periods to a date, taking holidays into account</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../calendars/workflows/3_counting_days_and_periods_between_two_dates_taking_holidays_into_account.html">Counting days and periods between two dates, taking holidays into account</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../calendars/workflows/4_generating_a_date_schedule_taking_holidays_into_account.html">Generate a date schedule, taking holidays into account</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../calendars/workflows/5_manipulate_user-defined_calendars.html">Manipulate user-defined calendars</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../cap_floors_workflows.html">CapFloor Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../cap-floors/workflows/CapFloor_Cashflows.html">CapFloor Cashflows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../cap-floors/workflows/CapFloor_Sensitivities.html">CapFloor Sensitivities</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../cds_workflows.html">Credit Default Swaps Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../cds/workflows/CDS_Advanced_User_Defined_with_2_Legs.html">Credit Default Swaps (CDS) Advanced User Defined 2 Legs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../cds/workflows/CDS_Cashflows_And_Survival_Probabilities.html">Credit Default Swaps (CDS) Cashflows &amp; Survival Probabilities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../cds/workflows/CDS_with_Index_RIC.html">Credit Default Swaps (CDS) with Index RIC</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../credit_curves_workflows.html">Credit Curves Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../credit-curves/workflows/Credit_Curves_Calibration_Methods.html">Credit Curves Calibration Methods</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../credit-curves/workflows/Credit_Curves_Comparison_Between_Issuers.html">Credit Curves Comparison between Issuers</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../eq_volatilities_workflows.html">ETI Volatility Surfaces Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../eq-volatilities/workflows/Equity_Volatility_Layouts.html">Equity Volatility Layouts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../eq-volatilities/workflows/Equity_Volatility_Model_Comparison.html">Equity Volatility Model Comparison</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../eq-volatilities/workflows/Equity_Volatility_Parameterization.html">Equity Volatility Parameterization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../forward_rate_agreement_workflows.html">Forward Rate Agreements Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../forward-rate-agreements/workflows/FRA_cash_settlement.html">Forward Rate Agreements Cash Settlement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../forward-rate-agreements/workflows/FRA_pricing_broken_date.html">Forward Rate Agreements Pricing on Broken Date</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../fx_forward_curve_workflows.html">FX Forward Curve Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../fx-forward-curves/workflows/1_calculate_an_FX_forward_curve_defined_by_LSEG.html">Calculate an FX Forward curve defined by LSEG</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../fx-forward-curves/workflows/2_create_an_FX_forward_curve_from_FX_forward_constituents.html">Create an FX Forward curve using FX Forward constituents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../fx-forward-curves/workflows/3_create_an_FX_forward_curve_from_deposit_constituents.html">Create and save an FX Forward curve from deposit constituents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../fx-forward-curves/workflows/4_create_an_FX_forward_curve_from_sources.html">Create and save an FX Forward curve from sources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../fx-forward-curves/workflows/5_create_an_FX_forward_curve_from_cbs_and_IR_curves.html">Create and Save an FX Forward Curve from Currency Basis Swaps</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../fx_forward_workflows.html">FX Forwards Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../fx-forwards/workflows/1_price_an_FX_forward_on_broken_dates.html">Price an FX Forward on broken dates or non standard tenors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../fx-forwards/workflows/2_price_an_FX_forward_using_an_LSEG-defined_curve.html">Price an FX Forward using an LSEG-defined curve</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../fx-forwards/workflows/3_value_an_FX_forward_using_an_LSEG-defined_curve.html">Value an FX Forward using an LSEG-defined curve</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../fx_volatilities_workflows.html">FX Volatility Surfaces Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../fx-volatilities/workflows/Fx_Volatility_Layouts.html">FX Volatility Layouts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../fx-volatilities/workflows/Fx_Volatility_Model_Comparison.html">FX Volatility Model Comparison</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../fx-volatilities/workflows/Fx_Volatility_Parameterization.html">FX Volatility Parameterization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../inflation_curves_workflows.html">Inflation Curves Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../inflation-curves/workflows/Inflation_Curves_Override_CPIs_Parameterization.html">Inflation Curves Override CPIs &amp; Parameterization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../inflation-curves/workflows/Inflation_Curves_Seasonality.html">Inflation Curves Seasonality Adjustment</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../ir_swaps_workflows.html">IR Swaps Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../ir-swaps/workflows/10_capped_floored_swaps_valuation.html">Capped Floored Swaps Valuation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../ir-swaps/workflows/1_interest_rate_swaps_templates.html">Interest Rate Swaps Templates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../ir-swaps/workflows/2_interest_rate_indices.html">Interest Rate Indices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../ir-swaps/workflows/3_interest_rate_swaps_valuation.html">Valuing Interest Rate Swaps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../ir-swaps/workflows/4_cross_currency_basis_swap_valuation.html">Valuing Cross Currency Basis Swaps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../ir-swaps/workflows/5_cross_currency_swap_valuation.html">Valuing Cross Currency Basis Swaps (fixed to float)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../ir-swaps/workflows/6_non_deliverable_swap_valuation.html">Valuing NDCCS (Non deliverable cross currency swaps)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../ir-swaps/workflows/7_IR_Vanilla_Swaps_OTC.html">Interest Rate Vanilla Swaps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../ir-swaps/workflows/8_Cross_Currency_Swaps_OTC.html">Cross Currency Swaps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../ir-swaps/workflows/9_inflation_swaps_valuation.html">Inflation Swaps Valuation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../ircaplet_volatilities_workflows.html">Interest Rate Caplets Volatility Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../ircaplet-volatilities/workflows/Caplets_Volatility_Layout.html">IR Caplets Volatility Layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../ircaplet-volatilities/workflows/Caplets_Volatility_Parametrization.html">IR Caplets Volatility Parametrization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../irswaption_volatilities_workflows.html">Swaption Volatility Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../irswaption-volatilities/workflows/Swaption_Volatility_Parametrisation.html">Swaption Volatility Parametrisation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../options_workflows.html">Options Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../options/workflows/1_Vanilla_OTC_Option.html">Vanilla OTC Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../options/workflows/2_Asian_OTC_Option.html">Asian OTC Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../options/workflows/4_DoubleBarrier_OTC_Option.html">Double Barrier OTC Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../options/workflows/5_FX_Vanilla_OTC_Option.html">FX Vanilla OTC Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../options/workflows/6_FX_Asian_OTC_Option.html">FX Asian OTC Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../options/workflows/8_FX_BarrierDown_OTC_Option.html">FX Barrier Down OTC Options</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../repos_workflows.html">Bond Repo Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../repos/workflows/Bond_Repo_Cashflows.html">Bond Repo Cashflows</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../structured_notes_workflows.html">Structured Notes Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-notes/workflows/Structured_Notes.html">Structured Notes</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../structured_products_workflows.html">Structured Products Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/CMS_Swap_Capped_Price-It_Payoff_Builder.html">CMS Swap Capped - Price-It Payoff Builder with Python</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/ELN_Autocallable_Athena_basket.html">Equity Linked Notes - Autocallable Athena (basket)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/ELN_Autocallable_Athena_single.html">Equity Linked Notes - Autocallable Athena (single)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/ELN_Autocallable_PhoenixMemory_basket.html">Equity Linked Notes - Autocallable Phoenix Memory (basket)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/ELN_Autocallable_PhoenixMemory_basket_Price-It_Payoff_Builder.html">Equity Linked Notes - Autocallable Phoenix Memory (basket) - Price-It Payoff Builder with Python</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/ELN_Autocallable_PhoenixMemory_single.html">Equity Linked Notes - Autocallable Phoenix Memory (single)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/ELN_Autocallable_Phoenix_basket.html">Equity Linked Notes - Autocallable Phoenix (basket)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/ELN_Autocallable_Phoenix_single.html">Equity Linked Notes - Autocallable Phoenix (single)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/ELN_ReverseConvertible_basket.html">Equity Linked Notes - Reverse Convertible (basket)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/ELN_ReverseConvertible_single.html">Equity Linked Notes - Reverse Convertible (single)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/ELN_ReverseConvertible_single_Price-It_Payoff_Builder.html">Equity Linked Notes - Reverse Convertible (single) - Price-It Payoff Builder with Python</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/Range_Accrual_Basics.html">Range Accrual Basics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/Range_Accrual_Basics_Price-It_Payoff_Builder.html">Range Accrual Basics - Price-It Payoff Builder with Python</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/Range_Accrual_Fixed_Funding_Leg_Callable.html">Callable Range Accrual with Fixed Funding Leg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/TARF_Barrier.html">Target Accrual Redemption Forward (TARF) Barrier</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/TARF_Dual_Strike.html">Target Accrual Redemption Forward (TARF) Dual Strike</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/TARF_Global_KO.html">Target Accrual Redemption Forward (TARF) Global KO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/TARF_Leveraged_KO.html">Target Accrual Redemption Forward (TARF) Leveraged KO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/TARF_Pivot.html">Target Accrual Redemption Forward (TARF) Pivot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/TARF_Target_KO.html">Target Accrual Redemption Forward (TARF) Target KO</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="../../../../swaption_workflows.html">Swaption Workflows</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3 current active"><a class="current reference internal" href="#">Swaption Bermudan swaption pricing and sensitivities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Swaption_EURO.html">Swaption European swaption pricing and sensitivities</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../term_deposits_workflows.html">Term Deposits Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../term-deposits/workflows/Term_Deposits_Cashflows.html">Term Deposits Cashflows</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../yieldbook_rest_workflows.html">Yield Book Rest Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../yieldbook-rest/workflows/Bulk_Functions.html">Bulk Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../yieldbook-rest/workflows/Complex_Cash_Flow.html">Complex Cash Flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../yieldbook-rest/workflows/Complex_Price_Yield.html">Complex Price Yield</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../yieldbook-rest/workflows/Complex_Scenario_Analysis.html">Complex Scenario Analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../yieldbook-rest/workflows/Multi_Scenario_Scenario_Analysis.html">Multi-Scenario Scenario Analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../yieldbook-rest/workflows/Multiple_Instruments_fetch.html">Multiple Instrument Reference Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../yieldbook-rest/workflows/Simple_Cash_Flow.html">Simple Cash Flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../yieldbook-rest/workflows/Simple_Price_Yield.html">Simple Price Yield</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../yieldbook-rest/workflows/Simple_Scenario_Analysis.html">Simple Scenario Analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../yieldbook-rest/workflows/Single_Instrument_fetch.html">Single Instrument Reference Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../yieldbook-rest/workflows/User_Defined_Instrument_Creation.html">User Defined Instrument Creation</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../changelog.html">Changelog</a></li>
+</ul>
+</div>
+</nav></div>
+</div>
+<div class="sidebar-primary-items__end sidebar-primary__section">
+<div class="sidebar-primary-item">
+<div class="flat" data-ea-manual="true" data-ea-publisher="readthedocs" data-ea-type="readthedocs-sidebar" id="ethical-ad-placement">
+</div></div>
+</div>
+</div>
+<main class="bd-main" id="main-content" role="main">
+<div class="sbt-scroll-pixel-helper"></div>
+<div class="bd-content">
+<div class="bd-article-container">
+<div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+<div class="header-article-items__start">
+<div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" data-bs-placement="bottom" data-bs-toggle="tooltip" title="Toggle primary sidebar">
+<span class="fa-solid fa-bars"></span>
+</button></div>
+</div>
+<div class="header-article-items__end">
+<div class="header-article-item">
+<div class="article-header-buttons">
+<div class="dropdown dropdown-download-buttons">
+<button aria-expanded="false" aria-label="Download this page" class="btn dropdown-toggle" data-bs-toggle="dropdown" type="button">
+<i class="fas fa-download"></i>
+</button>
+<ul class="dropdown-menu">
+<li><a class="btn btn-sm btn-download-source-button dropdown-item" data-bs-placement="left" data-bs-toggle="tooltip" href="../../../../_sources/notebooks/lfa/swaptions/workflows/Swaption_BERM.ipynb" target="_blank" title="Download source file">
+<span class="btn__icon-container">
+<i class="fas fa-file"></i>
+</span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+<li>
+<button class="btn btn-sm btn-download-pdf-button dropdown-item" data-bs-placement="left" data-bs-toggle="tooltip" onclick="window.print()" title="Print to PDF">
+<span class="btn__icon-container">
+<i class="fas fa-file-pdf"></i>
+</span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+</ul>
+</div>
+<button class="btn btn-sm btn-fullscreen-button pst-navbar-icon" data-bs-placement="bottom" data-bs-toggle="tooltip" onclick="toggleFullScreen()" title="Fullscreen mode">
+<span class="btn__icon-container">
+<i class="fas fa-expand"></i>
+</span>
+</button>
+<button aria-label="Color mode" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" data-bs-placement="bottom" data-bs-title="Color mode" data-bs-toggle="tooltip">
+<i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+<i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+<i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+</button>
+<button aria-label="Search" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" data-bs-placement="bottom" data-bs-toggle="tooltip" title="Search">
+<i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" data-bs-placement="bottom" data-bs-toggle="tooltip" title="Toggle secondary sidebar">
+<span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+</div>
+</div>
+</div>
+<div class="onlyprint" id="jb-print-docs-body">
+<h1>Swaption Bermudan swaption pricing and sensitivities</h1>
+<!-- Table of contents -->
+<div id="print-main-content">
+<div id="jb-print-toc">
+<div>
+<h2> Contents </h2>
+</div>
+<nav aria-label="Page">
+<ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Imports">Imports</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Data-Preparation">Data Preparation</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Swaption-Definition">Swaption Definition</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#Example-1:-2Y-x-5Y-USD-Payer-Bermudan-Swaption">Example 1: 2Y x 5Y USD Payer Bermudan Swaption</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#Example-2:-1Y-x-7Y-EUR-Receiver-Bermudan-Swaption">Example 2: 1Y x 7Y EUR Receiver Bermudan Swaption</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#Example-3:-6M-x-10Y-GBP-Payer-Bermudan-Swaption-(Custom-Exercise-Schedule)">Example 3: 6M x 10Y GBP Payer Bermudan Swaption (Custom Exercise Schedule)</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Swaption-Instrument-Definition">Swaption Instrument Definition</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Pricing-Preferences">Pricing Preferences</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#Setup-pricing-parameters">Setup pricing parameters</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#Bermudan-Swaption-Fields-Setup">Bermudan Swaption Fields Setup</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Request-Execution">Request Execution</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Results-Display">Results Display</a></li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div id="searchbox"></div>
+<article class="bd-article">
+<section id="Swaption-Bermudan-swaption-pricing-and-sensitivities">
+<h1>Swaption Bermudan swaption pricing and sensitivities<a class="headerlink" href="#Swaption-Bermudan-swaption-pricing-and-sensitivities" title="Link to this heading">#</a></h1>
+<p>This notebook demonstrates how to access and use the <strong>Swaption</strong> functionalities within the <strong>LSEG Financial Analytics SDK</strong>.</p>
+<p>Swaption instruments are interest rate derivatives that provide protection against adverse interest rate movements. The following swaption types are supported:</p>
+<ul class="simple">
+<li><p>Payer Swaption: Right to enter a swap as the fixed-rate payer (protection against rising rates)</p></li>
+<li><p>Receiver Swaption: Right to enter a swap as the fixed-rate receiver (protection against falling rates)</p></li>
+</ul>
+<p>With following exercise styles:</p>
+<ul class="simple">
+<li><p>European Style: Exercisable at expiration date</p></li>
+<li><p>American Style: Exercisable at any date before expiration</p></li>
+<li><p>Bermudan Style: Exercisable on multiple specified dates</p></li>
+</ul>
+<p><strong>You will be able to:</strong></p>
+<ul class="simple">
+<li><p>Define Bermudan swaption instruments with multiple exercise dates</p></li>
+<li><p>Configure exercise schedules and advanced parameters</p></li>
+<li><p>Retrieve and evaluate sensitivities, implied volatility and valuation characteristics</p></li>
+</ul>
+<section id="Imports">
+<h2>Imports<a class="headerlink" href="#Imports" title="Link to this heading">#</a></h2>
+<p>Import the following necessary modules:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">lseg_analytics.pricing.instruments.swaption</span></code> - for Swaption instruments definitions and analytics</p></li>
+</ul>
+<p>This notebook uses external libraries <strong>pandas, IPython</strong>; please ensure they are installed in your Python environment (e.g. ‘pip install pandas’) before running the code.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.html#module-lseg_analytics.pricing.instruments" title="lseg_analytics.pricing.instruments"><span class="nn">lseg_analytics.pricing.instruments</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.swaption.html#module-lseg_analytics.pricing.instruments.swaption" title="lseg_analytics.pricing.instruments.swaption"><span class="n">swaption</span></a>  <span class="k">as</span> <span class="n">sw</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">IPython.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">display</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Data-Preparation">
+<h2>Data Preparation<a class="headerlink" href="#Data-Preparation" title="Link to this heading">#</a></h2>
+<p>To define a Bermudan swaption instrument you need to follow a structured 3-step process:</p>
+<ol class="arabic simple">
+<li><p><strong>Swaption Definition</strong> - Specify basic swaption parameters (strike, expiry, underlying swap details), must include <strong>BermudanSwaptionDefinition</strong> with multiple exercises schedule</p></li>
+<li><p><strong>Swaption Instrument Definition</strong> - Create the instrument object for pricing</p></li>
+<li><p><strong>Pricing Preferences</strong> - Configure pricing parameters and market data settings, optional</p></li>
+</ol>
+<p>We give in this notebook three Bermudan Swaption Examples:</p>
+<ul class="simple">
+<li><p><strong>Example 1: 2Y x 5Y USD Payer Bermudan</strong> - Fixed leg coupon dates are exercise opportunities with physical settlement and SOFR underlying</p></li>
+<li><p><strong>Example 2: 1Y x 7Y EUR Receiver Bermudan</strong> - Exercise schedule corresponds to Floating leg coupon dates with cash settlement and ESTR underlying</p></li>
+<li><p><strong>Example 3: 6M x 10Y GBP Payer Bermudan</strong> - Custom exercise dates with advanced leg definitions and SONIA underlying</p></li>
+</ul>
+<p>Each example demonstrates different settlement methods, underlying swap configurations and <strong>Bermudan exercise schedules</strong> that distinguish Bermudan swaptions from European alternatives.</p>
+<section id="Swaption-Definition">
+<h3>Swaption Definition<a class="headerlink" href="#Swaption-Definition" title="Link to this heading">#</a></h3>
+<section id="Example-1:-2Y-x-5Y-USD-Payer-Bermudan-Swaption">
+<h4>Example 1: 2Y x 5Y USD Payer Bermudan Swaption<a class="headerlink" href="#Example-1:-2Y-x-5Y-USD-Payer-Bermudan-Swaption" title="Link to this heading">#</a></h4>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"Example 1: 2Y x 5Y USD Payer Bermudan Swaption"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">50</span><span class="p">)</span>
+
+<span class="c1"># Step 1: Bermudan Payer Swaption Definition</span>
+<a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.swaption.html#lseg_analytics.pricing.instruments.swaption.SwaptionDefinition" title="lseg_analytics.pricing._basic_client.models._models.SwaptionDefinition"><span class="n">berm_payer_definition</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.swaption.html#lseg_analytics.pricing.instruments.swaption.SwaptionDefinition" title="lseg_analytics.pricing._basic_client.models._models.SwaptionDefinition"><span class="n">sw</span><span class="o">.</span><span class="n">SwaptionDefinition</span></a><span class="p">(</span>
+    <span class="c1"># Bermudan Exercise Style - Key differentiator</span>
+    <span class="n">exercise_style</span><span class="o">=</span><span class="n">sw</span><span class="o">.</span><span class="n">IPAExerciseStyleEnum</span><span class="o">.</span><span class="n">BERM</span><span class="p">,</span>               <span class="c1"># Bermudan: exercise on multiple specified dates</span>
+
+    <span class="c1"># Bermudan Specific Configuration</span>
+    <span class="n">bermudan_swaption_definition</span><span class="o">=</span><a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.swaption.html#lseg_analytics.pricing.instruments.swaption.BermudanSwaptionDefinition" title="lseg_analytics.pricing._basic_client.models._models.BermudanSwaptionDefinition"><span class="n">sw</span><span class="o">.</span><span class="n">BermudanSwaptionDefinition</span></a><span class="p">(</span>
+        <span class="n">exercise_schedule_type</span><span class="o">=</span><span class="n">sw</span><span class="o">.</span><span class="n">ExerciseScheduleTypeEnum</span><span class="o">.</span><span class="n">FIXED_LEG</span><span class="p">,</span>  <span class="c1"># Use fixed leg coupon dates as exercise dates</span>
+        <span class="n">notification_days</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>                                   <span class="c1"># 5 business days notice required for exercise</span>
+    <span class="p">),</span>
+
+    <span class="c1"># Core Swaption Parameters</span>
+    <span class="n">buy_sell</span><span class="o">=</span><span class="n">sw</span><span class="o">.</span><span class="n">IPABuySellEnum</span><span class="o">.</span><span class="n">BUY</span><span class="p">,</span>                            <span class="c1"># Buy protection against rising rates</span>
+    <span class="n">swaption_type</span><span class="o">=</span><span class="n">sw</span><span class="o">.</span><span class="n">SwaptionTypeEnum</span><span class="o">.</span><span class="n">PAYER</span><span class="p">,</span>                   <span class="c1"># Payer: right to PAY fixed in underlying swap</span>
+
+    <span class="c1"># Option Timing - 2Y into 5Y with quarterly exercise opportunities</span>
+    <span class="n">start_date</span><span class="o">=</span><span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">(</span><span class="mi">2025</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span>                       <span class="c1"># Option effective date (T+2 from trade)</span>
+    <span class="n">end_date</span><span class="o">=</span><span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">(</span><span class="mi">2027</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span>                         <span class="c1"># 2-year option period in date format</span>
+
+    <span class="c1"># Financial Terms</span>
+    <span class="n">notional_amount</span><span class="o">=</span><span class="mi">75_000_000</span><span class="p">,</span>                                <span class="c1"># $75M notional for institutional portfolio</span>
+    <span class="n">strike_percent</span><span class="o">=</span><span class="mf">4.50</span><span class="p">,</span>                                       <span class="c1"># 4.50% strike (fixed rate in underlying swap)</span>
+
+    <span class="c1"># Settlement Configuration</span>
+    <span class="n">settlement_type</span><span class="o">=</span><span class="n">sw</span><span class="o">.</span><span class="n">SettlementTypeEnum</span><span class="o">.</span><span class="n">PHYSICAL</span><span class="p">,</span>           <span class="c1"># Physical: actually enter swap if exercised</span>
+    <span class="n">premium_settlement_type</span><span class="o">=</span><span class="n">sw</span><span class="o">.</span><span class="n">PremiumSettlementTypeEnum</span><span class="o">.</span><span class="n">SPOT</span><span class="p">,</span> <span class="c1"># Premium paid at trade date</span>
+    <span class="n">delivery_date</span><span class="o">=</span><span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">(</span><span class="mi">2027</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">22</span><span class="p">),</span>                   <span class="c1"># Underlying swap start date (T+2 from expiry)</span>
+
+    <span class="c1"># General Swaption Parameters</span>
+    <span class="n">instrument_tag</span><span class="o">=</span><span class="s2">"BERM_2Yx5Y_PAYER_USD"</span><span class="p">,</span>                    <span class="c1"># Tag for identification</span>
+    <span class="n">spread_vs_atm_in_bp</span><span class="o">=</span><span class="mf">25.0</span><span class="p">,</span>                                 <span class="c1"># 25bp above ATM (in-the-money payer)</span>
+
+
+
+    <span class="c1"># Underlying 5-Year USD SOFR Swap</span>
+    <span class="n">underlying_definition</span><span class="o">=</span><a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.swaption.html#lseg_analytics.pricing.instruments.swaption.SwapDefinition" title="lseg_analytics.pricing._basic_client.models._models.SwapDefinition"><span class="n">sw</span><span class="o">.</span><span class="n">SwapDefinition</span></a><span class="p">(</span>
+        <span class="n">template</span><span class="o">=</span><span class="s2">"OIS_SOFR"</span><span class="p">,</span>                                   <span class="c1"># Standard USD SOFR overnight index swap</span>
+        <span class="n">start_date</span><span class="o">=</span><span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">(</span><span class="mi">2027</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">22</span><span class="p">),</span>                   <span class="c1"># Swap effective date (delivery_date)</span>
+        <span class="n">end_date</span><span class="o">=</span><span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">(</span><span class="mi">2032</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">22</span><span class="p">),</span>                     <span class="c1"># 5Y maturity from swap start in date format</span>
+        <span class="n">instrument_tag</span><span class="o">=</span><span class="s2">"5Y_SOFR_Underlying_Swap"</span>
+    <span class="p">)</span>
+<span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"✓ Bermudan Payer Swaption Created:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Swaption Type: </span><span class="si">{</span><span class="n">berm_payer_definition</span><span class="o">.</span><span class="n">swaption_type</span><span class="si">}</span><span class="s2"> (Right to pay fixed)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Exercise Style: </span><span class="si">{</span><span class="n">berm_payer_definition</span><span class="o">.</span><span class="n">exercise_style</span><span class="si">}</span><span class="s2"> (Multiple exercise opportunities)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Position: </span><span class="si">{</span><span class="n">berm_payer_definition</span><span class="o">.</span><span class="n">buy_sell</span><span class="si">}</span><span class="s2"> (buy protection against rising rates)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Exercise Schedule: </span><span class="si">{</span><span class="n">berm_payer_definition</span><span class="o">.</span><span class="n">bermudan_swaption_definition</span><span class="o">.</span><span class="n">exercise_schedule_type</span><span class="si">}</span><span class="s2"> coupon dates"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Option Period: </span><span class="si">{</span><span class="n">berm_payer_definition</span><span class="o">.</span><span class="n">start_date</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s1">'%Y-%m-</span><span class="si">%d</span><span class="s1">'</span><span class="p">)</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">berm_payer_definition</span><span class="o">.</span><span class="n">end_date</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s1">'%Y-%m-</span><span class="si">%d</span><span class="s1">'</span><span class="p">)</span><span class="si">}</span><span class="s2"> (2Y)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Underlying: 2Y option period into 5Y swap"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Strike Rate: </span><span class="si">{</span><span class="n">berm_payer_definition</span><span class="o">.</span><span class="n">strike_percent</span><span class="si">}</span><span class="s2">% (fixed rate to pay if exercised)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Notification Period: </span><span class="si">{</span><span class="n">berm_payer_definition</span><span class="o">.</span><span class="n">bermudan_swaption_definition</span><span class="o">.</span><span class="n">notification_days</span><span class="si">}</span><span class="s2"> business days"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Settlement: </span><span class="si">{</span><span class="n">berm_payer_definition</span><span class="o">.</span><span class="n">settlement_type</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  ATM Spread: </span><span class="si">{</span><span class="n">berm_payer_definition</span><span class="o">.</span><span class="n">spread_vs_atm_in_bp</span><span class="si">}</span><span class="s2">bp (In-the-money)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Premium Settlement: </span><span class="si">{</span><span class="n">berm_payer_definition</span><span class="o">.</span><span class="n">premium_settlement_type</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Example 1: 2Y x 5Y USD Payer Bermudan Swaption
+--------------------------------------------------
+✓ Bermudan Payer Swaption Created:
+  Swaption Type: SwaptionTypeEnum.PAYER (Right to pay fixed)
+  Exercise Style: IPAExerciseStyleEnum.BERM (Multiple exercise opportunities)
+  Position: IPABuySellEnum.BUY (buy protection against rising rates)
+  Exercise Schedule: ExerciseScheduleTypeEnum.FIXED_LEG coupon dates
+  Option Period: 2025-01-20 to 2027-01-20 (2Y)
+  Underlying: 2Y option period into 5Y swap
+  Strike Rate: 4.5% (fixed rate to pay if exercised)
+  Notification Period: 5 business days
+  Settlement: SettlementTypeEnum.PHYSICAL
+  ATM Spread: 25.0bp (In-the-money)
+  Premium Settlement: PremiumSettlementTypeEnum.SPOT
+</pre></div></div>
+</div>
+</section>
+<section id="Example-2:-1Y-x-7Y-EUR-Receiver-Bermudan-Swaption">
+<h4>Example 2: 1Y x 7Y EUR Receiver Bermudan Swaption<a class="headerlink" href="#Example-2:-1Y-x-7Y-EUR-Receiver-Bermudan-Swaption" title="Link to this heading">#</a></h4>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"Example 2: 1Y x 7Y EUR Receiver Bermudan Swaption"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">50</span><span class="p">)</span>
+
+<span class="c1"># Step 2: Bermudan Receiver Swaption Definition</span>
+<a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.swaption.html#lseg_analytics.pricing.instruments.swaption.SwaptionDefinition" title="lseg_analytics.pricing._basic_client.models._models.SwaptionDefinition"><span class="n">berm_receiver_definition</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.swaption.html#lseg_analytics.pricing.instruments.swaption.SwaptionDefinition" title="lseg_analytics.pricing._basic_client.models._models.SwaptionDefinition"><span class="n">sw</span><span class="o">.</span><span class="n">SwaptionDefinition</span></a><span class="p">(</span>
+    <span class="c1"># Bermudan Exercise Style - Key differentiator</span>
+    <span class="n">exercise_style</span><span class="o">=</span><span class="n">sw</span><span class="o">.</span><span class="n">IPAExerciseStyleEnum</span><span class="o">.</span><span class="n">BERM</span><span class="p">,</span>               <span class="c1"># Bermudan: exercise on multiple specified dates</span>
+
+    <span class="c1"># Bermudan Specific Configuration</span>
+    <span class="n">bermudan_swaption_definition</span><span class="o">=</span><a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.swaption.html#lseg_analytics.pricing.instruments.swaption.BermudanSwaptionDefinition" title="lseg_analytics.pricing._basic_client.models._models.BermudanSwaptionDefinition"><span class="n">sw</span><span class="o">.</span><span class="n">BermudanSwaptionDefinition</span></a><span class="p">(</span>
+        <span class="n">exercise_schedule_type</span><span class="o">=</span><span class="n">sw</span><span class="o">.</span><span class="n">ExerciseScheduleTypeEnum</span><span class="o">.</span><span class="n">FLOAT_LEG</span><span class="p">,</span>  <span class="c1"># Use floating leg reset dates</span>
+        <span class="n">notification_days</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>                                   <span class="c1"># 3 business days notice for exercise</span>
+    <span class="p">),</span>
+
+    <span class="c1"># Receiver Swaption Parameters</span>
+    <span class="n">buy_sell</span><span class="o">=</span><span class="n">sw</span><span class="o">.</span><span class="n">IPABuySellEnum</span><span class="o">.</span><span class="n">BUY</span><span class="p">,</span>                            <span class="c1"># Buy protection against falling rates</span>
+    <span class="n">swaption_type</span><span class="o">=</span><span class="n">sw</span><span class="o">.</span><span class="n">SwaptionTypeEnum</span><span class="o">.</span><span class="n">RECEIVER</span><span class="p">,</span>                <span class="c1"># Receiver: right to RECEIVE fixed in underlying swap</span>
+
+    <span class="c1"># Extended Option Period with Multiple Exercise Dates</span>
+    <span class="n">start_date</span><span class="o">=</span><span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">(</span><span class="mi">2025</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span>                       <span class="c1"># Option start</span>
+    <span class="n">end_date</span><span class="o">=</span><span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span>                         <span class="c1"># 1-year option expiry in date format</span>
+
+    <span class="c1"># Larger Notional</span>
+    <span class="n">notional_amount</span><span class="o">=</span><span class="mi">150_000_000</span><span class="p">,</span>                               <span class="c1"># €150M notional</span>
+    <span class="n">strike_percent</span><span class="o">=</span><span class="mf">3.25</span><span class="p">,</span>                                       <span class="c1"># 3.25% receiver strike</span>
+
+    <span class="c1"># Cash Settlement Configuration</span>
+    <span class="n">settlement_type</span><span class="o">=</span><span class="n">sw</span><span class="o">.</span><span class="n">SettlementTypeEnum</span><span class="o">.</span><span class="n">CASH</span><span class="p">,</span>               <span class="c1"># Cash settlement: receive PnL without entering swap</span>
+    <span class="n">premium_settlement_type</span><span class="o">=</span><span class="n">sw</span><span class="o">.</span><span class="n">PremiumSettlementTypeEnum</span><span class="o">.</span><span class="n">SPOT</span><span class="p">,</span> <span class="c1"># Upfront premium payment</span>
+    <span class="n">delivery_date</span><span class="o">=</span><span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">22</span><span class="p">),</span>                   <span class="c1"># Cash settlement calculation date</span>
+
+    <span class="c1"># General Swaption Parameters</span>
+    <span class="n">instrument_tag</span><span class="o">=</span><span class="s2">"BERM_1Yx7Y_RECEIVER_EUR"</span><span class="p">,</span>
+    <span class="n">spread_vs_atm_in_bp</span><span class="o">=-</span><span class="mf">15.0</span><span class="p">,</span>                                <span class="c1"># 15bp below ATM (out-of-the-money receiver)</span>
+
+
+
+    <span class="c1"># Underlying 7-Year EUR ESTR Swap</span>
+    <span class="n">underlying_definition</span><span class="o">=</span><a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.swaption.html#lseg_analytics.pricing.instruments.swaption.SwapDefinition" title="lseg_analytics.pricing._basic_client.models._models.SwapDefinition"><span class="n">sw</span><span class="o">.</span><span class="n">SwapDefinition</span></a><span class="p">(</span>
+        <span class="n">template</span><span class="o">=</span><span class="s2">"OIS_ESTR"</span><span class="p">,</span>
+        <span class="n">start_date</span><span class="o">=</span><span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">22</span><span class="p">),</span>                   <span class="c1"># 7Y swap starts at option expiry</span>
+        <span class="n">end_date</span><span class="o">=</span><span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">(</span><span class="mi">2033</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">22</span><span class="p">),</span>                     <span class="c1"># 7Y tenor in date format</span>
+        <span class="n">instrument_tag</span><span class="o">=</span><span class="s2">"7Y_ESTR_Underlying_Swap"</span>
+    <span class="p">)</span>
+<span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"✓ Bermudan Receiver Swaption Created:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Swaption Type: </span><span class="si">{</span><span class="n">berm_receiver_definition</span><span class="o">.</span><span class="n">swaption_type</span><span class="si">}</span><span class="s2"> (Right to receive fixed)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Exercise Style: </span><span class="si">{</span><span class="n">berm_receiver_definition</span><span class="o">.</span><span class="n">exercise_style</span><span class="si">}</span><span class="s2"> (Multiple exercise opportunities)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Position: </span><span class="si">{</span><span class="n">berm_receiver_definition</span><span class="o">.</span><span class="n">buy_sell</span><span class="si">}</span><span class="s2"> (buy protection against falling rates)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Exercise Schedule: </span><span class="si">{</span><span class="n">berm_receiver_definition</span><span class="o">.</span><span class="n">bermudan_swaption_definition</span><span class="o">.</span><span class="n">exercise_schedule_type</span><span class="si">}</span><span class="s2"> coupon dates"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Option Period: </span><span class="si">{</span><span class="n">berm_receiver_definition</span><span class="o">.</span><span class="n">start_date</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s1">'%Y-%m-</span><span class="si">%d</span><span class="s1">'</span><span class="p">)</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">berm_receiver_definition</span><span class="o">.</span><span class="n">end_date</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s1">'%Y-%m-</span><span class="si">%d</span><span class="s1">'</span><span class="p">)</span><span class="si">}</span><span class="s2"> (1Y)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Underlying: 1Y option period into 7Y swap"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Strike Rate: </span><span class="si">{</span><span class="n">berm_receiver_definition</span><span class="o">.</span><span class="n">strike_percent</span><span class="si">}</span><span class="s2">% (fixed rate to receive if exercised)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Notification Period: </span><span class="si">{</span><span class="n">berm_receiver_definition</span><span class="o">.</span><span class="n">bermudan_swaption_definition</span><span class="o">.</span><span class="n">notification_days</span><span class="si">}</span><span class="s2"> business days"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Settlement: </span><span class="si">{</span><span class="n">berm_receiver_definition</span><span class="o">.</span><span class="n">settlement_type</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  ATM Spread: </span><span class="si">{</span><span class="n">berm_receiver_definition</span><span class="o">.</span><span class="n">spread_vs_atm_in_bp</span><span class="si">}</span><span class="s2">bp (Out-of-the-money)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Premium Settlement: </span><span class="si">{</span><span class="n">berm_receiver_definition</span><span class="o">.</span><span class="n">premium_settlement_type</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Example 2: 1Y x 7Y EUR Receiver Bermudan Swaption
+--------------------------------------------------
+✓ Bermudan Receiver Swaption Created:
+  Swaption Type: SwaptionTypeEnum.RECEIVER (Right to receive fixed)
+  Exercise Style: IPAExerciseStyleEnum.BERM (Multiple exercise opportunities)
+  Position: IPABuySellEnum.BUY (buy protection against falling rates)
+  Exercise Schedule: ExerciseScheduleTypeEnum.FLOAT_LEG coupon dates
+  Option Period: 2025-01-20 to 2026-01-20 (1Y)
+  Underlying: 1Y option period into 7Y swap
+  Strike Rate: 3.25% (fixed rate to receive if exercised)
+  Notification Period: 3 business days
+  Settlement: SettlementTypeEnum.CASH
+  ATM Spread: -15.0bp (Out-of-the-money)
+  Premium Settlement: PremiumSettlementTypeEnum.SPOT
+</pre></div></div>
+</div>
+</section>
+<section id="Example-3:-6M-x-10Y-GBP-Payer-Bermudan-Swaption-(Custom-Exercise-Schedule)">
+<h4>Example 3: 6M x 10Y GBP Payer Bermudan Swaption (Custom Exercise Schedule)<a class="headerlink" href="#Example-3:-6M-x-10Y-GBP-Payer-Bermudan-Swaption-(Custom-Exercise-Schedule)" title="Link to this heading">#</a></h4>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"Example 3: 6M x 10Y GBP Payer Bermudan Swaption (Custom Exercise Schedule)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">50</span><span class="p">)</span>
+
+<span class="c1"># Define custom quarterly exercise dates</span>
+<span class="n">custom_exercise_dates</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">(</span><span class="mi">2025</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">21</span><span class="p">),</span>   <span class="c1"># 6M from start (first exercise opportunity)</span>
+    <span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">(</span><span class="mi">2025</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">21</span><span class="p">),</span>  <span class="c1"># 9M from start</span>
+    <span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">21</span><span class="p">),</span>   <span class="c1"># 12M from start (final exercise opportunity)</span>
+<span class="p">]</span>
+
+<span class="c1"># Step 3: Bermudan Swaption with User-Defined Exercise Schedule</span>
+<a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.swaption.html#lseg_analytics.pricing.instruments.swaption.SwaptionDefinition" title="lseg_analytics.pricing._basic_client.models._models.SwaptionDefinition"><span class="n">berm_custom_definition</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.swaption.html#lseg_analytics.pricing.instruments.swaption.SwaptionDefinition" title="lseg_analytics.pricing._basic_client.models._models.SwaptionDefinition"><span class="n">sw</span><span class="o">.</span><span class="n">SwaptionDefinition</span></a><span class="p">(</span>
+    <span class="c1"># Bermudan Exercise Style - Key differentiator</span>
+    <span class="n">exercise_style</span><span class="o">=</span><span class="n">sw</span><span class="o">.</span><span class="n">IPAExerciseStyleEnum</span><span class="o">.</span><span class="n">BERM</span><span class="p">,</span>               <span class="c1"># Bermudan: exercise on multiple specified dates</span>
+
+    <span class="c1"># Bermudan Specific Configuration</span>
+    <span class="n">bermudan_swaption_definition</span><span class="o">=</span><a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.swaption.html#lseg_analytics.pricing.instruments.swaption.BermudanSwaptionDefinition" title="lseg_analytics.pricing._basic_client.models._models.BermudanSwaptionDefinition"><span class="n">sw</span><span class="o">.</span><span class="n">BermudanSwaptionDefinition</span></a><span class="p">(</span>
+        <span class="n">exercise_schedule_type</span><span class="o">=</span><span class="n">sw</span><span class="o">.</span><span class="n">ExerciseScheduleTypeEnum</span><span class="o">.</span><span class="n">USER_DEFINED</span><span class="p">,</span>  <span class="c1"># User-defined exercise dates</span>
+        <span class="n">exercise_schedule</span><span class="o">=</span><span class="n">custom_exercise_dates</span><span class="p">,</span>               <span class="c1"># Explicitly defined exercise opportunities</span>
+        <span class="n">notification_days</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>                                  <span class="c1"># 10 business days notice (longer period)</span>
+    <span class="p">),</span>
+
+    <span class="n">buy_sell</span><span class="o">=</span><span class="n">sw</span><span class="o">.</span><span class="n">IPABuySellEnum</span><span class="o">.</span><span class="n">SELL</span><span class="p">,</span>                           <span class="c1"># Sell swaption (receive premium)</span>
+    <span class="n">swaption_type</span><span class="o">=</span><span class="n">sw</span><span class="o">.</span><span class="n">SwaptionTypeEnum</span><span class="o">.</span><span class="n">PAYER</span><span class="p">,</span>                   <span class="c1"># Payer swaption</span>
+
+    <span class="c1"># Short Option Period with Custom Exercises</span>
+    <span class="n">start_date</span><span class="o">=</span><span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">(</span><span class="mi">2025</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span>
+    <span class="n">end_date</span><span class="o">=</span><span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">(</span><span class="mi">2025</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">21</span><span class="p">),</span>                         <span class="c1"># 6M total option period in date format</span>
+
+    <span class="c1"># GBP Denominated</span>
+    <span class="n">notional_amount</span><span class="o">=</span><span class="mi">50_000_000</span><span class="p">,</span>                                <span class="c1"># £50M notional</span>
+    <span class="n">strike_percent</span><span class="o">=</span><span class="mf">4.75</span><span class="p">,</span>                                       <span class="c1"># 4.75% GBP strike</span>
+
+    <span class="c1"># Cash Settlement Configuration</span>
+    <span class="n">settlement_type</span><span class="o">=</span><span class="n">sw</span><span class="o">.</span><span class="n">SettlementTypeEnum</span><span class="o">.</span><span class="n">CASH</span><span class="p">,</span>                <span class="c1"># Cash settlement</span>
+    <span class="n">premium_settlement_type</span><span class="o">=</span><span class="n">sw</span><span class="o">.</span><span class="n">PremiumSettlementTypeEnum</span><span class="o">.</span><span class="n">FORWARD</span><span class="p">,</span> <span class="c1"># Forward premium settlement</span>
+    <span class="n">delivery_date</span><span class="o">=</span><span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">(</span><span class="mi">2025</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">21</span><span class="p">),</span>
+
+    <span class="c1"># General Swaption Parameters</span>
+    <span class="n">instrument_tag</span><span class="o">=</span><span class="s2">"BERM_6Mx10Y_PAYER_GBP_CUSTOM"</span><span class="p">,</span>
+    <span class="n">spread_vs_atm_in_bp</span><span class="o">=</span><span class="mf">35.0</span><span class="p">,</span>                                 <span class="c1"># 35bp above ATM (deep in-the-money payer)</span>
+
+
+
+    <span class="c1"># Underlying 10Y GBP SONIA Swap with Custom Definition</span>
+    <span class="n">underlying_definition</span><span class="o">=</span><a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.swaption.html#lseg_analytics.pricing.instruments.swaption.SwapDefinition" title="lseg_analytics.pricing._basic_client.models._models.SwapDefinition"><span class="n">sw</span><span class="o">.</span><span class="n">SwapDefinition</span></a><span class="p">(</span>
+        <span class="n">start_date</span><span class="o">=</span><span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">(</span><span class="mi">2025</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">21</span><span class="p">),</span>                   <span class="c1"># Swap effective date</span>
+        <span class="n">end_date</span><span class="o">=</span><span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">(</span><span class="mi">2035</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">21</span><span class="p">),</span>                     <span class="c1"># 10Y swap maturity</span>
+        <span class="n">instrument_tag</span><span class="o">=</span><span class="s2">"10Y_SONIA_Full_Custom_Swap"</span><span class="p">,</span>
+
+        <span class="n">legs</span><span class="o">=</span><span class="p">[</span>
+            <span class="c1"># Fixed Rate Leg (Payer Leg) - What swaption holder pays if exercised</span>
+            <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.swaption.html#lseg_analytics.pricing.instruments.swaption.SwapLegDefinition" title="lseg_analytics.pricing._basic_client.models._models.SwapLegDefinition"><span class="n">sw</span><span class="o">.</span><span class="n">SwapLegDefinition</span></a><span class="p">(</span>
+                <span class="n">direction</span><span class="o">=</span><span class="n">sw</span><span class="o">.</span><span class="n">IPADirectionEnum</span><span class="o">.</span><span class="n">PAID</span><span class="p">,</span>
+                <span class="n">notional_amount</span><span class="o">=</span><span class="mi">50_000_000</span><span class="p">,</span>                            <span class="c1"># £50M notional</span>
+                <span class="n">notional_ccy</span><span class="o">=</span><span class="s2">"GBP"</span><span class="p">,</span>
+                <span class="n">interest_type</span><span class="o">=</span><span class="n">sw</span><span class="o">.</span><span class="n">InterestTypeEnum</span><span class="o">.</span><span class="n">FIXED</span><span class="p">,</span>
+                <span class="n">fixed_rate_percent</span><span class="o">=</span><span class="mf">4.75</span><span class="p">,</span>                               <span class="c1"># 4.75% fixed rate (matches strike)</span>
+                <span class="n">interest_payment_frequency</span><span class="o">=</span><span class="n">sw</span><span class="o">.</span><span class="n">InterestPaymentFrequencyEnum</span><span class="o">.</span><span class="n">ANNUAL</span><span class="p">,</span>  <span class="c1"># Annual payments</span>
+                <span class="n">interest_calculation_method</span><span class="o">=</span><span class="n">sw</span><span class="o">.</span><span class="n">InterestCalculationMethodEnum</span><span class="o">.</span><span class="n">DCB_ACTUAL_365</span><span class="p">,</span>  <span class="c1"># ACT/365 for GBP</span>
+                <span class="n">payment_business_day_convention</span><span class="o">=</span><span class="n">sw</span><span class="o">.</span><span class="n">PaymentBusinessDayConventionEnum</span><span class="o">.</span><span class="n">MODIFIED_FOLLOWING</span><span class="p">,</span>
+                <span class="n">leg_tag</span><span class="o">=</span><span class="s2">"FixedLeg"</span><span class="p">,</span>
+            <span class="p">),</span>
+
+            <span class="c1"># Floating Rate Leg (Receiver Leg) - What swaption holder receives if exercised</span>
+            <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.swaption.html#lseg_analytics.pricing.instruments.swaption.SwapLegDefinition" title="lseg_analytics.pricing._basic_client.models._models.SwapLegDefinition"><span class="n">sw</span><span class="o">.</span><span class="n">SwapLegDefinition</span></a><span class="p">(</span>
+                <span class="n">direction</span><span class="o">=</span><span class="n">sw</span><span class="o">.</span><span class="n">IPADirectionEnum</span><span class="o">.</span><span class="n">RECEIVED</span><span class="p">,</span>
+                <span class="n">notional_amount</span><span class="o">=</span><span class="mi">50_000_000</span><span class="p">,</span>                            <span class="c1"># £50M notional (same as fixed leg)</span>
+                <span class="n">notional_ccy</span><span class="o">=</span><span class="s2">"GBP"</span><span class="p">,</span>
+                <span class="n">interest_type</span><span class="o">=</span><span class="n">sw</span><span class="o">.</span><span class="n">InterestTypeEnum</span><span class="o">.</span><span class="n">FLOAT</span><span class="p">,</span>
+
+                <span class="c1"># SONIA (Sterling Overnight Index Average) Configuration</span>
+                <span class="n">index_name</span><span class="o">=</span><span class="s2">"SONIA"</span><span class="p">,</span>                                    <span class="c1"># Sterling overnight rate</span>
+                <span class="n">index_tenor</span><span class="o">=</span><span class="s2">"1D"</span><span class="p">,</span>                                      <span class="c1"># Daily rate (overnight)</span>
+                <span class="n">interest_payment_frequency</span><span class="o">=</span><span class="n">sw</span><span class="o">.</span><span class="n">InterestPaymentFrequencyEnum</span><span class="o">.</span><span class="n">ANNUAL</span><span class="p">,</span>  <span class="c1"># Annual payments</span>
+                <span class="n">index_reset_frequency</span><span class="o">=</span><span class="n">sw</span><span class="o">.</span><span class="n">IndexResetFrequencyEnum</span><span class="o">.</span><span class="n">EVERY_WORKING_DAY</span><span class="p">,</span>
+
+                <span class="c1"># GBP Market Conventions</span>
+                <span class="n">interest_calculation_method</span><span class="o">=</span><span class="n">sw</span><span class="o">.</span><span class="n">InterestCalculationMethodEnum</span><span class="o">.</span><span class="n">DCB_ACTUAL_365</span><span class="p">,</span>  <span class="c1"># ACT/365 for GBP</span>
+                <span class="n">payment_business_day_convention</span><span class="o">=</span><span class="n">sw</span><span class="o">.</span><span class="n">PaymentBusinessDayConventionEnum</span><span class="o">.</span><span class="n">MODIFIED_FOLLOWING</span><span class="p">,</span>
+
+                <span class="n">leg_tag</span><span class="o">=</span><span class="s2">"FloatingLeg"</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">]</span>
+    <span class="p">)</span>
+<span class="p">)</span>
+
+
+
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"✓ Custom Bermudan Swaption with User-Defined Exercise Schedule Created:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Swaption Type: </span><span class="si">{</span><span class="n">berm_custom_definition</span><span class="o">.</span><span class="n">swaption_type</span><span class="si">}</span><span class="s2"> (Right to pay fixed)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Exercise Style: </span><span class="si">{</span><span class="n">berm_custom_definition</span><span class="o">.</span><span class="n">exercise_style</span><span class="si">}</span><span class="s2"> (Multiple exercise opportunities)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Position: </span><span class="si">{</span><span class="n">berm_custom_definition</span><span class="o">.</span><span class="n">buy_sell</span><span class="si">}</span><span class="s2"> (premium received)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Exercise Schedule: </span><span class="si">{</span><span class="n">berm_custom_definition</span><span class="o">.</span><span class="n">bermudan_swaption_definition</span><span class="o">.</span><span class="n">exercise_schedule_type</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">date</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">custom_exercise_dates</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"    Exercise </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">date</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s1">'%Y-%m-</span><span class="si">%d</span><span class="s1">'</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Option Period: </span><span class="si">{</span><span class="n">berm_custom_definition</span><span class="o">.</span><span class="n">start_date</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s1">'%Y-%m-</span><span class="si">%d</span><span class="s1">'</span><span class="p">)</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">berm_custom_definition</span><span class="o">.</span><span class="n">end_date</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s1">'%Y-%m-</span><span class="si">%d</span><span class="s1">'</span><span class="p">)</span><span class="si">}</span><span class="s2"> (6M)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Underlying: 6M option period into 10Y customed swap (see details below)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Strike Rate: </span><span class="si">{</span><span class="n">berm_custom_definition</span><span class="o">.</span><span class="n">strike_percent</span><span class="si">}</span><span class="s2">% (fixed rate to receive if exercised)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Notification Period: </span><span class="si">{</span><span class="n">berm_custom_definition</span><span class="o">.</span><span class="n">bermudan_swaption_definition</span><span class="o">.</span><span class="n">notification_days</span><span class="si">}</span><span class="s2"> business days"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Settlement: </span><span class="si">{</span><span class="n">berm_custom_definition</span><span class="o">.</span><span class="n">settlement_type</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  ATM Spread: </span><span class="si">{</span><span class="n">berm_custom_definition</span><span class="o">.</span><span class="n">spread_vs_atm_in_bp</span><span class="si">}</span><span class="s2">bp (In-the-money)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Premium Settlement: </span><span class="si">{</span><span class="n">berm_custom_definition</span><span class="o">.</span><span class="n">premium_settlement_type</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Underlying Swap Details:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"    Fixed Leg: PAY </span><span class="si">{</span><span class="n">berm_custom_definition</span><span class="o">.</span><span class="n">underlying_definition</span><span class="o">.</span><span class="n">legs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">fixed_rate_percent</span><span class="si">}</span><span class="s2">% annually"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"    Floating Leg: RECEIVE SONIA compounded annually"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"    Day Count: ACT/365 for both legs (GBP convention)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"    Payment Frequency: </span><span class="si">{</span><span class="n">berm_custom_definition</span><span class="o">.</span><span class="n">underlying_definition</span><span class="o">.</span><span class="n">legs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">interest_payment_frequency</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Example 3: 6M x 10Y GBP Payer Bermudan Swaption (Custom Exercise Schedule)
+--------------------------------------------------
+✓ Custom Bermudan Swaption with User-Defined Exercise Schedule Created:
+  Swaption Type: SwaptionTypeEnum.PAYER (Right to pay fixed)
+  Exercise Style: IPAExerciseStyleEnum.BERM (Multiple exercise opportunities)
+  Position: IPABuySellEnum.SELL (premium received)
+  Exercise Schedule: ExerciseScheduleTypeEnum.USER_DEFINED
+    Exercise 1: 2025-07-21
+    Exercise 2: 2025-10-21
+    Exercise 3: 2026-01-21
+  Option Period: 2025-01-20 to 2025-07-21 (6M)
+  Underlying: 6M option period into 10Y customed swap (see details below)
+  Strike Rate: 4.75% (fixed rate to receive if exercised)
+  Notification Period: 10 business days
+  Settlement: SettlementTypeEnum.CASH
+  ATM Spread: 35.0bp (In-the-money)
+  Premium Settlement: PremiumSettlementTypeEnum.FORWARD
+
+  Underlying Swap Details:
+    Fixed Leg: PAY 4.75% annually
+    Floating Leg: RECEIVE SONIA compounded annually
+    Day Count: ACT/365 for both legs (GBP convention)
+    Payment Frequency: InterestPaymentFrequencyEnum.ANNUAL
+
+</pre></div></div>
+</div>
+</section>
+</section>
+<section id="Swaption-Instrument-Definition">
+<h3>Swaption Instrument Definition<a class="headerlink" href="#Swaption-Instrument-Definition" title="Link to this heading">#</a></h3>
+<p>We create for the each of the three examples a swaption instrument to be priced in one batch.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"Creating Bermudan Swaption Instruments for Batch Pricing..."</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">50</span><span class="p">)</span>
+
+<span class="c1"># Create Bermudan swaption instrument containers for pricing operations</span>
+<a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.swaption.html#lseg_analytics.pricing.instruments.swaption.SwaptionDefinitionInstrument" title="lseg_analytics.pricing._basic_client.models._models.SwaptionDefinitionInstrument"><span class="n">berm_payer_instrument</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.swaption.html#lseg_analytics.pricing.instruments.swaption.SwaptionDefinitionInstrument" title="lseg_analytics.pricing._basic_client.models._models.SwaptionDefinitionInstrument"><span class="n">sw</span><span class="o">.</span><span class="n">SwaptionDefinitionInstrument</span></a><span class="p">(</span><span class="n">definition</span><span class="o">=</span><a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.swaption.html#lseg_analytics.pricing.instruments.swaption.SwaptionDefinition" title="lseg_analytics.pricing._basic_client.models._models.SwaptionDefinition"><span class="n">berm_payer_definition</span></a><span class="p">)</span>
+<a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.swaption.html#lseg_analytics.pricing.instruments.swaption.SwaptionDefinitionInstrument" title="lseg_analytics.pricing._basic_client.models._models.SwaptionDefinitionInstrument"><span class="n">berm_receiver_instrument</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.swaption.html#lseg_analytics.pricing.instruments.swaption.SwaptionDefinitionInstrument" title="lseg_analytics.pricing._basic_client.models._models.SwaptionDefinitionInstrument"><span class="n">sw</span><span class="o">.</span><span class="n">SwaptionDefinitionInstrument</span></a><span class="p">(</span><span class="n">definition</span><span class="o">=</span><a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.swaption.html#lseg_analytics.pricing.instruments.swaption.SwaptionDefinition" title="lseg_analytics.pricing._basic_client.models._models.SwaptionDefinition"><span class="n">berm_receiver_definition</span></a><span class="p">)</span>
+<a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.swaption.html#lseg_analytics.pricing.instruments.swaption.SwaptionDefinitionInstrument" title="lseg_analytics.pricing._basic_client.models._models.SwaptionDefinitionInstrument"><span class="n">berm_custom_instrument</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.swaption.html#lseg_analytics.pricing.instruments.swaption.SwaptionDefinitionInstrument" title="lseg_analytics.pricing._basic_client.models._models.SwaptionDefinitionInstrument"><span class="n">sw</span><span class="o">.</span><span class="n">SwaptionDefinitionInstrument</span></a><span class="p">(</span><span class="n">definition</span><span class="o">=</span><a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.swaption.html#lseg_analytics.pricing.instruments.swaption.SwaptionDefinition" title="lseg_analytics.pricing._basic_client.models._models.SwaptionDefinition"><span class="n">berm_custom_definition</span></a><span class="p">)</span>
+
+<span class="c1"># Batch instrument list for simultaneous Bermudan swaption pricing</span>
+<span class="n">bermudan_swaptions_batch</span> <span class="o">=</span> <span class="p">[</span><a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.swaption.html#lseg_analytics.pricing.instruments.swaption.SwaptionDefinitionInstrument" title="lseg_analytics.pricing._basic_client.models._models.SwaptionDefinitionInstrument"><span class="n">berm_payer_instrument</span></a><span class="p">,</span> <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.swaption.html#lseg_analytics.pricing.instruments.swaption.SwaptionDefinitionInstrument" title="lseg_analytics.pricing._basic_client.models._models.SwaptionDefinitionInstrument"><span class="n">berm_receiver_instrument</span></a><span class="p">,</span> <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.swaption.html#lseg_analytics.pricing.instruments.swaption.SwaptionDefinitionInstrument" title="lseg_analytics.pricing._basic_client.models._models.SwaptionDefinitionInstrument"><span class="n">berm_custom_instrument</span></a><span class="p">]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"✓ Created </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">bermudan_swaptions_batch</span><span class="p">)</span><span class="si">}</span><span class="s2"> Bermudan swaption instruments for portfolio pricing:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"     - 2Y x 5Y USD Payer Bermudan (Physical settlement, FIXED_LEG exercise schedule)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"     - 1Y x 7Y EUR Receiver Bermudan (Cash settlement, FLOAT_LEG exercise schedule)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"     - 6M x 10Y GBP Payer Bermudan SOLD (Cash settlement, USER_DEFINED exercise schedule)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Creating Bermudan Swaption Instruments for Batch Pricing...
+--------------------------------------------------
+✓ Created 3 Bermudan swaption instruments for portfolio pricing:
+     - 2Y x 5Y USD Payer Bermudan (Physical settlement, FIXED_LEG exercise schedule)
+     - 1Y x 7Y EUR Receiver Bermudan (Cash settlement, FLOAT_LEG exercise schedule)
+     - 6M x 10Y GBP Payer Bermudan SOLD (Cash settlement, USER_DEFINED exercise schedule)
+
+</pre></div></div>
+</div>
+</section>
+<section id="Pricing-Preferences">
+<h3>Pricing Preferences<a class="headerlink" href="#Pricing-Preferences" title="Link to this heading">#</a></h3>
+<section id="Setup-pricing-parameters">
+<h4>Setup pricing parameters<a class="headerlink" href="#Setup-pricing-parameters" title="Link to this heading">#</a></h4>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"Configuring Bermudan Swaption Pricing Parameters..."</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">50</span><span class="p">)</span>
+
+<span class="c1"># Pricing parameters for swaption analytics</span>
+<a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.swaption.html#lseg_analytics.pricing.instruments.swaption.SwaptionPricingParameters" title="lseg_analytics.pricing._basic_client.models._models.SwaptionPricingParameters"><span class="n">berm_pricing_params</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.swaption.html#lseg_analytics.pricing.instruments.swaption.SwaptionPricingParameters" title="lseg_analytics.pricing._basic_client.models._models.SwaptionPricingParameters"><span class="n">sw</span><span class="o">.</span><span class="n">SwaptionPricingParameters</span></a><span class="p">(</span>
+    <span class="n">valuation_date</span><span class="o">=</span><span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">(</span><span class="mi">2025</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">18</span><span class="p">),</span>                   <span class="c1"># Current valuation date</span>
+    <span class="n">price_side</span><span class="o">=</span><span class="n">sw</span><span class="o">.</span><span class="n">PriceSideEnum</span><span class="o">.</span><span class="n">MID</span><span class="p">,</span>                           <span class="c1"># Mid-market pricing for fair value</span>
+    <span class="n">report_ccy</span><span class="o">=</span><span class="s2">"USD"</span>                                           <span class="c1"># Optional: force USD reporting</span>
+<span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"✓ Bermudan Swaption Pricing Configuration:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Valuation Date: </span><span class="si">{</span><span class="n">berm_pricing_params</span><span class="o">.</span><span class="n">valuation_date</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s1">'%Y-%m-</span><span class="si">%d</span><span class="s1">'</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Price Side: </span><span class="si">{</span><span class="n">berm_pricing_params</span><span class="o">.</span><span class="n">price_side</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Report Currency: </span><span class="si">{</span><span class="n">berm_pricing_params</span><span class="o">.</span><span class="n">report_ccy</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Configuring Bermudan Swaption Pricing Parameters...
+--------------------------------------------------
+✓ Bermudan Swaption Pricing Configuration:
+  Valuation Date: 2025-01-18
+  Price Side: PriceSideEnum.MID
+  Report Currency: USD
+
+</pre></div></div>
+</div>
+</section>
+<section id="Bermudan-Swaption-Fields-Setup">
+<h4>Bermudan Swaption Fields Setup<a class="headerlink" href="#Bermudan-Swaption-Fields-Setup" title="Link to this heading">#</a></h4>
+<p>We select below the following fields that are interesting for Bermudan Swaption pricing:</p>
+<ul class="simple">
+<li><p><strong>InstrumentTag</strong>: Tag for identification</p></li>
+<li><p><strong>Notional currency</strong>: Currency of the swaption</p></li>
+<li><p><strong>Market Value</strong>: Pure option value without early exercise premium</p></li>
+<li><p><strong>Report currency</strong>: Currency of swaption valuation and metrics</p></li>
+<li><p><strong>Premium</strong>: Market value divided by notional.</p></li>
+<li><p><strong>Exercise Schedule</strong>: All possible exercise dates of the Bermudan swaption</p></li>
+<li><p><strong>Delta (Δ)</strong>: Change in the swaption market value caused by 1bp change in the swap rate</p></li>
+<li><p><strong>Gamma (Γ)</strong>: Change in the swaption delta caused by 1bp change in the swap rate</p></li>
+<li><p><strong>Vega (ν)</strong>: Change in the swaption market value per 1bp change in the normal volatility (if market data has only log normal volatility surface, it is 1% change in the lognormal volatility)</p></li>
+<li><p><strong>Theta (Θ)</strong>: Change in the swaption market value per one-day decrease in its time to expiration</p></li>
+<li><p><strong>Hedge Notional</strong>: The notional amount of the underlying swap that allows to hedge the swaption.</p></li>
+</ul>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">basic_fields</span><span class="o">=</span><span class="s2">"InstrumentTag, NotionalCcy, MarketValueInDealCcy, ReportCcy, MarketValueInReportCcy, premiumPercent, premiumBp"</span>
+<span class="n">excercise_schedule_field</span> <span class="o">=</span> <span class="s2">"ExerciseScheduleArray"</span>
+<span class="n">sensitivity_fields_percent</span><span class="o">=</span><span class="s2">"deltaPercent, gammaPercent, vegaPercent, thetaPercent"</span>
+<span class="n">sensitivity_fields_absolute</span><span class="o">=</span><span class="s2">"DeltaAmountInReportCcy, GammaAmountInReportCcy, VegaAmountInReportCcy, ThetaAmountInReportCcy, HedgeNotionalAmountInReportCcy"</span>
+
+<span class="c1"># combine basic and sensitivity fields</span>
+<span class="n">fields</span><span class="o">=</span><span class="n">basic_fields</span> <span class="o">+</span> <span class="s2">","</span> <span class="o">+</span> <span class="n">excercise_schedule_field</span> <span class="o">+</span> <span class="s2">","</span> <span class="o">+</span> <span class="n">sensitivity_fields_percent</span> <span class="o">+</span> <span class="s2">","</span> <span class="o">+</span> <span class="n">sensitivity_fields_absolute</span>
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+</section>
+<section id="Request-Execution">
+<h2>Request Execution<a class="headerlink" href="#Request-Execution" title="Link to this heading">#</a></h2>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Execute the calculation using the price() function</span>
+<span class="c1"># The 'definitions' parameter accepts a list of instrument definitions for batch processing</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.swaption.html#lseg_analytics.pricing.instruments.swaption.SwaptionCalculationResponse" title="lseg_analytics.pricing._basic_client.models._models.SwaptionCalculationResponse"><span class="n">response</span></a> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.swaption.html#lseg_analytics.pricing.instruments.swaption.price" title="lseg_analytics.pricing.instruments.swaption.price"><span class="n">sw</span><span class="o">.</span><span class="n">price</span></a><span class="p">(</span>
+        <span class="n">definitions</span><span class="o">=</span><span class="n">bermudan_swaptions_batch</span><span class="p">,</span>
+        <span class="n">pricing_preferences</span><span class="o">=</span><a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.swaption.html#lseg_analytics.pricing.instruments.swaption.SwaptionPricingParameters" title="lseg_analytics.pricing._basic_client.models._models.SwaptionPricingParameters"><span class="n">berm_pricing_params</span></a><span class="p">,</span>
+        <span class="n">fields</span><span class="o">=</span><span class="n">fields</span>
+    <span class="p">)</span>
+
+    <span class="c1"># Display response structure information</span>
+    <span class="n">all_calculations_ok</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.swaption.html#lseg_analytics.pricing.instruments.swaption.SwaptionCalculationResponse" title="lseg_analytics.pricing._basic_client.models._models.SwaptionCalculationResponse"><span class="n">response</span></a><span class="p">[</span><span class="s1">'data'</span><span class="p">][</span><span class="s1">'analytics'</span><span class="p">]:</span>
+        <span class="n">analytics_data</span> <span class="o">=</span> <span class="n">item</span>
+        <span class="k">if</span> <span class="n">analytics_data</span><span class="p">[</span><span class="s1">'error'</span><span class="p">]</span> <span class="o">==</span> <span class="p">{}:</span>
+            <span class="n">valuation_data</span> <span class="o">=</span> <span class="n">analytics_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'valuation'</span><span class="p">,</span> <span class="p">{})</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">all_calculations_ok</span> <span class="o">=</span> <span class="kc">False</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"   - InstrumentTag:"</span><span class="p">,</span> <span class="n">analytics_data</span><span class="p">[</span><span class="s1">'tabularData'</span><span class="p">][</span><span class="s1">'data'</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   Pricing error: </span><span class="si">{</span><span class="n">analytics_data</span><span class="p">[</span><span class="s1">'error'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">all_calculations_ok</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Calculation successful!"</span><span class="p">)</span>
+
+<span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   Calculation failed: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">raise</span>
+<br/></pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Calculation successful!
+</pre></div></div>
+</div>
+</section>
+<section id="Results-Display">
+<h2>Results Display<a class="headerlink" href="#Results-Display" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>definitions</strong>: Instrument setup (e.g., strike rate, expiry dates, notional, underlying swap structure), using the SwaptionDefinition that we created.</p></li>
+<li><p><strong>pricingPreferences</strong>: Valuation date, price side (BID/ASK/MID/LAST), currency settings.</p></li>
+<li><p><strong>analytics</strong>:</p>
+<ul>
+<li><p><strong>tabularData</strong>: Customizable list of analytics given in <code class="docutils literal notranslate"><span class="pre">fields</span></code> argument of price() function (<code class="docutils literal notranslate"><span class="pre">data</span></code>, <code class="docutils literal notranslate"><span class="pre">headers</span></code>, <code class="docutils literal notranslate"><span class="pre">statuses</span></code>)</p></li>
+<li><p><strong>description</strong>: Instrument summary SwaptionDefinition and default fields used in the calculation</p></li>
+<li><p><strong>greeks</strong>: Main risk metrics calculated on swaption instrument (<code class="docutils literal notranslate"><span class="pre">deltaPercent</span></code>, <code class="docutils literal notranslate"><span class="pre">deltaAmountInReportCcy</span></code>, <code class="docutils literal notranslate"><span class="pre">gammaPercent</span></code>, <code class="docutils literal notranslate"><span class="pre">gammaAmountInReportCcy</span></code>, <code class="docutils literal notranslate"><span class="pre">vegaPercent</span></code>, <code class="docutils literal notranslate"><span class="pre">vegaAmountInReportCcy</span></code>, <code class="docutils literal notranslate"><span class="pre">thetaPercent</span></code>, <code class="docutils literal notranslate"><span class="pre">thetaAmountInReportCcy</span></code>)</p></li>
+<li><p><strong>valuation</strong>: Detailed valuation of the swaption instrument with the below fields:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">MarketValueInDealCcy</span></code>: Present value of the swaption in deal currency</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MarketValueInReportCcy</span></code>: Present value of the swaption in report currency</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PremiumPercent</span></code>: Swaption premium as percentage of notional</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PremiumBp</span></code>: Swaption premium in basis points</p></li>
+</ul>
+</li>
+<li><p><strong>error</strong>: Root cause of any issues, if encountered</p></li>
+</ul>
+</li>
+</ul>
+<p>In tabular data, the field <code class="docutils literal notranslate"><span class="pre">ExerciseScheduleArray</span></code> is a <strong>Critical Bermudan Feature</strong>. It is the array of all possible exercise dates based on schedule type:</p>
+<ul class="simple">
+<li><p><strong>FIXED_LEG</strong>: Exercise opportunities on fixed leg payment dates</p></li>
+<li><p><strong>FLOAT_LEG</strong>: Exercise opportunities on floating leg reset dates</p></li>
+<li><p><strong>USER_DEFINED</strong>: Custom exercise dates as specified</p></li>
+</ul>
+<p>We give below for the first deal the valuation and greeks details, as well as for the three deals the tabular data details, that include information on valuation, greeks and Bermudan exercise schedule.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Access the valuation object for #1 deal</span>
+<span class="n">valuation</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">analytics</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">valuation</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Swaption Valuation Results:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">valuation</span><span class="o">.</span><span class="n">as_dict</span><span class="p">(),</span> <span class="n">indent</span><span class="o">=</span><span class="mi">4</span><span class="p">))</span>
+
+<span class="c1"># Access the greeks object for #1 deal</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Swaption Greeks Results:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">analytics</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">greeks</span><span class="o">.</span><span class="n">as_dict</span><span class="p">(),</span> <span class="n">indent</span><span class="o">=</span><span class="mi">4</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Swaption Valuation Results:
+{
+    "marketValueInDealCcy": 1384709.25988111,
+    "marketValueInReportCcy": 1384709.25988111,
+    "premiumPercent": 1.84627901317481,
+    "premiumBp": 184.627901317481
+}
+Swaption Greeks Results:
+{
+    "deltaAmountInReportCcy": 11714.9122006868,
+    "deltaPercent": 1.5619882934249,
+    "gammaAmountInReportCcy": 61.8078878114325,
+    "gammaPercent": 82.4105170819099,
+    "thetaAmountInReportCcy": 1123.52493987908,
+    "thetaPercent": 1.4980332531721e-05,
+    "vegaAmountInReportCcy": 18367.5317183798,
+    "vegaPercent": 2.44900422911731
+}
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Convert swaption analytics to DataFrame for better visualization</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Swaption Analytics Summary:"</span><span class="p">)</span>
+<span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="n">item</span><span class="p">[</span><span class="s1">'name'</span><span class="p">]</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.swaption.html#lseg_analytics.pricing.instruments.swaption.SwaptionCalculationResponse" title="lseg_analytics.pricing._basic_client.models._models.SwaptionCalculationResponse"><span class="n">response</span></a><span class="p">[</span><span class="s1">'data'</span><span class="p">][</span><span class="s1">'analytics'</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s1">'tabularData'</span><span class="p">][</span><span class="s1">'headers'</span><span class="p">]]</span>
+<span class="n">response_data</span> <span class="o">=</span> <span class="p">[</span><span class="n">item</span><span class="p">[</span><span class="s1">'tabularData'</span><span class="p">][</span><span class="s1">'data'</span><span class="p">]</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.swaption.html#lseg_analytics.pricing.instruments.swaption.SwaptionCalculationResponse" title="lseg_analytics.pricing._basic_client.models._models.SwaptionCalculationResponse"><span class="n">response</span></a><span class="p">[</span><span class="s1">'data'</span><span class="p">][</span><span class="s1">'analytics'</span><span class="p">]]</span>
+
+<span class="n">response_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">response_data</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">columns</span><span class="p">)</span>
+
+<span class="c1"># Set InstrumentTag as index for better readability</span>
+<span class="n">response_df</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s1">'InstrumentTag'</span><span class="p">,</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="c1"># Round numerical values to 2 decimal places while keeping strings unchanged</span>
+<span class="n">response_df_rounded</span> <span class="o">=</span> <span class="n">response_df</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">response_df_rounded</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">response_df_rounded</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">dtype</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'float64'</span><span class="p">,</span> <span class="s1">'int64'</span><span class="p">]:</span>
+        <span class="n">response_df_rounded</span><span class="p">[</span><span class="n">col</span><span class="p">]</span> <span class="o">=</span> <span class="n">response_df_rounded</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+
+<span class="n">response_df</span> <span class="o">=</span> <span class="n">response_df_rounded</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s1">'ExerciseScheduleArray'</span><span class="p">],</span> <span class="n">errors</span><span class="o">=</span><span class="s1">'ignore'</span><span class="p">)</span>
+
+<span class="n">display</span><span class="p">(</span><span class="n">response_df</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Swaption Analytics Summary:
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area rendered_html docutils container">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th>InstrumentTag</th>
+<th>BERM_2Yx5Y_PAYER_USD</th>
+<th>BERM_1Yx7Y_RECEIVER_EUR</th>
+<th>BERM_6Mx10Y_PAYER_GBP_CUSTOM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>NotionalCcy</th>
+<td>USD</td>
+<td>EUR</td>
+<td>GBP</td>
+</tr>
+<tr>
+<th>MarketValueInDealCcy</th>
+<td>1384709.26</td>
+<td>13192282.85</td>
+<td>-376081.94</td>
+</tr>
+<tr>
+<th>ReportCcy</th>
+<td>USD</td>
+<td>USD</td>
+<td>USD</td>
+</tr>
+<tr>
+<th>MarketValueInReportCcy</th>
+<td>1384709.26</td>
+<td>13550453.33</td>
+<td>-457578.89</td>
+</tr>
+<tr>
+<th>PremiumPercent</th>
+<td>1.85</td>
+<td>8.79</td>
+<td>-0.75</td>
+</tr>
+<tr>
+<th>PremiumBp</th>
+<td>184.63</td>
+<td>879.49</td>
+<td>-75.22</td>
+</tr>
+<tr>
+<th>DeltaPercent</th>
+<td>1.56</td>
+<td>-4.61</td>
+<td>-1.92</td>
+</tr>
+<tr>
+<th>GammaPercent</th>
+<td>82.41</td>
+<td>153.27</td>
+<td>-247.06</td>
+</tr>
+<tr>
+<th>VegaPercent</th>
+<td>2.45</td>
+<td>2.02</td>
+<td>-2.37</td>
+</tr>
+<tr>
+<th>ThetaPercent</th>
+<td>0.0</td>
+<td>-0.0</td>
+<td>-0.0</td>
+</tr>
+<tr>
+<th>DeltaAmountInReportCcy</th>
+<td>11714.91</td>
+<td>-71047.86</td>
+<td>-11674.58</td>
+</tr>
+<tr>
+<th>GammaAmountInReportCcy</th>
+<td>61.81</td>
+<td>236.15</td>
+<td>-150.3</td>
+</tr>
+<tr>
+<th>VegaAmountInReportCcy</th>
+<td>18367.53</td>
+<td>31141.34</td>
+<td>-14442.3</td>
+</tr>
+<tr>
+<th>ThetaAmountInReportCcy</th>
+<td>1123.52</td>
+<td>-1204.9</td>
+<td>-1939.9</td>
+</tr>
+<tr>
+<th>HedgeNotionalAmountInReportCcy</th>
+<td>-28200432.15</td>
+<td>-108541514.17</td>
+<td>14313879.79</td>
+</tr>
+<tr>
+<th>ErrorCode</th>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<th>ErrorMessage</th>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Extract ExerciseScheduleArray into separate DataFrame for Bermudan analysis</span>
+
+<span class="k">if</span> <span class="s1">'ExerciseScheduleArray'</span> <span class="ow">in</span> <span class="n">response_df_rounded</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+    <span class="c1"># Convert exercise dates to proper format and create DataFrame directly</span>
+    <span class="n">exercise_data</span> <span class="o">=</span> <span class="p">{}</span>
+
+    <span class="k">for</span> <span class="n">instrument_tag</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">response_df_rounded</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
+        <span class="n">exercise_array</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s1">'ExerciseScheduleArray'</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">exercise_array</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">exercise_array</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
+            <span class="c1"># Convert ISO datetime strings to clean date format</span>
+            <span class="n">exercise_dates</span> <span class="o">=</span> <span class="p">[</span><span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">date_str</span><span class="p">)</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s1">'%Y-%m-</span><span class="si">%d</span><span class="s1">'</span><span class="p">)</span> <span class="k">for</span> <span class="n">date_str</span> <span class="ow">in</span> <span class="n">exercise_array</span><span class="p">]</span>
+            <span class="n">exercise_data</span><span class="p">[</span><span class="n">instrument_tag</span><span class="p">]</span> <span class="o">=</span> <span class="n">exercise_dates</span>
+
+    <span class="c1"># Create DataFrame with automatic padding (pandas handles different list lengths)</span>
+    <span class="n">exercise_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span><span class="n">exercise_data</span><span class="p">,</span> <span class="n">orient</span><span class="o">=</span><span class="s1">'index'</span><span class="p">)</span><span class="o">.</span><span class="n">T</span>
+    <span class="n">exercise_df</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s1">'Exercise_</span><span class="si">{</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="si">}</span><span class="s1">'</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">exercise_df</span><span class="p">))]</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"✓ Extracted Exercise Schedules for </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">exercise_data</span><span class="p">)</span><span class="si">}</span><span class="s2"> Bermudan Swaptions:"</span><span class="p">)</span>
+
+    <span class="c1"># Display the exercise schedule matrix</span>
+    <span class="n">display</span><span class="p">(</span><span class="n">exercise_df</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"- ExerciseScheduleArray not found in results"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+✓ Extracted Exercise Schedules for 3 Bermudan Swaptions:
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area rendered_html docutils container">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>BERM_2Yx5Y_PAYER_USD</th>
+<th>BERM_1Yx7Y_RECEIVER_EUR</th>
+<th>BERM_6Mx10Y_PAYER_GBP_CUSTOM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>Exercise_1</th>
+<td>2025-01-18</td>
+<td>2025-01-18</td>
+<td>2025-07-21</td>
+</tr>
+<tr>
+<th>Exercise_2</th>
+<td>2027-01-22</td>
+<td>2026-01-22</td>
+<td>2025-10-21</td>
+</tr>
+<tr>
+<th>Exercise_3</th>
+<td>2028-01-24</td>
+<td>2027-01-22</td>
+<td>2026-01-21</td>
+</tr>
+<tr>
+<th>Exercise_4</th>
+<td>2029-01-22</td>
+<td>2028-01-24</td>
+<td>None</td>
+</tr>
+<tr>
+<th>Exercise_5</th>
+<td>2030-01-22</td>
+<td>2029-01-22</td>
+<td>None</td>
+</tr>
+<tr>
+<th>Exercise_6</th>
+<td>2031-01-22</td>
+<td>2030-01-22</td>
+<td>None</td>
+</tr>
+<tr>
+<th>Exercise_7</th>
+<td>None</td>
+<td>2031-01-22</td>
+<td>None</td>
+</tr>
+<tr>
+<th>Exercise_8</th>
+<td>None</td>
+<td>2032-01-22</td>
+<td>None</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+</div>
+</section>
+</section>
+</article>
+<footer class="prev-next-footer d-print-none">
+<div class="prev-next-area">
+<a class="left-prev" href="../../../../swaption_workflows.html" title="previous page">
+<i class="fa-solid fa-angle-left"></i>
+<div class="prev-next-info">
+<p class="prev-next-subtitle">previous</p>
+<p class="prev-next-title">Swaption User Workflows</p>
+</div>
+</a>
+<a class="right-next" href="Swaption_EURO.html" title="next page">
+<div class="prev-next-info">
+<p class="prev-next-subtitle">next</p>
+<p class="prev-next-title">Swaption European swaption pricing and sensitivities</p>
+</div>
+<i class="fa-solid fa-angle-right"></i>
+</a>
+</div>
+</footer>
+</div>
+<dialog id="pst-secondary-sidebar-modal"></dialog>
+<div class="bd-sidebar-secondary bd-toc" id="pst-secondary-sidebar"><div class="sidebar-secondary-items sidebar-secondary__inner">
+<div class="sidebar-secondary-item"><div class="page-toc tocsection onthispage" id="pst-page-navigation-heading-2">
+<i class="fa-solid fa-list"></i> Contents
+  </div>
+<nav aria-labelledby="pst-page-navigation-heading-2" class="page-toc" id="pst-page-toc-nav">
+<ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Imports">Imports</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Data-Preparation">Data Preparation</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Swaption-Definition">Swaption Definition</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#Example-1:-2Y-x-5Y-USD-Payer-Bermudan-Swaption">Example 1: 2Y x 5Y USD Payer Bermudan Swaption</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#Example-2:-1Y-x-7Y-EUR-Receiver-Bermudan-Swaption">Example 2: 1Y x 7Y EUR Receiver Bermudan Swaption</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#Example-3:-6M-x-10Y-GBP-Payer-Bermudan-Swaption-(Custom-Exercise-Schedule)">Example 3: 6M x 10Y GBP Payer Bermudan Swaption (Custom Exercise Schedule)</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Swaption-Instrument-Definition">Swaption Instrument Definition</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Pricing-Preferences">Pricing Preferences</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#Setup-pricing-parameters">Setup pricing parameters</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#Bermudan-Swaption-Fields-Setup">Bermudan Swaption Fields Setup</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Request-Execution">Request Execution</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Results-Display">Results Display</a></li>
+</ul>
+</nav></div>
+</div></div>
+</div>
+<footer class="bd-footer-content">
+<div class="bd-footer-content__inner container">
+<div class="footer-item">
+<p class="component-author">
+By LSEG
+</p>
+</div>
+<div class="footer-item">
+<p class="copyright">
+    
+      © Copyright 2026, London Stock Exchange Group.
+      <br/>
+</p>
+</div>
+<div class="footer-item">
+</div>
+<div class="footer-item">
+</div>
+</div>
+</footer>
+</main>
+</div>
+</div>
+<!-- Scripts loaded after <body> so the DOM is not blocked -->
+<script defer="" src="../../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer="" src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+<footer class="bd-footer">
+</footer>
+</body>
+</html>

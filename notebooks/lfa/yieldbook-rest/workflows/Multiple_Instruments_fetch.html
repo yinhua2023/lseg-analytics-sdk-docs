@@ -1,0 +1,2849 @@
+
+<!DOCTYPE html>
+
+<html data-content_root="../../../../" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Multiple Instrument Reference Data — lseg-analytics-pricing 3.0.0b1 documentation</title>
+<script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+<!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+<noscript>
+<style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+</noscript>
+<!-- Loaded before other Sphinx assets -->
+<link href="../../../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet"/>
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet"/>
+<link href="../../../../_static/pygments.css?v=8f2a1f02" rel="stylesheet" type="text/css"/>
+<link href="../../../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" rel="stylesheet" type="text/css"/>
+<link href="../../../../_static/sphinx-codeautolink.css?v=b2176991" rel="stylesheet" type="text/css"/>
+<link href="../../../../_static/copybutton.css?v=76b2166b" rel="stylesheet" type="text/css"/>
+<link href="../../../../_static/nbsphinx-code-cells.css?v=2aa19091" rel="stylesheet" type="text/css"/>
+<link href="../../../../_static/custom.css?v=d43f83be" rel="stylesheet" type="text/css"/>
+<!-- So that users can add custom icons -->
+<script src="../../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+<!-- Pre-loaded scripts that we'll load fully later -->
+<link as="script" href="../../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" rel="preload"/>
+<link as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" rel="preload"/>
+<script src="../../../../_static/documentation_options.js?v=dc3f8073"></script>
+<script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+<script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+<script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../../../../_static/copybutton.js?v=f281be69"></script>
+<script src="../../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+<script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+<script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+<script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/lfa/yieldbook-rest/workflows/Multiple_Instruments_fetch';</script>
+<link href="../../../../genindex.html" rel="index" title="Index"/>
+<link href="../../../../search.html" rel="search" title="Search"/>
+<link href="Simple_Cash_Flow.html" rel="next" title="Simple Cash Flow"/>
+<link href="Multi_Scenario_Scenario_Analysis.html" rel="prev" title="Multi-Scenario Scenario Analysis"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="en" name="docsearch:language"/>
+<meta content="" name="docsearch:version"/>
+</head>
+<body data-bs-root-margin="0px 0px -60%" data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-default-mode="" data-offset="180">
+<div class="skip-link d-print-none" id="pst-skip-link"><a href="#main-content">Skip to main content</a></div>
+<div id="pst-scroll-pixel-helper"></div>
+<button class="btn rounded-pill" id="pst-back-to-top" type="button">
+<i class="fa-solid fa-arrow-up"></i>Back to top</button>
+<dialog id="pst-search-dialog">
+<form action="../../../../search.html" class="bd-search d-flex align-items-center" method="get">
+<i class="fa-solid fa-magnifying-glass"></i>
+<input aria-label="Search..." autocapitalize="off" autocomplete="off" autocorrect="off" class="form-control" name="q" placeholder="Search..." spellcheck="false" type="search"/>
+<span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+</dialog>
+<div class="pst-async-banner-revealer d-none">
+<aside aria-label="Version warning" class="d-none d-print-none" id="bd-header-version-warning"></aside>
+</div>
+<header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+</header>
+<div class="bd-container">
+<div class="bd-container__inner bd-page-width">
+<dialog id="pst-primary-sidebar-modal"></dialog>
+<div class="bd-sidebar-primary bd-sidebar" id="pst-primary-sidebar">
+<div class="sidebar-header-items sidebar-primary__section">
+</div>
+<div class="sidebar-primary-items__start sidebar-primary__section">
+<div class="sidebar-primary-item">
+<a class="navbar-brand logo" href="../../../../index.html">
+<img alt="lseg-analytics-pricing 3.0.0b1 documentation - Home" class="logo__image only-light" src="../../../../_static/lseg-logo.webp"/>
+<img alt="lseg-analytics-pricing 3.0.0b1 documentation - Home" class="logo__image only-dark pst-js-only" src="../../../../_static/lseg-logo.webp"/>
+</a></div>
+<div class="sidebar-primary-item">
+<button aria-label="Search" class="btn search-button-field search-button__button pst-js-only" data-bs-placement="bottom" data-bs-toggle="tooltip" title="Search">
+<i class="fa-solid fa-magnifying-glass"></i>
+<span class="search-button__default-text">Search</span>
+<span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+<div class="sidebar-primary-item"><nav aria-label="Main" class="bd-links bd-docs-nav">
+<div class="bd-toc-item navbar-nav active">
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../config.html">Configuration</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../api.html">API Reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.async_handler.html">lseg_analytics.pricing.async_handler package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.common.html">lseg_analytics.pricing.common package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.delivery.html">lseg_analytics.pricing.delivery package</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.priceit.html">lseg_analytics.pricing.priceit package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.priceit.pit_constants.html">lseg_analytics.pricing.priceit.pit_constants module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.priceit.pit_enums.html">lseg_analytics.pricing.priceit.pit_enums module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.priceit.pit_formula.html">lseg_analytics.pricing.priceit.pit_formula module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.priceit.pit_formula_base.html">lseg_analytics.pricing.priceit.pit_formula_base module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.priceit.pit_keywords.html">lseg_analytics.pricing.priceit.pit_keywords module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.priceit.pit_payoff.html">lseg_analytics.pricing.priceit.pit_payoff module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.reference_data.html">lseg_analytics.pricing.reference_data package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.reference_data.calendars.html">lseg_analytics.pricing.reference_data.calendars package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.reference_data.floating_rate_indices.html">lseg_analytics.pricing.reference_data.floating_rate_indices package</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.market_data.html">lseg_analytics.pricing.market_data package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.market_data.commodities_curves.html">lseg_analytics.pricing.market_data.commodities_curves package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.market_data.credit_curves.html">lseg_analytics.pricing.market_data.credit_curves package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.market_data.eq_volatility.html">lseg_analytics.pricing.market_data.eq_volatility package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.market_data.fx_forward_curves.html">lseg_analytics.pricing.market_data.fx_forward_curves package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.market_data.fx_volatility.html">lseg_analytics.pricing.market_data.fx_volatility package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.market_data.inflation_curves.html">lseg_analytics.pricing.market_data.inflation_curves package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.market_data.interest_rate_curves.html">lseg_analytics.pricing.market_data.interest_rate_curves package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.market_data.ipa_interest_rate_curves.html">lseg_analytics.pricing.market_data.ipa_interest_rate_curves package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.market_data.ircaplet_volatility.html">lseg_analytics.pricing.market_data.ircaplet_volatility package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.market_data.irswaption_volatility.html">lseg_analytics.pricing.market_data.irswaption_volatility package</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.html">lseg_analytics.pricing.instruments package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.bond.html">lseg_analytics.pricing.instruments.bond package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.bond_future.html">lseg_analytics.pricing.instruments.bond_future package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.cap_floor.html">lseg_analytics.pricing.instruments.cap_floor package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.cds.html">lseg_analytics.pricing.instruments.cds package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.forward_rate_agreement.html">lseg_analytics.pricing.instruments.forward_rate_agreement package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.fx_forwards.html">lseg_analytics.pricing.instruments.fx_forwards package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.fx_spots.html">lseg_analytics.pricing.instruments.fx_spots package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.ir_swaps.html">lseg_analytics.pricing.instruments.ir_swaps package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.loans.html">lseg_analytics.pricing.instruments.loans package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.options.html">lseg_analytics.pricing.instruments.options package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.repo.html">lseg_analytics.pricing.instruments.repo package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.structured_notes.html">lseg_analytics.pricing.instruments.structured_notes package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.structured_products.html">lseg_analytics.pricing.instruments.structured_products package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.swaption.html">lseg_analytics.pricing.instruments.swaption package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.instruments.term_deposit.html">lseg_analytics.pricing.instruments.term_deposit package</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.job_manager.html">lseg_analytics.pricing.job_manager package</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.templates.html">lseg_analytics.pricing.templates package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.templates.instrument_templates.html">lseg_analytics.pricing.templates.instrument_templates package</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../apiref/gen/lseg_analytics.pricing.yield_book_rest.html">lseg_analytics.pricing.yield_book_rest package</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../helpers.html">Helpers</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../../../../examples.html">Examples and Demos</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../bond-futures/Bond_Future_Fundamentals.html">Bond Future Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../bonds/Bonds_Fundamentals.html">Bond Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../calendars/cal0_calendars-fundamentals.html">Calendars Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cap-floors/CapFloor_Fundamentals.html">CapFloor Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cds/CDS_Fundamentals.html">Credit Default Swaps (CDS) Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../commodities-curves/Commodity_Curves_Fundamentals.html">Commodity Curves Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../credit-curves/Credit_Curves_Fundamentals.html">Credit Curves Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../eq-volatilities/Equity_Volatility_Fundamentals.html">Equity Volatility Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../floating-rate-indices/Floating_Rate_Indices_Fundamentals.html">Floating Rate Indices Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../forward-rate-agreements/FRA_Fundamentals.html">Forward Rate Agreements Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../fx-forward-curves/fx1_fx-forward-fundamentals.html">FX Forward Curves Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../fx-forwards/Fx_Forwards_Fundamentals.html">FX Forwards Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../fx-volatilities/FX_Volatility_Fundamentals.html">FX Volatility Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../inflation-curves/Inflation_Curves_Fundamentals.html">Inflation Curves Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../instrument-templates/Instrument_Templates_Fundamentals.html">Instrument Templates Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../interest-rate-curves/IR_Curves_Fundamentals.html">Interest Rate Curves Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../ir-swaps/IR_Swaps_Fundamentals.html">Interest Rate Swaps Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../ircaplet-volatilities/Caplets_Volatility_Fundamentals.html">IR Caplets Volatility Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../irswaption-volatilities/Swaption_Volatility_Fundamentals.html">Swaption Volatility Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../loans/Loans_Fundamentals.html">Loans Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../options/Equity_Options_Fundamentals.html">Equity Options Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../options/FX_Options_Fundamentals.html">FX Options Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../repos/Bond_Repo_Fundamentals.html">Bond Repo Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../structured-products/TARF_Fundamentals.html">Target Accrual Redemption Forward (TARF) Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../structured-products/Tutorial_PriceIt_Fundamentals.html">Build Structured Product Definitions with PriceIt</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../swaptions/Swaption_Fundamentals.html">Swaption Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../term-deposits/Term_Deposits_Fundamentals.html">Term Deposits Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../YieldBook-Rest-Fundamentals.html">Yield Book Fundamentals</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../bond_futures_workflows.html">Bond Futures Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../bond-futures/workflows/Bond_Future_Parametrization.html">Bond Future Parametrization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../bond_workflows.html">Bonds Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../bonds/workflows/Bonds_Cashflows.html">Bond Cashflows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../bonds/workflows/Bonds_FRN.html">Bond FRN Analytics and Cashflows</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../calendars_workflows.html">Calendars Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../calendars/workflows/1_generating_public_holidays_using_an_LSEG-defined_calendar.html">Generate public holidays using an LSEG-defined calendar</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../calendars/workflows/2_adding_a_period_to_a_date_taking_holidays_into_account.html">Adding periods to a date, taking holidays into account</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../calendars/workflows/3_counting_days_and_periods_between_two_dates_taking_holidays_into_account.html">Counting days and periods between two dates, taking holidays into account</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../calendars/workflows/4_generating_a_date_schedule_taking_holidays_into_account.html">Generate a date schedule, taking holidays into account</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../calendars/workflows/5_manipulate_user-defined_calendars.html">Manipulate user-defined calendars</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../cap_floors_workflows.html">CapFloor Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../cap-floors/workflows/CapFloor_Cashflows.html">CapFloor Cashflows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../cap-floors/workflows/CapFloor_Sensitivities.html">CapFloor Sensitivities</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../cds_workflows.html">Credit Default Swaps Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../cds/workflows/CDS_Advanced_User_Defined_with_2_Legs.html">Credit Default Swaps (CDS) Advanced User Defined 2 Legs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../cds/workflows/CDS_Cashflows_And_Survival_Probabilities.html">Credit Default Swaps (CDS) Cashflows &amp; Survival Probabilities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../cds/workflows/CDS_with_Index_RIC.html">Credit Default Swaps (CDS) with Index RIC</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../credit_curves_workflows.html">Credit Curves Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../credit-curves/workflows/Credit_Curves_Calibration_Methods.html">Credit Curves Calibration Methods</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../credit-curves/workflows/Credit_Curves_Comparison_Between_Issuers.html">Credit Curves Comparison between Issuers</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../eq_volatilities_workflows.html">ETI Volatility Surfaces Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../eq-volatilities/workflows/Equity_Volatility_Layouts.html">Equity Volatility Layouts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../eq-volatilities/workflows/Equity_Volatility_Model_Comparison.html">Equity Volatility Model Comparison</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../eq-volatilities/workflows/Equity_Volatility_Parameterization.html">Equity Volatility Parameterization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../forward_rate_agreement_workflows.html">Forward Rate Agreements Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../forward-rate-agreements/workflows/FRA_cash_settlement.html">Forward Rate Agreements Cash Settlement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../forward-rate-agreements/workflows/FRA_pricing_broken_date.html">Forward Rate Agreements Pricing on Broken Date</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../fx_forward_curve_workflows.html">FX Forward Curve Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../fx-forward-curves/workflows/1_calculate_an_FX_forward_curve_defined_by_LSEG.html">Calculate an FX Forward curve defined by LSEG</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../fx-forward-curves/workflows/2_create_an_FX_forward_curve_from_FX_forward_constituents.html">Create an FX Forward curve using FX Forward constituents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../fx-forward-curves/workflows/3_create_an_FX_forward_curve_from_deposit_constituents.html">Create and save an FX Forward curve from deposit constituents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../fx-forward-curves/workflows/4_create_an_FX_forward_curve_from_sources.html">Create and save an FX Forward curve from sources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../fx-forward-curves/workflows/5_create_an_FX_forward_curve_from_cbs_and_IR_curves.html">Create and Save an FX Forward Curve from Currency Basis Swaps</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../fx_forward_workflows.html">FX Forwards Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../fx-forwards/workflows/1_price_an_FX_forward_on_broken_dates.html">Price an FX Forward on broken dates or non standard tenors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../fx-forwards/workflows/2_price_an_FX_forward_using_an_LSEG-defined_curve.html">Price an FX Forward using an LSEG-defined curve</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../fx-forwards/workflows/3_value_an_FX_forward_using_an_LSEG-defined_curve.html">Value an FX Forward using an LSEG-defined curve</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../fx_volatilities_workflows.html">FX Volatility Surfaces Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../fx-volatilities/workflows/Fx_Volatility_Layouts.html">FX Volatility Layouts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../fx-volatilities/workflows/Fx_Volatility_Model_Comparison.html">FX Volatility Model Comparison</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../fx-volatilities/workflows/Fx_Volatility_Parameterization.html">FX Volatility Parameterization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../inflation_curves_workflows.html">Inflation Curves Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../inflation-curves/workflows/Inflation_Curves_Override_CPIs_Parameterization.html">Inflation Curves Override CPIs &amp; Parameterization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../inflation-curves/workflows/Inflation_Curves_Seasonality.html">Inflation Curves Seasonality Adjustment</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../ir_swaps_workflows.html">IR Swaps Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../ir-swaps/workflows/10_capped_floored_swaps_valuation.html">Capped Floored Swaps Valuation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../ir-swaps/workflows/1_interest_rate_swaps_templates.html">Interest Rate Swaps Templates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../ir-swaps/workflows/2_interest_rate_indices.html">Interest Rate Indices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../ir-swaps/workflows/3_interest_rate_swaps_valuation.html">Valuing Interest Rate Swaps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../ir-swaps/workflows/4_cross_currency_basis_swap_valuation.html">Valuing Cross Currency Basis Swaps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../ir-swaps/workflows/5_cross_currency_swap_valuation.html">Valuing Cross Currency Basis Swaps (fixed to float)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../ir-swaps/workflows/6_non_deliverable_swap_valuation.html">Valuing NDCCS (Non deliverable cross currency swaps)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../ir-swaps/workflows/7_IR_Vanilla_Swaps_OTC.html">Interest Rate Vanilla Swaps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../ir-swaps/workflows/8_Cross_Currency_Swaps_OTC.html">Cross Currency Swaps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../ir-swaps/workflows/9_inflation_swaps_valuation.html">Inflation Swaps Valuation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../ircaplet_volatilities_workflows.html">Interest Rate Caplets Volatility Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../ircaplet-volatilities/workflows/Caplets_Volatility_Layout.html">IR Caplets Volatility Layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../ircaplet-volatilities/workflows/Caplets_Volatility_Parametrization.html">IR Caplets Volatility Parametrization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../irswaption_volatilities_workflows.html">Swaption Volatility Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../irswaption-volatilities/workflows/Swaption_Volatility_Parametrisation.html">Swaption Volatility Parametrisation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../options_workflows.html">Options Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../options/workflows/1_Vanilla_OTC_Option.html">Vanilla OTC Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../options/workflows/2_Asian_OTC_Option.html">Asian OTC Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../options/workflows/4_DoubleBarrier_OTC_Option.html">Double Barrier OTC Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../options/workflows/5_FX_Vanilla_OTC_Option.html">FX Vanilla OTC Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../options/workflows/6_FX_Asian_OTC_Option.html">FX Asian OTC Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../options/workflows/8_FX_BarrierDown_OTC_Option.html">FX Barrier Down OTC Options</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../repos_workflows.html">Bond Repo Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../repos/workflows/Bond_Repo_Cashflows.html">Bond Repo Cashflows</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../structured_notes_workflows.html">Structured Notes Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-notes/workflows/Structured_Notes.html">Structured Notes</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../structured_products_workflows.html">Structured Products Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/CMS_Swap_Capped_Price-It_Payoff_Builder.html">CMS Swap Capped - Price-It Payoff Builder with Python</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/ELN_Autocallable_Athena_basket.html">Equity Linked Notes - Autocallable Athena (basket)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/ELN_Autocallable_Athena_single.html">Equity Linked Notes - Autocallable Athena (single)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/ELN_Autocallable_PhoenixMemory_basket.html">Equity Linked Notes - Autocallable Phoenix Memory (basket)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/ELN_Autocallable_PhoenixMemory_basket_Price-It_Payoff_Builder.html">Equity Linked Notes - Autocallable Phoenix Memory (basket) - Price-It Payoff Builder with Python</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/ELN_Autocallable_PhoenixMemory_single.html">Equity Linked Notes - Autocallable Phoenix Memory (single)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/ELN_Autocallable_Phoenix_basket.html">Equity Linked Notes - Autocallable Phoenix (basket)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/ELN_Autocallable_Phoenix_single.html">Equity Linked Notes - Autocallable Phoenix (single)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/ELN_ReverseConvertible_basket.html">Equity Linked Notes - Reverse Convertible (basket)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/ELN_ReverseConvertible_single.html">Equity Linked Notes - Reverse Convertible (single)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/ELN_ReverseConvertible_single_Price-It_Payoff_Builder.html">Equity Linked Notes - Reverse Convertible (single) - Price-It Payoff Builder with Python</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/Range_Accrual_Basics.html">Range Accrual Basics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/Range_Accrual_Basics_Price-It_Payoff_Builder.html">Range Accrual Basics - Price-It Payoff Builder with Python</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/Range_Accrual_Fixed_Funding_Leg_Callable.html">Callable Range Accrual with Fixed Funding Leg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/TARF_Barrier.html">Target Accrual Redemption Forward (TARF) Barrier</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/TARF_Dual_Strike.html">Target Accrual Redemption Forward (TARF) Dual Strike</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/TARF_Global_KO.html">Target Accrual Redemption Forward (TARF) Global KO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/TARF_Leveraged_KO.html">Target Accrual Redemption Forward (TARF) Leveraged KO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/TARF_Pivot.html">Target Accrual Redemption Forward (TARF) Pivot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../structured-products/workflows/TARF_Target_KO.html">Target Accrual Redemption Forward (TARF) Target KO</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../swaption_workflows.html">Swaption Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../swaptions/workflows/Swaption_BERM.html">Swaption Bermudan swaption pricing and sensitivities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../swaptions/workflows/Swaption_EURO.html">Swaption European swaption pricing and sensitivities</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../term_deposits_workflows.html">Term Deposits Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../term-deposits/workflows/Term_Deposits_Cashflows.html">Term Deposits Cashflows</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="../../../../yieldbook_rest_workflows.html">Yield Book Rest Workflows</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="Bulk_Functions.html">Bulk Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Complex_Cash_Flow.html">Complex Cash Flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Complex_Price_Yield.html">Complex Price Yield</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Complex_Scenario_Analysis.html">Complex Scenario Analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Multi_Scenario_Scenario_Analysis.html">Multi-Scenario Scenario Analysis</a></li>
+<li class="toctree-l3 current active"><a class="current reference internal" href="#">Multiple Instrument Reference Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Simple_Cash_Flow.html">Simple Cash Flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Simple_Price_Yield.html">Simple Price Yield</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Simple_Scenario_Analysis.html">Simple Scenario Analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Single_Instrument_fetch.html">Single Instrument Reference Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="User_Defined_Instrument_Creation.html">User Defined Instrument Creation</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../changelog.html">Changelog</a></li>
+</ul>
+</div>
+</nav></div>
+</div>
+<div class="sidebar-primary-items__end sidebar-primary__section">
+<div class="sidebar-primary-item">
+<div class="flat" data-ea-manual="true" data-ea-publisher="readthedocs" data-ea-type="readthedocs-sidebar" id="ethical-ad-placement">
+</div></div>
+</div>
+</div>
+<main class="bd-main" id="main-content" role="main">
+<div class="sbt-scroll-pixel-helper"></div>
+<div class="bd-content">
+<div class="bd-article-container">
+<div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+<div class="header-article-items__start">
+<div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" data-bs-placement="bottom" data-bs-toggle="tooltip" title="Toggle primary sidebar">
+<span class="fa-solid fa-bars"></span>
+</button></div>
+</div>
+<div class="header-article-items__end">
+<div class="header-article-item">
+<div class="article-header-buttons">
+<div class="dropdown dropdown-download-buttons">
+<button aria-expanded="false" aria-label="Download this page" class="btn dropdown-toggle" data-bs-toggle="dropdown" type="button">
+<i class="fas fa-download"></i>
+</button>
+<ul class="dropdown-menu">
+<li><a class="btn btn-sm btn-download-source-button dropdown-item" data-bs-placement="left" data-bs-toggle="tooltip" href="../../../../_sources/notebooks/lfa/yieldbook-rest/workflows/Multiple_Instruments_fetch.ipynb" target="_blank" title="Download source file">
+<span class="btn__icon-container">
+<i class="fas fa-file"></i>
+</span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+<li>
+<button class="btn btn-sm btn-download-pdf-button dropdown-item" data-bs-placement="left" data-bs-toggle="tooltip" onclick="window.print()" title="Print to PDF">
+<span class="btn__icon-container">
+<i class="fas fa-file-pdf"></i>
+</span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+</ul>
+</div>
+<button class="btn btn-sm btn-fullscreen-button pst-navbar-icon" data-bs-placement="bottom" data-bs-toggle="tooltip" onclick="toggleFullScreen()" title="Fullscreen mode">
+<span class="btn__icon-container">
+<i class="fas fa-expand"></i>
+</span>
+</button>
+<button aria-label="Color mode" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" data-bs-placement="bottom" data-bs-title="Color mode" data-bs-toggle="tooltip">
+<i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+<i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+<i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+</button>
+<button aria-label="Search" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" data-bs-placement="bottom" data-bs-toggle="tooltip" title="Search">
+<i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" data-bs-placement="bottom" data-bs-toggle="tooltip" title="Toggle secondary sidebar">
+<span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+</div>
+</div>
+</div>
+<div class="onlyprint" id="jb-print-docs-body">
+<h1>Multiple Instrument Reference Data</h1>
+<!-- Table of contents -->
+<div id="print-main-content">
+<div id="jb-print-toc">
+<div>
+<h2> Contents </h2>
+</div>
+<nav aria-label="Page">
+<ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Imports">Imports</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Data-Preparation">Data Preparation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Synchronous-POST-Data-retrieval">Synchronous POST Data retrieval</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Asynchronous-POST-Data-retrieval">Asynchronous POST Data retrieval</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Display-results">Display results</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Synchronous-results">Synchronous results</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Asynchronous-results">Asynchronous results</a></li>
+</ul>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div id="searchbox"></div>
+<article class="bd-article">
+<section id="Multiple-Instrument-Reference-Data">
+<h1>Multiple Instrument Reference Data<a class="headerlink" href="#Multiple-Instrument-Reference-Data" title="Link to this heading">#</a></h1>
+<p>This notebook demonstrates how to access and use the functionalities of <strong>Instrument Reference</strong> which are part of our <strong>YieldBook</strong> module within LSEG Financial Analytics SDK.</p>
+<p>The main goal of this notebook is to explore and display different approaches in fetching multiple Instrument references by using 2 available methods:</p>
+<ol class="arabic simple">
+<li><p>Synchronous POST</p></li>
+<li><p>Asynchronous POST</p></li>
+</ol>
+<section id="Imports">
+<h2>Imports<a class="headerlink" href="#Imports" title="Link to this heading">#</a></h2>
+<p>Import the following necessary modules:</p>
+<ul class="simple">
+<li><p><em>request_bond_indic_sync</em> - main Synchronous POST method</p></li>
+<li><p><em>request_bond_indic_async</em> - main Asynchronous POST method</p></li>
+<li><p><em>IdentifierInfo</em> - Class wrapper for instrument identifiers</p></li>
+<li><p><em>get_result</em> - method for obtaining results of Async method executions</p></li>
+<li><p><em>json</em> - for display purposes</p></li>
+</ul>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.yield_book_rest.html#module-lseg_analytics.pricing.yield_book_rest" title="lseg_analytics.pricing.yield_book_rest"><span class="nn">lseg_analytics.pricing.yield_book_rest</span></a><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">request_bond_indic_sync</span><span class="p">,</span>
+    <span class="n">request_bond_indic_async</span><span class="p">,</span>
+    <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.yield_book_rest.html#lseg_analytics.pricing.yield_book_rest.IdentifierInfo" title="lseg_analytics.pricing._basic_client.models._models.IdentifierInfo"><span class="n">IdentifierInfo</span></a><span class="p">,</span>
+    <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.yield_book_rest.html#lseg_analytics.pricing.yield_book_rest.get_result" title="lseg_analytics.pricing.yield_book_rest.get_result"><span class="n">get_result</span></a>
+<span class="p">)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">js</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Data-Preparation">
+<h2>Data Preparation<a class="headerlink" href="#Data-Preparation" title="Link to this heading">#</a></h2>
+<p>As the post method consumes an input argument containing a list of identifiers, here’s how to prepare it (can be 1-to-N entries):</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># List of instruments defined by either CUSIP or ISIN identifiers</span>
+<span class="n">instrument_input</span><span class="o">=</span><span class="p">[</span><a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.yield_book_rest.html#lseg_analytics.pricing.yield_book_rest.IdentifierInfo" title="lseg_analytics.pricing._basic_client.models._models.IdentifierInfo"><span class="n">IdentifierInfo</span></a><span class="p">(</span><span class="n">identifier</span><span class="o">=</span><span class="s2">"91282CLF6"</span><span class="p">),</span>
+                    <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.yield_book_rest.html#lseg_analytics.pricing.yield_book_rest.IdentifierInfo" title="lseg_analytics.pricing._basic_client.models._models.IdentifierInfo"><span class="n">IdentifierInfo</span></a><span class="p">(</span><span class="n">identifier</span><span class="o">=</span><span class="s2">"US1352752"</span><span class="p">),</span>
+                    <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.yield_book_rest.html#lseg_analytics.pricing.yield_book_rest.IdentifierInfo" title="lseg_analytics.pricing._basic_client.models._models.IdentifierInfo"><span class="n">IdentifierInfo</span></a><span class="p">(</span><span class="n">identifier</span><span class="o">=</span><span class="s2">"999818YT"</span><span class="p">)]</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Synchronous-POST-Data-retrieval">
+<h2>Synchronous POST Data retrieval<a class="headerlink" href="#Synchronous-POST-Data-retrieval" title="Link to this heading">#</a></h2>
+<p>Once the data is prepared, it can be provided to the main method execution for data retrieval:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Request single/multiple bond indices with sync post</span>
+<span class="n">sync_response</span> <span class="o">=</span> <span class="n">request_bond_indic_sync</span><span class="p">(</span><span class="nb">input</span><span class="o">=</span><span class="n">instrument_input</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Asynchronous-POST-Data-retrieval">
+<h2>Asynchronous POST Data retrieval<a class="headerlink" href="#Asynchronous-POST-Data-retrieval" title="Link to this heading">#</a></h2>
+<p>Main difference in Sync and Async approach is that execution of async methods leaves room for further code execution on user’s side and the user can ‘collect’ the results whenever he needs them (if execution is finished by then).</p>
+<p>So this approach has 2 steps:</p>
+<ol class="arabic simple">
+<li><p>Provide input data to execution method</p></li>
+<li><p>Retrieve information by request_id received in step 1.</p></li>
+</ol>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Request multiple bond indices with async post</span>
+<span class="n">async_post_response</span> <span class="o">=</span> <span class="n">request_bond_indic_async</span><span class="p">(</span><span class="nb">input</span><span class="o">=</span><span class="n">instrument_input</span><span class="p">)</span>
+
+<span class="n">attempt</span> <span class="o">=</span> <span class="mi">1</span>
+
+<span class="k">while</span> <span class="n">attempt</span> <span class="o">&lt;</span> <span class="mi">10</span><span class="p">:</span>
+
+    <span class="kn">from</span><span class="w"> </span><span class="nn">lseg_analytics.core.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">ResourceNotFound</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="c1"># Attempt to run the get_result function</span>
+        <span class="n">async_post_results_response</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="../../../../apiref/gen/lseg_analytics.pricing.yield_book_rest.html#lseg_analytics.pricing.yield_book_rest.get_result" title="lseg_analytics.pricing.yield_book_rest.get_result"><span class="n">get_result</span></a><span class="p">(</span><span class="n">request_id_parameter</span><span class="o">=</span><span class="n">async_post_response</span><span class="o">.</span><span class="n">request_id</span><span class="p">)</span>
+        <span class="k">break</span>
+    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Attempt "</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span>
+            <span class="n">attempt</span><span class="p">)</span> <span class="o">+</span> <span class="s2">" resulted in error retrieving results from:"</span> <span class="o">+</span> <span class="n">async_post_response</span><span class="o">.</span><span class="n">request_id</span><span class="p">)</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">err</span><span class="p">,</span> <span class="n">ResourceNotFound</span><span class="p">)</span>
+                <span class="ow">and</span> <span class="sa">f</span><span class="s2">"The result is not ready yet for requestID:</span><span class="si">{</span><span class="n">async_post_response</span><span class="o">.</span><span class="n">request_id</span><span class="si">}</span><span class="s2">"</span> <span class="ow">in</span> <span class="nb">str</span><span class="p">(</span><span class="n">err</span><span class="p">)):</span>
+            <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+            <span class="n">attempt</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">err</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Display-results">
+<h2>Display results<a class="headerlink" href="#Display-results" title="Link to this heading">#</a></h2>
+<p>Results data is structured in JSON format so it can be easily displayed using print function.</p>
+<section id="Synchronous-results">
+<h3>Synchronous results<a class="headerlink" href="#Synchronous-results" title="Link to this heading">#</a></h3>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Print results in json format</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">js</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">obj</span><span class="o">=</span><span class="n">sync_response</span><span class="o">.</span><span class="n">as_dict</span><span class="p">(),</span> <span class="n">indent</span><span class="o">=</span><span class="mi">4</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+{
+    "meta": {
+        "status": "DONE",
+        "requestId": "R-1572678",
+        "timeStamp": "2025-06-12T04:20:14Z",
+        "responseType": "BOND_INDIC",
+        "resultsStatus": "ALL"
+    },
+    "results": [
+        {
+            "isin": "US91282CLF67",
+            "cusip": "91282CLF6",
+            "indic": {
+                "cfi": "DBFTFR",
+                "ric": "91282CLF6=",
+                "wkn": "A3L2GB",
+                "figi": "BBG01P1YBJQ5",
+                "frtb": {
+                    "sector": {
+                        "value": "Sovereigns including central banks"
+                    },
+                    "riskWeight": 0.5,
+                    "bucketNumber": 1,
+                    "creditQuality": "IG",
+                    "riskClassification": "CSR_NonSecuritised"
+                },
+                "isin": "US91282CLF67",
+                "cusip": "91282CLF6",
+                "moody": [
+                    {
+                        "value": "Aaa",
+                        "effectiveDate": "2024-08-15",
+                        "expirationDate": "2025-05-16"
+                    },
+                    {
+                        "value": "Aa1",
+                        "effectiveDate": "2025-05-16"
+                    }
+                ],
+                "permID": "232852133417",
+                "source": "THOMREUT",
+                "ticker": "US",
+                "country": "US",
+                "putFlag": false,
+                "callFlag": false,
+                "cobsCode": "DSOV",
+                "country2": "US",
+                "country3": "USA",
+                "currency": "USD",
+                "dayCount": "Act/Act",
+                "glicCode": "SVGN",
+                "regSFlag": false,
+                "sinkFlag": false,
+                "cmaTicker": "USA",
+                "datedDate": "2024-08-15",
+                "issueDate": "2024-08-15",
+                "p144AFlag": false,
+                "extendFlag": "N",
+                "isoCountry": "US",
+                "issuePrice": 99.303721,
+                "issueYield": 3.96,
+                "issuerName": {
+                    "value": "UNITED STATES TREASURY",
+                    "language": "en_US"
+                },
+                "marketType": "DOMC",
+                "securityID": "91282CLF",
+                "vPointType": "TBOND",
+                "description": "US TREASURY",
+                "esgBondFlag": false,
+                "indexRating": "AA+",
+                "issueAmount": 128895.363,
+                "lowerRating": "AA+",
+                "paymentFreq": 2,
+                "securedFlag": false,
+                "tierCapital": "NA",
+                "deliveryFlag": "N",
+                "indexCountry": "US",
+                "industryCode": "G",
+                "issuerTicker": "US",
+                "lowestRating": "AA+",
+                "maturityDate": "2034-08-15",
+                "middleRating": "AA+",
+                "minimumPiece": 100,
+                "parentTicker": "US",
+                "securityType": "BOND",
+                "beyondRatings": {
+                    "esgGlobalScore": 86.885,
+                    "carbonGhgGdpRatio": 217.41,
+                    "esgSustainableGdp": 69985.193,
+                    "sovereignRiskScore": 68.293,
+                    "esgSustainableGdpGapRatio": -4.96,
+                    "sovereignImpliedCreditRisk": "AA"
+                },
+                "chapter11Flag": false,
+                "currentCoupon": 3.875,
+                "debtClassCode": "SRNT",
+                "greenBondFlag": false,
+                "highestRating": "AA+",
+                "inDefaultFlag": false,
+                "incomeCountry": "US",
+                "issuerCountry": "US",
+                "seniorityType": "SR",
+                "assetClassCode": "TG",
+                "cgmiSectorCode": "DSOV",
+                "incomeCountry3": "USA",
+                "instrumentType": "NT",
+                "issuerCountry2": "US",
+                "issuerCountry3": "USA",
+                "lowestRatingNF": "AA+",
+                "risingStarFlag": false,
+                "vPointCategory": "CR",
+                "bloombergTicker": "WIT 4.125 08/15/34",
+                "fallenAngelFlag": false,
+                "firstCouponDate": "2025-02-15",
+                "industrySubCode": "NA",
+                "outstandingDate": "2025-03-19",
+                "redemptionValue": 100,
+                "securitySubType": "TBOND",
+                "tradeConvention": "w. Accrd",
+                "securityCalcType": "GOVT",
+                "assetClassSubCode": "SVGN",
+                "finalMaturityDate": "2034-08-15",
+                "issuerRatingMoody": "Aa1",
+                "modifiedTimeStamp": "2025-05-17T00:38:57Z",
+                "outstandingAmount": 119845.0692,
+                "parentDescription": "UNITED STATES TREASURY",
+                "issuerLowestRating": "AA+",
+                "issuerMiddleRating": "AA+",
+                "industryDescription": "Government Sector",
+                "issuerHighestRating": "AA+",
+                "leveragedBuyoutFlag": false,
+                "clearingOrganization": "FRB",
+                "currentHighYieldFlag": false,
+                "debtClassDescription": "Sr Note",
+                "privatePlacementFlag": false,
+                "cgmiSectorDescription": "Domestic Sovereign",
+                "originalHighYieldFlag": false,
+                "defaultHorizonPYMethod": "OAS Change",
+                "industrySubDescription": "NA",
+                "assetClassSubDescription": "Sovereign Government"
+            },
+            "ticker": "US",
+            "country": "US",
+            "currency": "USD",
+            "identifier": "91282CLF",
+            "description": "US TREASURY",
+            "issuerTicker": "US",
+            "maturityDate": "2034-08-15",
+            "securityType": "BOND",
+            "currentCoupon": 3.875,
+            "securitySubType": "TBOND"
+        },
+        {
+            "isin": "XS2121367192",
+            "cusip": "US1352752",
+            "indic": {
+                "cfi": "DBFNBR",
+                "ric": "US212136719=",
+                "wkn": "A28T5T",
+                "figi": "BBG00RR4Q879",
+                "frtb": {
+                    "sector": {
+                        "value": "Telecommunications"
+                    },
+                    "riskWeight": 2,
+                    "bucketNumber": 6,
+                    "creditQuality": "IG",
+                    "riskClassification": "CSR_NonSecuritised"
+                },
+                "isin": "XS2121367192",
+                "tpex": "F04405",
+                "cusip": "US1352752",
+                "moody": [
+                    {
+                        "value": "Baa2",
+                        "effectiveDate": "2020-02-14",
+                        "expirationDate": "2021-03-12"
+                    },
+                    {
+                        "value": "Baa2",
+                        "effectiveDate": "2021-03-12",
+                        "expirationDate": "2021-05-17"
+                    },
+                    {
+                        "value": "Baa2",
+                        "effectiveDate": "2021-05-17",
+                        "expirationDate": "2024-05-17"
+                    },
+                    {
+                        "value": "Baa2",
+                        "effectiveDate": "2024-05-17"
+                    }
+                ],
+                "permID": "192881291390",
+                "source": "THOMREUT",
+                "ticker": "T",
+                "country": "US",
+                "putFlag": false,
+                "callFlag": true,
+                "cobsCode": "DIVT",
+                "country2": "US",
+                "country3": "USA",
+                "currency": "USD",
+                "dayCount": "30/360 e",
+                "glicCode": "UTEL",
+                "regSFlag": false,
+                "sinkFlag": false,
+                "callDelay": 10,
+                "cmaTicker": "SBC",
+                "datedDate": "2020-02-27",
+                "issueDate": "2020-02-27",
+                "p144AFlag": false,
+                "commonCode": "212136719",
+                "extendFlag": "N",
+                "isoCountry": "US",
+                "issuePrice": 100,
+                "issuerName": {
+                    "value": "AT&amp;T INC",
+                    "language": "en_US"
+                },
+                "marketType": "EURO",
+                "securityID": "US135275",
+                "vPointType": "EURO",
+                "description": "AT&amp;T INC",
+                "esgBondFlag": false,
+                "indexRating": "BBB",
+                "issueAmount": 2995,
+                "lowerRating": "BBB",
+                "paymentFreq": 2,
+                "securedFlag": false,
+                "tierCapital": "NA",
+                "deliveryFlag": "N",
+                "euroCallFlag": true,
+                "indexCountry": "US",
+                "industryCode": "U",
+                "issuerTicker": "T",
+                "lowestRating": "BBB",
+                "maturityDate": "2049-06-01",
+                "middleRating": "BBB",
+                "minimumPiece": 100000,
+                "nextCallDate": "2026-06-01",
+                "parentTicker": "T",
+                "securityType": "BOND",
+                "chapter11Flag": false,
+                "currentCoupon": 4,
+                "debtClassCode": "SRNT",
+                "greenBondFlag": false,
+                "highestRating": "BBB+",
+                "inDefaultFlag": false,
+                "incomeCountry": "US",
+                "issuerCountry": "US",
+                "nextCallPrice": 100,
+                "seniorityType": "SR",
+                "assetClassCode": "CR",
+                "cgmiSectorCode": "DIVT",
+                "incomeCountry3": "USA",
+                "instrumentType": "NT",
+                "issuerCountry2": "US",
+                "issuerCountry3": "USA",
+                "lowestRatingNF": "BBB",
+                "risingStarFlag": false,
+                "vPointCategory": "CR",
+                "bloombergTicker": "T 4 06/01/49 GMTN",
+                "fallenAngelFlag": false,
+                "firstCouponDate": "2020-06-01",
+                "industrySubCode": "TE",
+                "outstandingDate": "2020-02-27",
+                "redemptionValue": 100,
+                "restrictionDate": "2025-06-01",
+                "securitySubType": "EURO",
+                "tradeConvention": "w. Accrd",
+                "securityCalcType": "BOND",
+                "assetClassSubCode": "UTEL",
+                "corporateESGScore": {
+                    "esgenvScore": 81.225,
+                    "esggovScore": 65.122,
+                    "esgsocScore": 92.908,
+                    "esgglobalScore": 83.168,
+                    "esgcommunityScore": 95.07,
+                    "esgemissionsScore": 87.626,
+                    "esgworkforceScore": 93.662,
+                    "esginnovationScore": 57.54,
+                    "esgmanagementScore": 64.599,
+                    "esgcsrStrategyScore": 94.568,
+                    "esghumanRightsScore": 85.112,
+                    "esgresourceUseScore": 95.55,
+                    "esgshareholdersScore": 47.235,
+                    "esgproductResponsibilityScore": 97.805
+                },
+                "finalMaturityDate": "2049-06-01",
+                "issuerRatingMoody": "WR",
+                "modifiedTimeStamp": "2025-04-13T16:18:17Z",
+                "outstandingAmount": 2995,
+                "parentDescription": "AT&amp;T INC",
+                "issuerLowestRating": "BBB",
+                "issuerMiddleRating": "BBB",
+                "dataUnderwriterList": [
+                    {
+                        "name": "BCC",
+                        "rank": 5,
+                        "split": 0
+                    },
+                    {
+                        "name": "BNP",
+                        "rank": 5,
+                        "split": 0
+                    },
+                    {
+                        "name": "DBK",
+                        "rank": 5,
+                        "split": 0
+                    },
+                    {
+                        "name": "MST",
+                        "rank": 5,
+                        "split": 0
+                    }
+                ],
+                "industryDescription": "Utility Sector",
+                "issuerHighestRating": "BBB",
+                "leveragedBuyoutFlag": false,
+                "clearingOrganization": "TDC",
+                "currentHighYieldFlag": false,
+                "dataCallScheduleList": [
+                    {
+                        "date": "2025-06-01",
+                        "price": 100
+                    },
+                    {
+                        "date": "2026-06-01",
+                        "price": 100
+                    },
+                    {
+                        "date": "2027-06-01",
+                        "price": 100
+                    },
+                    {
+                        "date": "2028-06-01",
+                        "price": 100
+                    },
+                    {
+                        "date": "2029-06-01",
+                        "price": 100
+                    },
+                    {
+                        "date": "2030-06-01",
+                        "price": 100
+                    },
+                    {
+                        "date": "2031-06-01",
+                        "price": 100
+                    },
+                    {
+                        "date": "2032-06-01",
+                        "price": 100
+                    },
+                    {
+                        "date": "2033-06-01",
+                        "price": 100
+                    },
+                    {
+                        "date": "2034-06-01",
+                        "price": 100
+                    },
+                    {
+                        "date": "2035-06-01",
+                        "price": 100
+                    },
+                    {
+                        "date": "2036-06-01",
+                        "price": 100
+                    },
+                    {
+                        "date": "2037-06-01",
+                        "price": 100
+                    },
+                    {
+                        "date": "2038-06-01",
+                        "price": 100
+                    },
+                    {
+                        "date": "2039-06-01",
+                        "price": 100
+                    },
+                    {
+                        "date": "2040-06-01",
+                        "price": 100
+                    },
+                    {
+                        "date": "2041-06-01",
+                        "price": 100
+                    },
+                    {
+                        "date": "2042-06-01",
+                        "price": 100
+                    },
+                    {
+                        "date": "2043-06-01",
+                        "price": 100
+                    },
+                    {
+                        "date": "2044-06-01",
+                        "price": 100
+                    },
+                    {
+                        "date": "2045-06-01",
+                        "price": 100
+                    },
+                    {
+                        "date": "2046-06-01",
+                        "price": 100
+                    },
+                    {
+                        "date": "2047-06-01",
+                        "price": 100
+                    },
+                    {
+                        "date": "2048-06-01",
+                        "price": 100
+                    }
+                ],
+                "debtClassDescription": "Sr Note",
+                "privatePlacementFlag": false,
+                "cgmiSectorDescription": "Diversified Telecom",
+                "originalHighYieldFlag": false,
+                "americanEuropeanOption": "EUROPEAN",
+                "defaultHorizonPYMethod": "OAS Change",
+                "industrySubDescription": "Telephone",
+                "assetClassSubDescription": "Telecom"
+            },
+            "ticker": "T",
+            "country": "US",
+            "currency": "USD",
+            "identifier": "US135275",
+            "description": "AT&amp;T INC",
+            "issuerTicker": "T",
+            "maturityDate": "2049-06-01",
+            "securityType": "BOND",
+            "currentCoupon": 4,
+            "securitySubType": "EURO"
+        },
+        {
+            "cusip": "999818YT8",
+            "indic": {
+                "ltv": 90,
+                "wam": 198,
+                "figi": "BBG0033WXBV4",
+                "cusip": "999818YT8",
+                "moody": [
+                    {
+                        "value": "Aaa"
+                    }
+                ],
+                "source": "CITI",
+                "ticker": "GNMA",
+                "country": "US",
+                "loanAge": 145,
+                "lockout": 0,
+                "putFlag": false,
+                "callFlag": false,
+                "cobsCode": "MTGE",
+                "country2": "US",
+                "country3": "USA",
+                "currency": "USD",
+                "dayCount": "30/360 eom",
+                "glicCode": "MBS",
+                "grossWAC": 4,
+                "ioPeriod": 0,
+                "poolCode": "NA",
+                "sinkFlag": false,
+                "cmaTicker": "N/A",
+                "datedDate": "2013-05-01",
+                "gnma2Flag": false,
+                "percentVA": 11.02,
+                "currentLTV": 28,
+                "extendFlag": "N",
+                "isoCountry": "US",
+                "marketType": "DOMC",
+                "percentDTI": 33.9,
+                "percentFHA": 80.98,
+                "percentInv": 0,
+                "percentPIH": 0.14,
+                "percentRHS": 7.86,
+                "securityID": "999818YT",
+                "serviceFee": 0.5,
+                "vPointType": "MPGNMA",
+                "adjustedLTV": 28,
+                "combinedLTV": 90.7,
+                "creditScore": 692,
+                "description": "30-YR GNMA-2013 PROD",
+                "esgBondFlag": false,
+                "indexRating": "AA+",
+                "issueAmount": 8597.24,
+                "lowerRating": "AA+",
+                "paymentFreq": 12,
+                "percentHARP": 0,
+                "percentRefi": 63.9,
+                "tierCapital": "NA",
+                "balloonMonth": 0,
+                "deliveryFlag": "N",
+                "indexCountry": "US",
+                "industryCode": "MT",
+                "issuerTicker": "GNMA",
+                "lowestRating": "AA+",
+                "maturityDate": "2041-12-01",
+                "middleRating": "AA+",
+                "modifiedDate": "2025-05-13",
+                "originalTerm": 360,
+                "parentTicker": "GNMA",
+                "percentHARP2": 0,
+                "percentJumbo": 0,
+                "securityType": "MORT",
+                "currentCoupon": 3.5,
+                "dataStateList": [
+                    {
+                        "state": "PR",
+                        "percent": 17
+                    },
+                    {
+                        "state": "TX",
+                        "percent": 10.12
+                    },
+                    {
+                        "state": "FL",
+                        "percent": 5.68
+                    },
+                    {
+                        "state": "CA",
+                        "percent": 4.89
+                    },
+                    {
+                        "state": "OH",
+                        "percent": 4.83
+                    },
+                    {
+                        "state": "NY",
+                        "percent": 4.77
+                    },
+                    {
+                        "state": "GA",
+                        "percent": 4.44
+                    },
+                    {
+                        "state": "PA",
+                        "percent": 3.35
+                    },
+                    {
+                        "state": "MI",
+                        "percent": 3.1
+                    },
+                    {
+                        "state": "NC",
+                        "percent": 2.72
+                    },
+                    {
+                        "state": "IL",
+                        "percent": 2.68
+                    },
+                    {
+                        "state": "VA",
+                        "percent": 2.67
+                    },
+                    {
+                        "state": "NJ",
+                        "percent": 2.39
+                    },
+                    {
+                        "state": "IN",
+                        "percent": 2.37
+                    },
+                    {
+                        "state": "MD",
+                        "percent": 2.26
+                    },
+                    {
+                        "state": "MO",
+                        "percent": 2.1
+                    },
+                    {
+                        "state": "AZ",
+                        "percent": 1.73
+                    },
+                    {
+                        "state": "TN",
+                        "percent": 1.67
+                    },
+                    {
+                        "state": "AL",
+                        "percent": 1.47
+                    },
+                    {
+                        "state": "WA",
+                        "percent": 1.47
+                    },
+                    {
+                        "state": "OK",
+                        "percent": 1.22
+                    },
+                    {
+                        "state": "LA",
+                        "percent": 1.21
+                    },
+                    {
+                        "state": "MN",
+                        "percent": 1.2
+                    },
+                    {
+                        "state": "SC",
+                        "percent": 1.12
+                    },
+                    {
+                        "state": "CT",
+                        "percent": 1.08
+                    },
+                    {
+                        "state": "KY",
+                        "percent": 1.04
+                    },
+                    {
+                        "state": "CO",
+                        "percent": 1.03
+                    },
+                    {
+                        "state": "WI",
+                        "percent": 1.01
+                    },
+                    {
+                        "state": "MS",
+                        "percent": 0.96
+                    },
+                    {
+                        "state": "NM",
+                        "percent": 0.94
+                    },
+                    {
+                        "state": "OR",
+                        "percent": 0.88
+                    },
+                    {
+                        "state": "AR",
+                        "percent": 0.75
+                    },
+                    {
+                        "state": "NV",
+                        "percent": 0.69
+                    },
+                    {
+                        "state": "MA",
+                        "percent": 0.68
+                    },
+                    {
+                        "state": "IA",
+                        "percent": 0.62
+                    },
+                    {
+                        "state": "KS",
+                        "percent": 0.59
+                    },
+                    {
+                        "state": "UT",
+                        "percent": 0.59
+                    },
+                    {
+                        "state": "DE",
+                        "percent": 0.44
+                    },
+                    {
+                        "state": "ID",
+                        "percent": 0.39
+                    },
+                    {
+                        "state": "NE",
+                        "percent": 0.39
+                    },
+                    {
+                        "state": "WV",
+                        "percent": 0.28
+                    },
+                    {
+                        "state": "ME",
+                        "percent": 0.19
+                    },
+                    {
+                        "state": "NH",
+                        "percent": 0.16
+                    },
+                    {
+                        "state": "HI",
+                        "percent": 0.15
+                    },
+                    {
+                        "state": "MT",
+                        "percent": 0.13
+                    },
+                    {
+                        "state": "RI",
+                        "percent": 0.12
+                    },
+                    {
+                        "state": "AK",
+                        "percent": 0.11
+                    },
+                    {
+                        "state": "WY",
+                        "percent": 0.08
+                    },
+                    {
+                        "state": "SD",
+                        "percent": 0.07
+                    },
+                    {
+                        "state": "VT",
+                        "percent": 0.06
+                    },
+                    {
+                        "state": "DC",
+                        "percent": 0.04
+                    },
+                    {
+                        "state": "ND",
+                        "percent": 0.04
+                    }
+                ],
+                "delinquencies": {
+                    "del30Days": {
+                        "percent": 2.23
+                    },
+                    "del60Days": {
+                        "percent": 0.52
+                    },
+                    "del90Days": {
+                        "percent": 0.17
+                    },
+                    "del90PlusDays": {
+                        "percent": 0.63
+                    },
+                    "del120PlusDays": {
+                        "percent": 0.46
+                    }
+                },
+                "greenBondFlag": false,
+                "highestRating": "AAA",
+                "incomeCountry": "US",
+                "issuerCountry": "US",
+                "percentSecond": 0,
+                "poolAgeMethod": "Calculated",
+                "prepayEffDate": "2025-05-01",
+                "seniorityType": "NA",
+                "assetClassCode": "CO",
+                "cgmiSectorCode": "MTGE",
+                "collateralType": "GNMA",
+                "fullPledgeFlag": false,
+                "gpmPercentStep": 0,
+                "incomeCountry3": "USA",
+                "instrumentType": "NA",
+                "issuerCountry2": "US",
+                "issuerCountry3": "USA",
+                "lowestRatingNF": "AA+",
+                "poolIssuerName": "NA",
+                "vPointCategory": "RP",
+                "amortizedFHALTV": 63.4,
+                "bloombergTicker": "GNSF 3.5 2013",
+                "industrySubCode": "MT",
+                "originationDate": "2013-05-01",
+                "originationYear": 2013,
+                "percent2To4Unit": 2.7,
+                "percentHAMPMods": 0.9,
+                "percentPurchase": 31.7,
+                "percentStateHFA": 0.4,
+                "poolOriginalWAM": 0,
+                "preliminaryFlag": false,
+                "redemptionValue": 100,
+                "securitySubType": "MPGNMA",
+                "dataQuartileList": [
+                    {
+                        "ltvlow": 17,
+                        "ltvhigh": 87,
+                        "loanSizeLow": 22000,
+                        "loanSizeHigh": 101000,
+                        "percentDTILow": 10,
+                        "creditScoreLow": 300,
+                        "percentDTIHigh": 24.4,
+                        "creditScoreHigh": 656,
+                        "originalLoanAgeLow": 0,
+                        "originationYearLow": 20101101,
+                        "originalLoanAgeHigh": 0,
+                        "originationYearHigh": 20130401
+                    },
+                    {
+                        "ltvlow": 87,
+                        "ltvhigh": 93,
+                        "loanSizeLow": 101000,
+                        "loanSizeHigh": 132000,
+                        "percentDTILow": 24.4,
+                        "creditScoreLow": 656,
+                        "percentDTIHigh": 34.9,
+                        "creditScoreHigh": 691,
+                        "originalLoanAgeLow": 0,
+                        "originationYearLow": 20130401,
+                        "originalLoanAgeHigh": 0,
+                        "originationYearHigh": 20130501
+                    },
+                    {
+                        "ltvlow": 93,
+                        "ltvhigh": 97,
+                        "loanSizeLow": 132000,
+                        "loanSizeHigh": 183000,
+                        "percentDTILow": 34.9,
+                        "creditScoreLow": 691,
+                        "percentDTIHigh": 43.6,
+                        "creditScoreHigh": 739,
+                        "originalLoanAgeLow": 0,
+                        "originationYearLow": 20130501,
+                        "originalLoanAgeHigh": 1,
+                        "originationYearHigh": 20130701
+                    },
+                    {
+                        "ltvlow": 97,
+                        "ltvhigh": 118,
+                        "loanSizeLow": 183000,
+                        "loanSizeHigh": 743000,
+                        "percentDTILow": 43.6,
+                        "creditScoreLow": 739,
+                        "percentDTIHigh": 65,
+                        "creditScoreHigh": 832,
+                        "originalLoanAgeLow": 1,
+                        "originationYearLow": 20130701,
+                        "originalLoanAgeHigh": 43,
+                        "originationYearHigh": 20141101
+                    }
+                ],
+                "gpmNumberOfSteps": 0,
+                "percentHARPOwner": 0,
+                "percentPrincipal": 100,
+                "securityCalcType": "GNMA",
+                "assetClassSubCode": "MBS",
+                "forbearanceAmount": 0,
+                "modifiedTimeStamp": "2025-05-13T19:08:00Z",
+                "outstandingAmount": 1109.98,
+                "parentDescription": "NA",
+                "poolIsBalloonFlag": false,
+                "prepaymentOptions": {
+                    "prepayType": [
+                        "CPR",
+                        "PSA",
+                        "VEC"
+                    ]
+                },
+                "reperformerMonths": 1,
+                "dataPPMHistoryList": [
+                    {
+                        "prepayType": "PSA",
+                        "dataPPMHistoryDetailList": [
+                            {
+                                "month": "1",
+                                "prepayRate": 104.2558
+                            },
+                            {
+                                "month": "3",
+                                "prepayRate": 101.9675
+                            },
+                            {
+                                "month": "6",
+                                "prepayRate": 101.3512
+                            },
+                            {
+                                "month": "12",
+                                "prepayRate": 101.4048
+                            },
+                            {
+                                "month": "24",
+                                "prepayRate": 0
+                            }
+                        ]
+                    },
+                    {
+                        "prepayType": "CPR",
+                        "dataPPMHistoryDetailList": [
+                            {
+                                "month": "1",
+                                "prepayRate": 6.2554
+                            },
+                            {
+                                "month": "3",
+                                "prepayRate": 6.118
+                            },
+                            {
+                                "month": "6",
+                                "prepayRate": 6.0811
+                            },
+                            {
+                                "month": "12",
+                                "prepayRate": 6.0843
+                            },
+                            {
+                                "month": "24",
+                                "prepayRate": 0
+                            }
+                        ]
+                    }
+                ],
+                "daysToFirstPayment": 44,
+                "issuerLowestRating": "NA",
+                "issuerMiddleRating": "NA",
+                "newCurrentLoanSize": 102989,
+                "originationChannel": {
+                    "broker": 4.63,
+                    "retail": 62.09,
+                    "unknown": 0,
+                    "unspecified": 0,
+                    "correspondence": 33.27
+                },
+                "percentMultiFamily": 2.7,
+                "percentRefiCashout": 5.8,
+                "percentRegularMods": 3.5,
+                "percentReperformer": 0.5,
+                "relocationLoanFlag": false,
+                "socialDensityScore": 0,
+                "umbsfhlgPercentage": 0,
+                "umbsfnmaPercentage": 0,
+                "industryDescription": "Mortgage",
+                "issuerHighestRating": "NA",
+                "newOriginalLoanSize": 182018,
+                "socialCriteriaShare": 0,
+                "spreadAtOrigination": 22.4,
+                "weightedAvgLoanSize": 102989,
+                "poolOriginalLoanSize": 182018,
+                "cgmiSectorDescription": "Mortgage",
+                "expModelAvailableFlag": true,
+                "fhfaImpliedCurrentLTV": 28,
+                "percentRefiNonCashout": 58.1,
+                "prepayPenaltySchedule": "0.000",
+                "defaultHorizonPYMethod": "OAS Change",
+                "industrySubDescription": "Mortgage Asset Backed",
+                "actualPrepayHistoryList": {
+                    "date": "2025-07-01",
+                    "genericValue": 0.8893
+                },
+                "adjustedCurrentLoanSize": 102989,
+                "forbearanceModification": 0,
+                "percentTwoPlusBorrowers": 44,
+                "poolAvgOriginalLoanTerm": 0,
+                "adjustedOriginalLoanSize": 182007,
+                "assetClassSubDescription": "Collateralized Asset Backed - Mortgage",
+                "mortgageInsurancePremium": {
+                    "annual": {
+                        "va": 0,
+                        "fha": 0.794,
+                        "pih": 0,
+                        "rhs": 0.399
+                    },
+                    "upfront": {
+                        "va": 0.5,
+                        "fha": 0.69,
+                        "pih": 1,
+                        "rhs": 1.996
+                    }
+                },
+                "percentReperformerAndMod": 0.1,
+                "reperformerMonthsForMods": 2,
+                "dataPrepayModelSellerList": [
+                    {
+                        "seller": "HFAL",
+                        "percent": 0.07
+                    },
+                    {
+                        "seller": "HFUSM",
+                        "percent": 0.06
+                    },
+                    {
+                        "seller": "HFWA",
+                        "percent": 0.02
+                    }
+                ],
+                "originalLoanSizeRemaining": 150761,
+                "percentFirstTimeHomeBuyer": 20.8,
+                "current3rdPartyOrigination": 37.89,
+                "adjustedSpreadAtOrigination": 22.4,
+                "dataPrepayModelServicerList": [
+                    {
+                        "percent": 22.66,
+                        "servicer": "WELLS"
+                    },
+                    {
+                        "percent": 11.06,
+                        "servicer": "BCPOP"
+                    },
+                    {
+                        "percent": 10.88,
+                        "servicer": "NSTAR"
+                    },
+                    {
+                        "percent": 7.31,
+                        "servicer": "QUICK"
+                    },
+                    {
+                        "percent": 7.1,
+                        "servicer": "PENNY"
+                    },
+                    {
+                        "percent": 6.28,
+                        "servicer": "CARRG"
+                    },
+                    {
+                        "percent": 6.12,
+                        "servicer": "LAKEV"
+                    },
+                    {
+                        "percent": 5.43,
+                        "servicer": "USB"
+                    },
+                    {
+                        "percent": 4.26,
+                        "servicer": "FREE"
+                    },
+                    {
+                        "percent": 2.4,
+                        "servicer": "PNC"
+                    },
+                    {
+                        "percent": 1.33,
+                        "servicer": "MNTBK"
+                    },
+                    {
+                        "percent": 1.19,
+                        "servicer": "NWRES"
+                    },
+                    {
+                        "percent": 0.96,
+                        "servicer": "FIFTH"
+                    },
+                    {
+                        "percent": 0.75,
+                        "servicer": "DEPOT"
+                    },
+                    {
+                        "percent": 0.59,
+                        "servicer": "BOKF"
+                    },
+                    {
+                        "percent": 0.48,
+                        "servicer": "JPM"
+                    },
+                    {
+                        "percent": 0.47,
+                        "servicer": "TRUIS"
+                    },
+                    {
+                        "percent": 0.42,
+                        "servicer": "CITI"
+                    },
+                    {
+                        "percent": 0.38,
+                        "servicer": "GUILD"
+                    },
+                    {
+                        "percent": 0.21,
+                        "servicer": "REGNS"
+                    },
+                    {
+                        "percent": 0.2,
+                        "servicer": "CNTRL"
+                    },
+                    {
+                        "percent": 0.09,
+                        "servicer": "COLNL"
+                    },
+                    {
+                        "percent": 0.08,
+                        "servicer": "MNSRC"
+                    },
+                    {
+                        "percent": 0.07,
+                        "servicer": "HFAGY"
+                    },
+                    {
+                        "percent": 0.03,
+                        "servicer": "HOMBR"
+                    }
+                ],
+                "nonWeightedOriginalLoanSize": 0,
+                "original3rdPartyOrigination": 0,
+                "percentHARPDec2010Extension": 0,
+                "percentHARPOneYearExtension": 0,
+                "percentDownPaymentAssistance": 5.6,
+                "percentAmortizedFHALTVUnder78": 95.4,
+                "loanPerformanceImpliedCurrentLTV": 45.4,
+                "reperformerMonthsForReperformers": 28
+            },
+            "ticker": "GNMA",
+            "country": "US",
+            "currency": "USD",
+            "identifier": "999818YT",
+            "description": "30-YR GNMA-2013 PROD",
+            "issuerTicker": "GNMA",
+            "maturityDate": "2041-12-01",
+            "securityType": "MORT",
+            "currentCoupon": 3.5,
+            "securitySubType": "MPGNMA"
+        }
+    ]
+}
+</pre></div></div>
+</div>
+</section>
+<section id="Asynchronous-results">
+<h3>Asynchronous results<a class="headerlink" href="#Asynchronous-results" title="Link to this heading">#</a></h3>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Print results in json format</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">js</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">async_post_results_response</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">4</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+{
+    "meta": {
+        "status": "DONE",
+        "requestId": "R-1572679",
+        "timeStamp": "2025-06-12T04:20:20Z",
+        "responseType": "BOND_INDIC",
+        "resultsStatus": "ALL"
+    },
+    "results": [
+        {
+            "isin": "US91282CLF67",
+            "cusip": "91282CLF6",
+            "indic": {
+                "cfi": "DBFTFR",
+                "ric": "91282CLF6=",
+                "wkn": "A3L2GB",
+                "figi": "BBG01P1YBJQ5",
+                "frtb": {
+                    "sector": {
+                        "value": "Sovereigns including central banks"
+                    },
+                    "riskWeight": 0.5,
+                    "bucketNumber": 1,
+                    "creditQuality": "IG",
+                    "riskClassification": "CSR_NonSecuritised"
+                },
+                "isin": "US91282CLF67",
+                "cusip": "91282CLF6",
+                "moody": [
+                    {
+                        "value": "Aaa",
+                        "effectiveDate": "2024-08-15",
+                        "expirationDate": "2025-05-16"
+                    },
+                    {
+                        "value": "Aa1",
+                        "effectiveDate": "2025-05-16"
+                    }
+                ],
+                "permID": "232852133417",
+                "source": "THOMREUT",
+                "ticker": "US",
+                "country": "US",
+                "putFlag": false,
+                "callFlag": false,
+                "cobsCode": "DSOV",
+                "country2": "US",
+                "country3": "USA",
+                "currency": "USD",
+                "dayCount": "Act/Act",
+                "glicCode": "SVGN",
+                "regSFlag": false,
+                "sinkFlag": false,
+                "cmaTicker": "USA",
+                "datedDate": "2024-08-15",
+                "issueDate": "2024-08-15",
+                "p144AFlag": false,
+                "extendFlag": "N",
+                "isoCountry": "US",
+                "issuePrice": 99.303721,
+                "issueYield": 3.96,
+                "issuerName": {
+                    "value": "UNITED STATES TREASURY",
+                    "language": "en_US"
+                },
+                "marketType": "DOMC",
+                "securityID": "91282CLF",
+                "vPointType": "TBOND",
+                "description": "US TREASURY",
+                "esgBondFlag": false,
+                "indexRating": "AA+",
+                "issueAmount": 128895.363,
+                "lowerRating": "AA+",
+                "paymentFreq": 2,
+                "securedFlag": false,
+                "tierCapital": "NA",
+                "deliveryFlag": "N",
+                "indexCountry": "US",
+                "industryCode": "G",
+                "issuerTicker": "US",
+                "lowestRating": "AA+",
+                "maturityDate": "2034-08-15",
+                "middleRating": "AA+",
+                "minimumPiece": 100,
+                "parentTicker": "US",
+                "securityType": "BOND",
+                "beyondRatings": {
+                    "esgGlobalScore": 86.885,
+                    "carbonGhgGdpRatio": 217.41,
+                    "esgSustainableGdp": 69985.193,
+                    "sovereignRiskScore": 68.293,
+                    "esgSustainableGdpGapRatio": -4.96,
+                    "sovereignImpliedCreditRisk": "AA"
+                },
+                "chapter11Flag": false,
+                "currentCoupon": 3.875,
+                "debtClassCode": "SRNT",
+                "greenBondFlag": false,
+                "highestRating": "AA+",
+                "inDefaultFlag": false,
+                "incomeCountry": "US",
+                "issuerCountry": "US",
+                "seniorityType": "SR",
+                "assetClassCode": "TG",
+                "cgmiSectorCode": "DSOV",
+                "incomeCountry3": "USA",
+                "instrumentType": "NT",
+                "issuerCountry2": "US",
+                "issuerCountry3": "USA",
+                "lowestRatingNF": "AA+",
+                "risingStarFlag": false,
+                "vPointCategory": "CR",
+                "bloombergTicker": "WIT 4.125 08/15/34",
+                "fallenAngelFlag": false,
+                "firstCouponDate": "2025-02-15",
+                "industrySubCode": "NA",
+                "outstandingDate": "2025-03-19",
+                "redemptionValue": 100,
+                "securitySubType": "TBOND",
+                "tradeConvention": "w. Accrd",
+                "securityCalcType": "GOVT",
+                "assetClassSubCode": "SVGN",
+                "finalMaturityDate": "2034-08-15",
+                "issuerRatingMoody": "Aa1",
+                "modifiedTimeStamp": "2025-05-17T00:38:57Z",
+                "outstandingAmount": 119845.0692,
+                "parentDescription": "UNITED STATES TREASURY",
+                "issuerLowestRating": "AA+",
+                "issuerMiddleRating": "AA+",
+                "industryDescription": "Government Sector",
+                "issuerHighestRating": "AA+",
+                "leveragedBuyoutFlag": false,
+                "clearingOrganization": "FRB",
+                "currentHighYieldFlag": false,
+                "debtClassDescription": "Sr Note",
+                "privatePlacementFlag": false,
+                "cgmiSectorDescription": "Domestic Sovereign",
+                "originalHighYieldFlag": false,
+                "defaultHorizonPYMethod": "OAS Change",
+                "industrySubDescription": "NA",
+                "assetClassSubDescription": "Sovereign Government"
+            },
+            "ticker": "US",
+            "country": "US",
+            "currency": "USD",
+            "identifier": "91282CLF",
+            "description": "US TREASURY",
+            "issuerTicker": "US",
+            "maturityDate": "2034-08-15",
+            "securityType": "BOND",
+            "currentCoupon": 3.875,
+            "securitySubType": "TBOND"
+        },
+        {
+            "isin": "XS2121367192",
+            "cusip": "US1352752",
+            "indic": {
+                "cfi": "DBFNBR",
+                "ric": "US212136719=",
+                "wkn": "A28T5T",
+                "figi": "BBG00RR4Q879",
+                "frtb": {
+                    "sector": {
+                        "value": "Telecommunications"
+                    },
+                    "riskWeight": 2,
+                    "bucketNumber": 6,
+                    "creditQuality": "IG",
+                    "riskClassification": "CSR_NonSecuritised"
+                },
+                "isin": "XS2121367192",
+                "tpex": "F04405",
+                "cusip": "US1352752",
+                "moody": [
+                    {
+                        "value": "Baa2",
+                        "effectiveDate": "2020-02-14",
+                        "expirationDate": "2021-03-12"
+                    },
+                    {
+                        "value": "Baa2",
+                        "effectiveDate": "2021-03-12",
+                        "expirationDate": "2021-05-17"
+                    },
+                    {
+                        "value": "Baa2",
+                        "effectiveDate": "2021-05-17",
+                        "expirationDate": "2024-05-17"
+                    },
+                    {
+                        "value": "Baa2",
+                        "effectiveDate": "2024-05-17"
+                    }
+                ],
+                "permID": "192881291390",
+                "source": "THOMREUT",
+                "ticker": "T",
+                "country": "US",
+                "putFlag": false,
+                "callFlag": true,
+                "cobsCode": "DIVT",
+                "country2": "US",
+                "country3": "USA",
+                "currency": "USD",
+                "dayCount": "30/360 e",
+                "glicCode": "UTEL",
+                "regSFlag": false,
+                "sinkFlag": false,
+                "callDelay": 10,
+                "cmaTicker": "SBC",
+                "datedDate": "2020-02-27",
+                "issueDate": "2020-02-27",
+                "p144AFlag": false,
+                "commonCode": "212136719",
+                "extendFlag": "N",
+                "isoCountry": "US",
+                "issuePrice": 100,
+                "issuerName": {
+                    "value": "AT&amp;T INC",
+                    "language": "en_US"
+                },
+                "marketType": "EURO",
+                "securityID": "US135275",
+                "vPointType": "EURO",
+                "description": "AT&amp;T INC",
+                "esgBondFlag": false,
+                "indexRating": "BBB",
+                "issueAmount": 2995,
+                "lowerRating": "BBB",
+                "paymentFreq": 2,
+                "securedFlag": false,
+                "tierCapital": "NA",
+                "deliveryFlag": "N",
+                "euroCallFlag": true,
+                "indexCountry": "US",
+                "industryCode": "U",
+                "issuerTicker": "T",
+                "lowestRating": "BBB",
+                "maturityDate": "2049-06-01",
+                "middleRating": "BBB",
+                "minimumPiece": 100000,
+                "nextCallDate": "2026-06-01",
+                "parentTicker": "T",
+                "securityType": "BOND",
+                "chapter11Flag": false,
+                "currentCoupon": 4,
+                "debtClassCode": "SRNT",
+                "greenBondFlag": false,
+                "highestRating": "BBB+",
+                "inDefaultFlag": false,
+                "incomeCountry": "US",
+                "issuerCountry": "US",
+                "nextCallPrice": 100,
+                "seniorityType": "SR",
+                "assetClassCode": "CR",
+                "cgmiSectorCode": "DIVT",
+                "incomeCountry3": "USA",
+                "instrumentType": "NT",
+                "issuerCountry2": "US",
+                "issuerCountry3": "USA",
+                "lowestRatingNF": "BBB",
+                "risingStarFlag": false,
+                "vPointCategory": "CR",
+                "bloombergTicker": "T 4 06/01/49 GMTN",
+                "fallenAngelFlag": false,
+                "firstCouponDate": "2020-06-01",
+                "industrySubCode": "TE",
+                "outstandingDate": "2020-02-27",
+                "redemptionValue": 100,
+                "restrictionDate": "2025-06-01",
+                "securitySubType": "EURO",
+                "tradeConvention": "w. Accrd",
+                "securityCalcType": "BOND",
+                "assetClassSubCode": "UTEL",
+                "corporateESGScore": {
+                    "esgenvScore": 81.225,
+                    "esggovScore": 65.122,
+                    "esgsocScore": 92.908,
+                    "esgglobalScore": 83.168,
+                    "esgcommunityScore": 95.07,
+                    "esgemissionsScore": 87.626,
+                    "esgworkforceScore": 93.662,
+                    "esginnovationScore": 57.54,
+                    "esgmanagementScore": 64.599,
+                    "esgcsrStrategyScore": 94.568,
+                    "esghumanRightsScore": 85.112,
+                    "esgresourceUseScore": 95.55,
+                    "esgshareholdersScore": 47.235,
+                    "esgproductResponsibilityScore": 97.805
+                },
+                "finalMaturityDate": "2049-06-01",
+                "issuerRatingMoody": "WR",
+                "modifiedTimeStamp": "2025-04-13T16:18:17Z",
+                "outstandingAmount": 2995,
+                "parentDescription": "AT&amp;T INC",
+                "issuerLowestRating": "BBB",
+                "issuerMiddleRating": "BBB",
+                "dataUnderwriterList": [
+                    {
+                        "name": "BCC",
+                        "rank": 5,
+                        "split": 0
+                    },
+                    {
+                        "name": "BNP",
+                        "rank": 5,
+                        "split": 0
+                    },
+                    {
+                        "name": "DBK",
+                        "rank": 5,
+                        "split": 0
+                    },
+                    {
+                        "name": "MST",
+                        "rank": 5,
+                        "split": 0
+                    }
+                ],
+                "industryDescription": "Utility Sector",
+                "issuerHighestRating": "BBB",
+                "leveragedBuyoutFlag": false,
+                "clearingOrganization": "TDC",
+                "currentHighYieldFlag": false,
+                "dataCallScheduleList": [
+                    {
+                        "date": "2025-06-01",
+                        "price": 100
+                    },
+                    {
+                        "date": "2026-06-01",
+                        "price": 100
+                    },
+                    {
+                        "date": "2027-06-01",
+                        "price": 100
+                    },
+                    {
+                        "date": "2028-06-01",
+                        "price": 100
+                    },
+                    {
+                        "date": "2029-06-01",
+                        "price": 100
+                    },
+                    {
+                        "date": "2030-06-01",
+                        "price": 100
+                    },
+                    {
+                        "date": "2031-06-01",
+                        "price": 100
+                    },
+                    {
+                        "date": "2032-06-01",
+                        "price": 100
+                    },
+                    {
+                        "date": "2033-06-01",
+                        "price": 100
+                    },
+                    {
+                        "date": "2034-06-01",
+                        "price": 100
+                    },
+                    {
+                        "date": "2035-06-01",
+                        "price": 100
+                    },
+                    {
+                        "date": "2036-06-01",
+                        "price": 100
+                    },
+                    {
+                        "date": "2037-06-01",
+                        "price": 100
+                    },
+                    {
+                        "date": "2038-06-01",
+                        "price": 100
+                    },
+                    {
+                        "date": "2039-06-01",
+                        "price": 100
+                    },
+                    {
+                        "date": "2040-06-01",
+                        "price": 100
+                    },
+                    {
+                        "date": "2041-06-01",
+                        "price": 100
+                    },
+                    {
+                        "date": "2042-06-01",
+                        "price": 100
+                    },
+                    {
+                        "date": "2043-06-01",
+                        "price": 100
+                    },
+                    {
+                        "date": "2044-06-01",
+                        "price": 100
+                    },
+                    {
+                        "date": "2045-06-01",
+                        "price": 100
+                    },
+                    {
+                        "date": "2046-06-01",
+                        "price": 100
+                    },
+                    {
+                        "date": "2047-06-01",
+                        "price": 100
+                    },
+                    {
+                        "date": "2048-06-01",
+                        "price": 100
+                    }
+                ],
+                "debtClassDescription": "Sr Note",
+                "privatePlacementFlag": false,
+                "cgmiSectorDescription": "Diversified Telecom",
+                "originalHighYieldFlag": false,
+                "americanEuropeanOption": "EUROPEAN",
+                "defaultHorizonPYMethod": "OAS Change",
+                "industrySubDescription": "Telephone",
+                "assetClassSubDescription": "Telecom"
+            },
+            "ticker": "T",
+            "country": "US",
+            "currency": "USD",
+            "identifier": "US135275",
+            "description": "AT&amp;T INC",
+            "issuerTicker": "T",
+            "maturityDate": "2049-06-01",
+            "securityType": "BOND",
+            "currentCoupon": 4,
+            "securitySubType": "EURO"
+        },
+        {
+            "cusip": "999818YT8",
+            "indic": {
+                "ltv": 90,
+                "wam": 198,
+                "figi": "BBG0033WXBV4",
+                "cusip": "999818YT8",
+                "moody": [
+                    {
+                        "value": "Aaa"
+                    }
+                ],
+                "source": "CITI",
+                "ticker": "GNMA",
+                "country": "US",
+                "loanAge": 145,
+                "lockout": 0,
+                "putFlag": false,
+                "callFlag": false,
+                "cobsCode": "MTGE",
+                "country2": "US",
+                "country3": "USA",
+                "currency": "USD",
+                "dayCount": "30/360 eom",
+                "glicCode": "MBS",
+                "grossWAC": 4,
+                "ioPeriod": 0,
+                "poolCode": "NA",
+                "sinkFlag": false,
+                "cmaTicker": "N/A",
+                "datedDate": "2013-05-01",
+                "gnma2Flag": false,
+                "percentVA": 11.02,
+                "currentLTV": 28,
+                "extendFlag": "N",
+                "isoCountry": "US",
+                "marketType": "DOMC",
+                "percentDTI": 33.9,
+                "percentFHA": 80.98,
+                "percentInv": 0,
+                "percentPIH": 0.14,
+                "percentRHS": 7.86,
+                "securityID": "999818YT",
+                "serviceFee": 0.5,
+                "vPointType": "MPGNMA",
+                "adjustedLTV": 28,
+                "combinedLTV": 90.7,
+                "creditScore": 692,
+                "description": "30-YR GNMA-2013 PROD",
+                "esgBondFlag": false,
+                "indexRating": "AA+",
+                "issueAmount": 8597.24,
+                "lowerRating": "AA+",
+                "paymentFreq": 12,
+                "percentHARP": 0,
+                "percentRefi": 63.9,
+                "tierCapital": "NA",
+                "balloonMonth": 0,
+                "deliveryFlag": "N",
+                "indexCountry": "US",
+                "industryCode": "MT",
+                "issuerTicker": "GNMA",
+                "lowestRating": "AA+",
+                "maturityDate": "2041-12-01",
+                "middleRating": "AA+",
+                "modifiedDate": "2025-05-13",
+                "originalTerm": 360,
+                "parentTicker": "GNMA",
+                "percentHARP2": 0,
+                "percentJumbo": 0,
+                "securityType": "MORT",
+                "currentCoupon": 3.5,
+                "dataStateList": [
+                    {
+                        "state": "PR",
+                        "percent": 17
+                    },
+                    {
+                        "state": "TX",
+                        "percent": 10.12
+                    },
+                    {
+                        "state": "FL",
+                        "percent": 5.68
+                    },
+                    {
+                        "state": "CA",
+                        "percent": 4.89
+                    },
+                    {
+                        "state": "OH",
+                        "percent": 4.83
+                    },
+                    {
+                        "state": "NY",
+                        "percent": 4.77
+                    },
+                    {
+                        "state": "GA",
+                        "percent": 4.44
+                    },
+                    {
+                        "state": "PA",
+                        "percent": 3.35
+                    },
+                    {
+                        "state": "MI",
+                        "percent": 3.1
+                    },
+                    {
+                        "state": "NC",
+                        "percent": 2.72
+                    },
+                    {
+                        "state": "IL",
+                        "percent": 2.68
+                    },
+                    {
+                        "state": "VA",
+                        "percent": 2.67
+                    },
+                    {
+                        "state": "NJ",
+                        "percent": 2.39
+                    },
+                    {
+                        "state": "IN",
+                        "percent": 2.37
+                    },
+                    {
+                        "state": "MD",
+                        "percent": 2.26
+                    },
+                    {
+                        "state": "MO",
+                        "percent": 2.1
+                    },
+                    {
+                        "state": "AZ",
+                        "percent": 1.73
+                    },
+                    {
+                        "state": "TN",
+                        "percent": 1.67
+                    },
+                    {
+                        "state": "AL",
+                        "percent": 1.47
+                    },
+                    {
+                        "state": "WA",
+                        "percent": 1.47
+                    },
+                    {
+                        "state": "OK",
+                        "percent": 1.22
+                    },
+                    {
+                        "state": "LA",
+                        "percent": 1.21
+                    },
+                    {
+                        "state": "MN",
+                        "percent": 1.2
+                    },
+                    {
+                        "state": "SC",
+                        "percent": 1.12
+                    },
+                    {
+                        "state": "CT",
+                        "percent": 1.08
+                    },
+                    {
+                        "state": "KY",
+                        "percent": 1.04
+                    },
+                    {
+                        "state": "CO",
+                        "percent": 1.03
+                    },
+                    {
+                        "state": "WI",
+                        "percent": 1.01
+                    },
+                    {
+                        "state": "MS",
+                        "percent": 0.96
+                    },
+                    {
+                        "state": "NM",
+                        "percent": 0.94
+                    },
+                    {
+                        "state": "OR",
+                        "percent": 0.88
+                    },
+                    {
+                        "state": "AR",
+                        "percent": 0.75
+                    },
+                    {
+                        "state": "NV",
+                        "percent": 0.69
+                    },
+                    {
+                        "state": "MA",
+                        "percent": 0.68
+                    },
+                    {
+                        "state": "IA",
+                        "percent": 0.62
+                    },
+                    {
+                        "state": "KS",
+                        "percent": 0.59
+                    },
+                    {
+                        "state": "UT",
+                        "percent": 0.59
+                    },
+                    {
+                        "state": "DE",
+                        "percent": 0.44
+                    },
+                    {
+                        "state": "ID",
+                        "percent": 0.39
+                    },
+                    {
+                        "state": "NE",
+                        "percent": 0.39
+                    },
+                    {
+                        "state": "WV",
+                        "percent": 0.28
+                    },
+                    {
+                        "state": "ME",
+                        "percent": 0.19
+                    },
+                    {
+                        "state": "NH",
+                        "percent": 0.16
+                    },
+                    {
+                        "state": "HI",
+                        "percent": 0.15
+                    },
+                    {
+                        "state": "MT",
+                        "percent": 0.13
+                    },
+                    {
+                        "state": "RI",
+                        "percent": 0.12
+                    },
+                    {
+                        "state": "AK",
+                        "percent": 0.11
+                    },
+                    {
+                        "state": "WY",
+                        "percent": 0.08
+                    },
+                    {
+                        "state": "SD",
+                        "percent": 0.07
+                    },
+                    {
+                        "state": "VT",
+                        "percent": 0.06
+                    },
+                    {
+                        "state": "DC",
+                        "percent": 0.04
+                    },
+                    {
+                        "state": "ND",
+                        "percent": 0.04
+                    }
+                ],
+                "delinquencies": {
+                    "del30Days": {
+                        "percent": 2.23
+                    },
+                    "del60Days": {
+                        "percent": 0.52
+                    },
+                    "del90Days": {
+                        "percent": 0.17
+                    },
+                    "del90PlusDays": {
+                        "percent": 0.63
+                    },
+                    "del120PlusDays": {
+                        "percent": 0.46
+                    }
+                },
+                "greenBondFlag": false,
+                "highestRating": "AAA",
+                "incomeCountry": "US",
+                "issuerCountry": "US",
+                "percentSecond": 0,
+                "poolAgeMethod": "Calculated",
+                "prepayEffDate": "2025-05-01",
+                "seniorityType": "NA",
+                "assetClassCode": "CO",
+                "cgmiSectorCode": "MTGE",
+                "collateralType": "GNMA",
+                "fullPledgeFlag": false,
+                "gpmPercentStep": 0,
+                "incomeCountry3": "USA",
+                "instrumentType": "NA",
+                "issuerCountry2": "US",
+                "issuerCountry3": "USA",
+                "lowestRatingNF": "AA+",
+                "poolIssuerName": "NA",
+                "vPointCategory": "RP",
+                "amortizedFHALTV": 63.4,
+                "bloombergTicker": "GNSF 3.5 2013",
+                "industrySubCode": "MT",
+                "originationDate": "2013-05-01",
+                "originationYear": 2013,
+                "percent2To4Unit": 2.7,
+                "percentHAMPMods": 0.9,
+                "percentPurchase": 31.7,
+                "percentStateHFA": 0.4,
+                "poolOriginalWAM": 0,
+                "preliminaryFlag": false,
+                "redemptionValue": 100,
+                "securitySubType": "MPGNMA",
+                "dataQuartileList": [
+                    {
+                        "ltvlow": 17,
+                        "ltvhigh": 87,
+                        "loanSizeLow": 22000,
+                        "loanSizeHigh": 101000,
+                        "percentDTILow": 10,
+                        "creditScoreLow": 300,
+                        "percentDTIHigh": 24.4,
+                        "creditScoreHigh": 656,
+                        "originalLoanAgeLow": 0,
+                        "originationYearLow": 20101101,
+                        "originalLoanAgeHigh": 0,
+                        "originationYearHigh": 20130401
+                    },
+                    {
+                        "ltvlow": 87,
+                        "ltvhigh": 93,
+                        "loanSizeLow": 101000,
+                        "loanSizeHigh": 132000,
+                        "percentDTILow": 24.4,
+                        "creditScoreLow": 656,
+                        "percentDTIHigh": 34.9,
+                        "creditScoreHigh": 691,
+                        "originalLoanAgeLow": 0,
+                        "originationYearLow": 20130401,
+                        "originalLoanAgeHigh": 0,
+                        "originationYearHigh": 20130501
+                    },
+                    {
+                        "ltvlow": 93,
+                        "ltvhigh": 97,
+                        "loanSizeLow": 132000,
+                        "loanSizeHigh": 183000,
+                        "percentDTILow": 34.9,
+                        "creditScoreLow": 691,
+                        "percentDTIHigh": 43.6,
+                        "creditScoreHigh": 739,
+                        "originalLoanAgeLow": 0,
+                        "originationYearLow": 20130501,
+                        "originalLoanAgeHigh": 1,
+                        "originationYearHigh": 20130701
+                    },
+                    {
+                        "ltvlow": 97,
+                        "ltvhigh": 118,
+                        "loanSizeLow": 183000,
+                        "loanSizeHigh": 743000,
+                        "percentDTILow": 43.6,
+                        "creditScoreLow": 739,
+                        "percentDTIHigh": 65,
+                        "creditScoreHigh": 832,
+                        "originalLoanAgeLow": 1,
+                        "originationYearLow": 20130701,
+                        "originalLoanAgeHigh": 43,
+                        "originationYearHigh": 20141101
+                    }
+                ],
+                "gpmNumberOfSteps": 0,
+                "percentHARPOwner": 0,
+                "percentPrincipal": 100,
+                "securityCalcType": "GNMA",
+                "assetClassSubCode": "MBS",
+                "forbearanceAmount": 0,
+                "modifiedTimeStamp": "2025-05-13T19:08:00Z",
+                "outstandingAmount": 1109.98,
+                "parentDescription": "NA",
+                "poolIsBalloonFlag": false,
+                "prepaymentOptions": {
+                    "prepayType": [
+                        "CPR",
+                        "PSA",
+                        "VEC"
+                    ]
+                },
+                "reperformerMonths": 1,
+                "dataPPMHistoryList": [
+                    {
+                        "prepayType": "PSA",
+                        "dataPPMHistoryDetailList": [
+                            {
+                                "month": "1",
+                                "prepayRate": 104.2558
+                            },
+                            {
+                                "month": "3",
+                                "prepayRate": 101.9675
+                            },
+                            {
+                                "month": "6",
+                                "prepayRate": 101.3512
+                            },
+                            {
+                                "month": "12",
+                                "prepayRate": 101.4048
+                            },
+                            {
+                                "month": "24",
+                                "prepayRate": 0
+                            }
+                        ]
+                    },
+                    {
+                        "prepayType": "CPR",
+                        "dataPPMHistoryDetailList": [
+                            {
+                                "month": "1",
+                                "prepayRate": 6.2554
+                            },
+                            {
+                                "month": "3",
+                                "prepayRate": 6.118
+                            },
+                            {
+                                "month": "6",
+                                "prepayRate": 6.0811
+                            },
+                            {
+                                "month": "12",
+                                "prepayRate": 6.0843
+                            },
+                            {
+                                "month": "24",
+                                "prepayRate": 0
+                            }
+                        ]
+                    }
+                ],
+                "daysToFirstPayment": 44,
+                "issuerLowestRating": "NA",
+                "issuerMiddleRating": "NA",
+                "newCurrentLoanSize": 102989,
+                "originationChannel": {
+                    "broker": 4.63,
+                    "retail": 62.09,
+                    "unknown": 0,
+                    "unspecified": 0,
+                    "correspondence": 33.27
+                },
+                "percentMultiFamily": 2.7,
+                "percentRefiCashout": 5.8,
+                "percentRegularMods": 3.5,
+                "percentReperformer": 0.5,
+                "relocationLoanFlag": false,
+                "socialDensityScore": 0,
+                "umbsfhlgPercentage": 0,
+                "umbsfnmaPercentage": 0,
+                "industryDescription": "Mortgage",
+                "issuerHighestRating": "NA",
+                "newOriginalLoanSize": 182018,
+                "socialCriteriaShare": 0,
+                "spreadAtOrigination": 22.4,
+                "weightedAvgLoanSize": 102989,
+                "poolOriginalLoanSize": 182018,
+                "cgmiSectorDescription": "Mortgage",
+                "expModelAvailableFlag": true,
+                "fhfaImpliedCurrentLTV": 28,
+                "percentRefiNonCashout": 58.1,
+                "prepayPenaltySchedule": "0.000",
+                "defaultHorizonPYMethod": "OAS Change",
+                "industrySubDescription": "Mortgage Asset Backed",
+                "actualPrepayHistoryList": {
+                    "date": "2025-07-01",
+                    "genericValue": 0.8893
+                },
+                "adjustedCurrentLoanSize": 102989,
+                "forbearanceModification": 0,
+                "percentTwoPlusBorrowers": 44,
+                "poolAvgOriginalLoanTerm": 0,
+                "adjustedOriginalLoanSize": 182007,
+                "assetClassSubDescription": "Collateralized Asset Backed - Mortgage",
+                "mortgageInsurancePremium": {
+                    "annual": {
+                        "va": 0,
+                        "fha": 0.794,
+                        "pih": 0,
+                        "rhs": 0.399
+                    },
+                    "upfront": {
+                        "va": 0.5,
+                        "fha": 0.69,
+                        "pih": 1,
+                        "rhs": 1.996
+                    }
+                },
+                "percentReperformerAndMod": 0.1,
+                "reperformerMonthsForMods": 2,
+                "dataPrepayModelSellerList": [
+                    {
+                        "seller": "HFAL",
+                        "percent": 0.07
+                    },
+                    {
+                        "seller": "HFUSM",
+                        "percent": 0.06
+                    },
+                    {
+                        "seller": "HFWA",
+                        "percent": 0.02
+                    }
+                ],
+                "originalLoanSizeRemaining": 150761,
+                "percentFirstTimeHomeBuyer": 20.8,
+                "current3rdPartyOrigination": 37.89,
+                "adjustedSpreadAtOrigination": 22.4,
+                "dataPrepayModelServicerList": [
+                    {
+                        "percent": 22.66,
+                        "servicer": "WELLS"
+                    },
+                    {
+                        "percent": 11.06,
+                        "servicer": "BCPOP"
+                    },
+                    {
+                        "percent": 10.88,
+                        "servicer": "NSTAR"
+                    },
+                    {
+                        "percent": 7.31,
+                        "servicer": "QUICK"
+                    },
+                    {
+                        "percent": 7.1,
+                        "servicer": "PENNY"
+                    },
+                    {
+                        "percent": 6.28,
+                        "servicer": "CARRG"
+                    },
+                    {
+                        "percent": 6.12,
+                        "servicer": "LAKEV"
+                    },
+                    {
+                        "percent": 5.43,
+                        "servicer": "USB"
+                    },
+                    {
+                        "percent": 4.26,
+                        "servicer": "FREE"
+                    },
+                    {
+                        "percent": 2.4,
+                        "servicer": "PNC"
+                    },
+                    {
+                        "percent": 1.33,
+                        "servicer": "MNTBK"
+                    },
+                    {
+                        "percent": 1.19,
+                        "servicer": "NWRES"
+                    },
+                    {
+                        "percent": 0.96,
+                        "servicer": "FIFTH"
+                    },
+                    {
+                        "percent": 0.75,
+                        "servicer": "DEPOT"
+                    },
+                    {
+                        "percent": 0.59,
+                        "servicer": "BOKF"
+                    },
+                    {
+                        "percent": 0.48,
+                        "servicer": "JPM"
+                    },
+                    {
+                        "percent": 0.47,
+                        "servicer": "TRUIS"
+                    },
+                    {
+                        "percent": 0.42,
+                        "servicer": "CITI"
+                    },
+                    {
+                        "percent": 0.38,
+                        "servicer": "GUILD"
+                    },
+                    {
+                        "percent": 0.21,
+                        "servicer": "REGNS"
+                    },
+                    {
+                        "percent": 0.2,
+                        "servicer": "CNTRL"
+                    },
+                    {
+                        "percent": 0.09,
+                        "servicer": "COLNL"
+                    },
+                    {
+                        "percent": 0.08,
+                        "servicer": "MNSRC"
+                    },
+                    {
+                        "percent": 0.07,
+                        "servicer": "HFAGY"
+                    },
+                    {
+                        "percent": 0.03,
+                        "servicer": "HOMBR"
+                    }
+                ],
+                "nonWeightedOriginalLoanSize": 0,
+                "original3rdPartyOrigination": 0,
+                "percentHARPDec2010Extension": 0,
+                "percentHARPOneYearExtension": 0,
+                "percentDownPaymentAssistance": 5.6,
+                "percentAmortizedFHALTVUnder78": 95.4,
+                "loanPerformanceImpliedCurrentLTV": 45.4,
+                "reperformerMonthsForReperformers": 28
+            },
+            "ticker": "GNMA",
+            "country": "US",
+            "currency": "USD",
+            "identifier": "999818YT",
+            "description": "30-YR GNMA-2013 PROD",
+            "issuerTicker": "GNMA",
+            "maturityDate": "2041-12-01",
+            "securityType": "MORT",
+            "currentCoupon": 3.5,
+            "securitySubType": "MPGNMA"
+        }
+    ]
+}
+</pre></div></div>
+</div>
+</section>
+</section>
+</section>
+</article>
+<footer class="prev-next-footer d-print-none">
+<div class="prev-next-area">
+<a class="left-prev" href="Multi_Scenario_Scenario_Analysis.html" title="previous page">
+<i class="fa-solid fa-angle-left"></i>
+<div class="prev-next-info">
+<p class="prev-next-subtitle">previous</p>
+<p class="prev-next-title">Multi-Scenario Scenario Analysis</p>
+</div>
+</a>
+<a class="right-next" href="Simple_Cash_Flow.html" title="next page">
+<div class="prev-next-info">
+<p class="prev-next-subtitle">next</p>
+<p class="prev-next-title">Simple Cash Flow</p>
+</div>
+<i class="fa-solid fa-angle-right"></i>
+</a>
+</div>
+</footer>
+</div>
+<dialog id="pst-secondary-sidebar-modal"></dialog>
+<div class="bd-sidebar-secondary bd-toc" id="pst-secondary-sidebar"><div class="sidebar-secondary-items sidebar-secondary__inner">
+<div class="sidebar-secondary-item"><div class="page-toc tocsection onthispage" id="pst-page-navigation-heading-2">
+<i class="fa-solid fa-list"></i> Contents
+  </div>
+<nav aria-labelledby="pst-page-navigation-heading-2" class="page-toc" id="pst-page-toc-nav">
+<ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Imports">Imports</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Data-Preparation">Data Preparation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Synchronous-POST-Data-retrieval">Synchronous POST Data retrieval</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Asynchronous-POST-Data-retrieval">Asynchronous POST Data retrieval</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Display-results">Display results</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Synchronous-results">Synchronous results</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Asynchronous-results">Asynchronous results</a></li>
+</ul>
+</li>
+</ul>
+</nav></div>
+</div></div>
+</div>
+<footer class="bd-footer-content">
+<div class="bd-footer-content__inner container">
+<div class="footer-item">
+<p class="component-author">
+By LSEG
+</p>
+</div>
+<div class="footer-item">
+<p class="copyright">
+    
+      © Copyright 2026, London Stock Exchange Group.
+      <br/>
+</p>
+</div>
+<div class="footer-item">
+</div>
+<div class="footer-item">
+</div>
+</div>
+</footer>
+</main>
+</div>
+</div>
+<!-- Scripts loaded after <body> so the DOM is not blocked -->
+<script defer="" src="../../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer="" src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+<footer class="bd-footer">
+</footer>
+</body>
+</html>
